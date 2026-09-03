@@ -8,6 +8,8 @@ import {
 } from "motion/react"
 import { Menu, X } from "lucide-react"
 import logo from "@/assets/azurro-logo.png"
+import markScoresheets from "@/assets/mark-scoresheets.png"
+import markVaro1 from "@/assets/mark-varo1.png"
 import loaderAnimation from "@/assets/loader.webp"
 import { Footer } from "@/components/footer"
 import { QuizModal } from "@/components/azurro/QuizModal"
@@ -566,6 +568,13 @@ export function AzurroLanding() {
               <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
                 THE REGISTER
               </div>
+              <img
+                src={markScoresheets}
+                alt=""
+                width={40}
+                height={40}
+                className="mb-4 block size-10 object-contain"
+              />
               <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
               <p className="text-base leading-normal text-muted-foreground">
                 Bookings, payments, credits, stock. Everything your centre takes
@@ -579,6 +588,13 @@ export function AzurroLanding() {
               <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
                 THE CHECK
               </div>
+              <img
+                src={markVaro1}
+                alt=""
+                width={40}
+                height={40}
+                className="mb-4 block size-10 object-contain"
+              />
               <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
               <p className="text-base leading-normal text-muted-foreground">
                 It watches the grounds and tells you what actually happened, not
