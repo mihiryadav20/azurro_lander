@@ -34,7 +34,7 @@ const QSTEPS: QuestionStep[] = [
       "A manager left",
       "I caught something once",
       "Opening another centre",
-      "The numbers do not feel right",
+      "The numbers don't feel right",
       "Just looking",
     ],
   },
@@ -246,7 +246,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
       business: business.trim(),
     }
     if (!trimmed.name || !trimmed.phone || !trimmed.business) {
-      setHint("Name, phone and business name — all three, then we can call.")
+      setHint("Name, phone and business name. All three, then we can call.")
       return
     }
     setStep((s) => s + 1)
@@ -283,16 +283,16 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
       summary: parts.length ? `${parts.join(", ")}.` : "",
       verdict:
         cashy && away
-          ? "That is the shape where we find the most."
+          ? "That's the shape where we find the most."
           : answers.pay === "Mostly UPI or online"
-            ? "You are mostly digital, so the gap we usually find is smaller. We would rather say that now than on the call."
+            ? "You're mostly digital, so the gap we usually find is smaller. We'd rather say that now than on the call."
             : solo
-              ? "One centre with you in it every day is the shape where we find the least. Worth a call about the register; the camera audit probably is not for you yet."
+              ? "One centre with you in it every day is the shape where we find the least. Worth a call about the register. The camera audit probably isn't for you yet."
               : "Worth a look. We will show you what your own grid would say.",
       cctvNote:
         answers.cctv === "No cameras yet"
-          ? "No cameras yet, so we will price the install with them in it."
-          : "We will use the cameras you already have.",
+          ? "No cameras yet, so we'll price the install with them in it."
+          : "We'll use the cameras you already have.",
     }
   }, [answers])
 

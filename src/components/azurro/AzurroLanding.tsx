@@ -125,7 +125,7 @@ const REGISTER_ITEMS = [
   },
   {
     title: "Month-end close",
-    desc: "Daily, sales and occupancy reports as PDFs, without asking anyone.",
+    desc: "Daily, sales and occupancy reports as PDFs, ready on the first.",
   },
 ]
 
@@ -144,7 +144,7 @@ const VAR_ITEMS = [
 const CHECKLIST = [
   "Connect to your existing DVR",
   "Map every ground and slot",
-  "Grade each ground — we tell you which ones we can read",
+  "Grade each ground, so you know which ones we can read",
   "Set up your grid and rates",
   "First report the next morning",
 ]
@@ -163,12 +163,12 @@ const FAQS = [
     a: "You and your team. Azurro reads occupancy from your cameras and keeps the frames tied to your findings. Nothing else leaves your centre.",
   },
   {
-    q: "What if you cannot see one of my grounds?",
+    q: "What if you can't see one of my grounds?",
     a: "We grade every ground at install and tell you which ones we can read. Netted cricket is the hard one. You pay for audited grounds only.",
   },
   {
     q: "What happens in a month when you find nothing?",
-    a: "Most months, that is what happens — staff know the grounds are counted, so it stops. You still get proof we looked: every camera, every fifteen seconds, all month.",
+    a: "Most months, that's what happens. Staff know the grounds are counted, so it stops. You still get proof we looked: every camera, every fifteen seconds, all month.",
   },
 ]
 
@@ -379,8 +379,8 @@ export function AzurroLanding() {
             className="mb-8 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
           >
             Your staff record the bookings. Your cameras confirm them. One
-            message every morning — what came in, what is owed, and anything
-            that does not add up.
+            message every morning: what came in, what&apos;s owed, and anything
+            that doesn&apos;t add up.
           </motion.p>
           <motion.div
             variants={fadeUp}
@@ -518,7 +518,7 @@ export function AzurroLanding() {
             </div>
             <p className="max-w-[52ch] pt-5 text-[15px] leading-[1.6] text-muted-foreground">
               Ten empty slots today. One played and never entered. Right now you
-              would see neither.
+              wouldn&apos;t see either.
             </p>
           </motion.div>
         </section>
@@ -549,14 +549,14 @@ export function AzurroLanding() {
               variants={fadeUp}
               className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
             >
-              This is the half you would buy without believing anything about
+              This is the half you&apos;d buy without believing anything about
               cameras.
             </motion.p>
             <motion.p
               variants={fadeUp}
               className="mb-10 max-w-[52ch] text-base leading-[1.6] text-muted-foreground"
             >
-              A booking takes seconds to enter — faster than writing it down.
+              A booking takes seconds to enter, faster than writing it down.
               Credits stop living in a WhatsApp thread. Stock stops living on a
               clipboard. And the month closes itself, so you stop asking your
               manager for numbers.
@@ -657,17 +657,18 @@ export function AzurroLanding() {
             className="mt-2 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
           >
             <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-              WHAT WE DO NOT CLAIM
+              WHAT WE DON&apos;T CLAIM
             </div>
             <p className="mb-3 max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              We flag what the cameras positively saw — a ground occupied with
+              We flag what the cameras actually saw: a ground occupied with
               nothing in the register. We never flag an empty ground as a missed
-              booking; at our detection rates that would be a guess with
+              booking. At our detection rates that would be a guess with
               somebody&apos;s name on it.
             </p>
             <p className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              Grounds we cannot read reliably — netted cricket, some camera
-              angles — are graded before install, not discovered after.
+              Some grounds we can&apos;t read reliably. Netted cricket is
+              usually the one. We grade every ground before install, so you find
+              out then and not six months later.
             </p>
           </motion.div>
         </section>
@@ -691,7 +692,7 @@ export function AzurroLanding() {
               variants={fadeUp}
               className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
             >
-              Most months, we find nothing. That is the point.
+              Most months, we find nothing. That&apos;s the point.
             </motion.h2>
             <motion.p
               variants={fadeUp}
@@ -704,10 +705,10 @@ export function AzurroLanding() {
               variants={fadeUp}
               className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
             >
-              What you keep paying for is proof that we looked — nine of nine
+              What you keep paying for is proof that we looked: nine of nine
               cameras alive, a count every fifteen seconds, all month. A clean
-              report that cannot tell &ldquo;clean&rdquo; from &ldquo;we were
-              not watching&rdquo; is worth nothing. Ours says which.
+              report that can&apos;t tell clean from we weren&apos;t watching is
+              worth nothing. Ours says which.
             </motion.p>
           </motion.div>
 
@@ -722,7 +723,7 @@ export function AzurroLanding() {
               variants={fadeUp}
               className="max-w-[460px] flex-[1_1_300px] text-[clamp(19px,2.2vw,24px)] leading-[1.35] text-foreground"
             >
-              Every flag comes with the run it came from — the ground, the time,
+              Every flag comes with the run it came from: the ground, the time,
               and what the cameras counted. Enough to put in front of the person
               it concerns.
             </motion.p>
@@ -813,7 +814,7 @@ export function AzurroLanding() {
                   your grid. Your staff keep working while we do it.
                 </p>
                 <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  You are live the next morning.
+                  You&apos;re live the next morning.
                 </p>
               </motion.div>
               <motion.div
@@ -866,10 +867,10 @@ export function AzurroLanding() {
                 className="max-w-[520px] flex-[1_1_320px]"
               >
                 <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
-                  You cannot be in two places at once.
+                  You can&apos;t be in two places at once.
                 </h2>
                 <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                  That is the reason any of this matters.
+                  Six centres, one screen.
                 </p>
               </motion.div>
               <motion.div
@@ -877,14 +878,13 @@ export function AzurroLanding() {
                 className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
                 <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  Every centre on one screen. Compare a ground at one centre
-                  against its twin at another — when one runs thirty percent
-                  below the other, that is usually a manager question, not a
-                  market one.
+                  Compare a ground at one centre against the same ground at
+                  another. When one runs thirty percent below its twin,
+                  that&apos;s usually a manager question, not a market one.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
-                  Second centre onwards is half price, because having more than
-                  one is the whole point.
+                  Second centre onwards is half price. Having more than one is
+                  the whole point.
                 </p>
               </motion.div>
             </div>
@@ -925,8 +925,8 @@ export function AzurroLanding() {
                 className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
                 <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  You pay for grounds we can read. If we cannot read one, we say
-                  so before install and it is not on the invoice.
+                  You pay for grounds we can read. If we can&apos;t read one, we
+                  say so before install and it stays off the invoice.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   Second centre onwards at half. No setup fee, no lock-in on the
@@ -984,12 +984,12 @@ export function AzurroLanding() {
                 See what we&apos;d find at your centre.
               </h2>
               <p className="mb-3 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                Tell us where you operate. We will show you what it would look
-                like on your grounds.
+                Tell us where you operate. We&apos;ll show you what it would
+                look like on your grounds.
               </p>
               <p className="max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground opacity-75">
-                We will ask for your name, phone, business, city, and how many
-                centres and grounds you run.
+                We&apos;ll ask for your name, phone, business, city, and how
+                many centres and grounds you run.
               </p>
             </motion.div>
             <motion.div
