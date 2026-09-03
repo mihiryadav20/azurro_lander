@@ -1024,92 +1024,6 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* The offer. Sits straight after the price, because the answer to
-            "what does it cost" is better followed by "and here is how to start
-            without committing" than by a form. */}
-        <section id="try" className={sectionPad}>
-          <motion.div
-            variants={stagger()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            <motion.div
-              variants={fadeUpTight}
-              className="mb-5 font-mono text-xs text-muted-foreground"
-            >
-              08 / TRY IT
-            </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
-              <motion.div
-                variants={fadeUp}
-                className="max-w-[520px] flex-[1_1_320px]"
-              >
-                <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
-                  One centre, one month, free.
-                </h2>
-                <p className="mb-4 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  VAR-o1 reads every ground at your centre for a month. At the
-                  end you get every slot where we saw play, ground by ground,
-                  hour by hour. These are the slots we&apos;re sure about: where
-                  we counted people, people were there.
-                </p>
-                <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  You also find out which of your grounds we can read properly.
-                  Better to know that now than after an invoice.
-                </p>
-              </motion.div>
-              <motion.div
-                variants={fadeUp}
-                className="flex-[1.2_1_380px] bg-card shadow-[inset_0_0_0_1px_var(--border)]"
-              >
-                <div className="px-6 pt-6 pb-4 font-mono text-xs text-muted-foreground">
-                  WHAT IT TAKES
-                </div>
-                <motion.div variants={stagger(0.09)}>
-                  {OFFER_ITEMS.map((item, i) => (
-                    <motion.div
-                      key={item.title}
-                      variants={fadeUpTight}
-                      className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-2 px-6 py-5 ${
-                        i < OFFER_ITEMS.length - 1
-                          ? "border-b border-border"
-                          : ""
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="block h-1.5 w-1.5 bg-foreground" />
-                        <span className="text-[15px] font-medium text-foreground">
-                          {item.title}
-                        </span>
-                      </div>
-                      <p className="text-[15px] leading-[1.6] text-muted-foreground">
-                        {item.desc}
-                      </p>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </motion.div>
-            </div>
-            <motion.div
-              variants={fadeUp}
-              className="mt-[clamp(28px,4vw,40px)] flex flex-wrap items-center gap-x-5 gap-y-3"
-            >
-              <motion.a
-                href="#contact"
-                onClick={openQuiz}
-                whileTap={tap}
-                className={`${primaryBtn} min-h-12 px-[22px]`}
-              >
-                See if your centre fits
-              </motion.a>
-              <span className="font-mono text-xs text-muted-foreground">
-                WE CAN TAKE THREE CENTRES THIS QUARTER
-              </span>
-            </motion.div>
-          </motion.div>
-        </section>
-
         {/* FAQ */}
         <section id="faq" className={sectionPad}>
           <motion.div
@@ -1122,7 +1036,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              09 / FAQ
+              08 / FAQ
             </motion.div>
             <div className="-mx-6 flex flex-col border-t border-border">
               {FAQS.map((faq) => (
@@ -1146,19 +1060,28 @@ export function AzurroLanding() {
         {/* Contact */}
         <section id="contact" className={sectionPad}>
           <motion.div
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[clamp(32px,5vw,64px)] bg-card px-[clamp(24px,4vw,48px)] py-[clamp(32px,5vw,64px)] shadow-[inset_0_0_0_1px_var(--border)]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-[clamp(32px,5vw,64px)] bg-card px-[clamp(24px,4vw,48px)] py-[clamp(32px,5vw,64px)] shadow-[inset_0_0_0_1px_var(--border)]"
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
           >
             <motion.div variants={fadeUp}>
-              <h2 className="mb-5 max-w-[14ch] text-[clamp(36px,5.4vw,72px)] leading-none">
-                See what we&apos;d find at your centre.
+              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                THE OFFER
+              </div>
+              <h2 className="mb-5 max-w-[13ch] text-[clamp(36px,5.4vw,72px)] leading-none">
+                One centre, one month, free.
               </h2>
               <p className="mb-3 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                Tell us where you operate. We&apos;ll show you what it would
-                look like on your grounds.
+                VAR-o1 reads every ground at your centre for a month. At the end
+                you get every slot where we saw play, ground by ground, hour by
+                hour. These are the slots we&apos;re sure about: where we
+                counted people, people were there.
+              </p>
+              <p className="mb-3 max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground">
+                You also find out which of your grounds we can read properly.
+                Better to know that now than after an invoice.
               </p>
               <p className="max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground opacity-75">
                 We&apos;ll ask for your name, phone, business, city, and how
@@ -1167,22 +1090,52 @@ export function AzurroLanding() {
             </motion.div>
             <motion.div
               variants={fadeUp}
-              className="flex flex-col items-start gap-3"
+              className="flex flex-col items-start gap-6"
             >
-              <motion.a
-                href="mailto:hello@azurro.in?subject=Demo%20request"
-                onClick={openQuiz}
-                whileTap={tap}
-                className={`${primaryBtn} min-h-12 w-full max-w-[360px] justify-center px-[18px]`}
-              >
-                See what we'd find
-              </motion.a>
-              <a
-                href="mailto:hello@azurro.in"
-                className="inline-flex min-h-9 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
-              >
-                hello@azurro.in
-              </a>
+              <div className="w-full">
+                <div className="mb-4 font-mono text-xs text-muted-foreground">
+                  WHAT IT TAKES
+                </div>
+                <div className="flex flex-col">
+                  {OFFER_ITEMS.map((item, i) => (
+                    <div
+                      key={item.title}
+                      className={`flex flex-col gap-1 py-4 ${
+                        i === 0 ? "border-t border-border" : ""
+                      } border-b border-border`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="block h-1.5 w-1.5 bg-foreground" />
+                        <span className="text-[15px] font-medium text-foreground">
+                          {item.title}
+                        </span>
+                      </div>
+                      <p className="text-[15px] leading-[1.6] text-muted-foreground">
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex w-full flex-col items-start gap-3">
+                <motion.a
+                  href="mailto:hello@azurro.in?subject=Demo%20request"
+                  onClick={openQuiz}
+                  whileTap={tap}
+                  className={`${primaryBtn} min-h-12 w-full max-w-[360px] justify-center px-[18px]`}
+                >
+                  See if your centre fits
+                </motion.a>
+                <span className="font-mono text-xs text-muted-foreground">
+                  WE CAN TAKE THREE CENTRES THIS QUARTER
+                </span>
+                <a
+                  href="mailto:hello@azurro.in"
+                  className="inline-flex min-h-9 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  hello@azurro.in
+                </a>
+              </div>
             </motion.div>
           </motion.div>
         </section>
