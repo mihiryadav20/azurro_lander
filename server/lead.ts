@@ -19,8 +19,8 @@ export interface LeadEnv {
   TELEGRAM_CHAT_ID?: string
 }
 
-/** Highest step the quiz can report: 7 questions + the contact step. */
-const FINAL_STEP = 8
+/** Highest step the quiz can report: 8 questions + the contact step. */
+const FINAL_STEP = 9
 
 /**
  * Airtable silently invents new single-select options when typecast is on, so
@@ -52,7 +52,11 @@ const SELECT_FIELDS = {
   },
   payment: {
     field: "Payment",
-    allowed: ["Mostly cash", "Cash and UPI about equal", "Mostly UPI or online"],
+    allowed: [
+      "Mostly cash",
+      "Cash and UPI about equal",
+      "Mostly UPI or online",
+    ],
   },
   cctv: {
     field: "CCTV",
@@ -60,9 +64,19 @@ const SELECT_FIELDS = {
   },
   location: {
     field: "Location",
-    allowed: ["Navi Mumbai", "Mumbai", "Pune", "Bangalore", "Delhi NCR", "Other"],
+    allowed: [
+      "Navi Mumbai",
+      "Mumbai",
+      "Pune",
+      "Bangalore",
+      "Delhi NCR",
+      "Other",
+    ],
   },
-} as const satisfies Record<string, { field: string; allowed: readonly string[] }>
+} as const satisfies Record<
+  string,
+  { field: string; allowed: readonly string[] }
+>
 
 /** Free-text columns, with the cap applied before anything is sent upstream. */
 const TEXT_FIELDS = {
@@ -95,7 +109,10 @@ function json(status: number, body: unknown): Response {
  * never blank out an answer an earlier save already stored, which is why this
  * omits missing keys rather than sending "" for them.
  */
-export function buildFields(body: Record<string, unknown>, step: number): Fields {
+export function buildFields(
+  body: Record<string, unknown>,
+  step: number
+): Fields {
   const fields: Fields = {
     "Session ID": body.sessionId as string,
     Submitted: new Date().toISOString(),
@@ -160,7 +177,10 @@ function summarise(fields: Fields): string {
     fields.Name ? `<b>${esc(fields.Name)}</b>` : undefined,
     fields.Business ? esc(fields.Business) : undefined
   )
-  const groundsLine = join(pair("Centres", fields.Centres), pair("Grounds", fields.Grounds))
+  const groundsLine = join(
+    pair("Centres", fields.Centres),
+    pair("Grounds", fields.Grounds)
+  )
   const opsLine = join(
     pair("Booking", fields["Booking method"]),
     pair("Payment", fields.Payment),
@@ -197,7 +217,9 @@ export async function handleLead(
   const table = env.AIRTABLE_TABLE
   if (!token || !base || !table) {
     // Config problem, not a caller problem — say so in the log, not the body.
-    console.error("lead: missing AIRTABLE_TOKEN / AIRTABLE_BASE / AIRTABLE_TABLE")
+    console.error(
+      "lead: missing AIRTABLE_TOKEN / AIRTABLE_BASE / AIRTABLE_TABLE"
+    )
     return json(500, { error: "not configured" })
   }
 
