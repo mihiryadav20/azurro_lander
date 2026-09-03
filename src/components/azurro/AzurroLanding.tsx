@@ -164,7 +164,7 @@ const FAQS = [
   },
   {
     q: "What if you can't see one of my grounds?",
-    a: "We grade every ground at install and tell you which ones we can read. Netted cricket is the hard one. You pay for audited grounds only.",
+    a: "We grade every ground at install and tell you which ones we can read. It comes down to camera angle and how much of the ground sits in frame. You pay for audited grounds only.",
   },
   {
     q: "What happens in a month when you find nothing?",
@@ -738,9 +738,9 @@ export function AzurroLanding() {
               somebody&apos;s name on it.
             </p>
             <p className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              Some grounds we can&apos;t read reliably. Netted cricket is
-              usually the one. We grade every ground before install, so you find
-              out then and not six months later.
+              Where a camera cannot see enough of a ground, we say so. We grade
+              every ground before install, so you find out then and not six
+              months later.
             </p>
           </motion.div>
         </section>
