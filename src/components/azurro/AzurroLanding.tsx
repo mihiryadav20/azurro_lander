@@ -142,7 +142,7 @@ const VAR_ITEMS = [
 ]
 
 const CHECKLIST = [
-  "Connect to your existing DVR",
+  "Connect to your existing DVR or NVR",
   "Map every ground and slot",
   "Grade each ground, so you know which ones we can read",
   "Set up your grid and rates",
@@ -152,7 +152,7 @@ const CHECKLIST = [
 const FAQS = [
   {
     q: "Can you use my existing cameras?",
-    a: "Yes. We connect to the DVR you already have.",
+    a: "Yes. We connect to the DVR or NVR you already have, over RTSP. No new cameras, no rewiring.",
   },
   {
     q: "Will my staff actually use it?",
