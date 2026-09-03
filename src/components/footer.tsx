@@ -6,8 +6,8 @@ import { fadeIn, viewportEarly, viewportOnce } from "@/components/azurro/motion"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
-  { href: "#register", label: "Register" },
-  { href: "#audit", label: "Audit" },
+  { href: "#register", label: "Scoresheets" },
+  { href: "#audit", label: "VAR-o1" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
   { href: "#privacy", label: "Privacy" },

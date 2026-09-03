@@ -68,11 +68,9 @@ const mobileNavLink =
   "transition-colors last:border-b-0 hover:text-foreground"
 const tap = { scale: 0.985 }
 
-// Labelled by what they do, not by product name — the names get introduced in
-// the sections themselves, so there is nothing to decode up here.
 const NAV_LINKS = [
-  { href: "#register", label: "Register" },
-  { href: "#audit", label: "Audit" },
+  { href: "#register", label: "Scoresheets" },
+  { href: "#audit", label: "VAR-o1" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ]
@@ -523,8 +521,75 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* The register — ahead of the audit, because it is the half that gets
-            adopted first and the half the audit has to compare against. */}
+        {/* The two products, named and side by side. This is the only place the
+            page says what we actually built, so it comes before either of the
+            deeper sections and neither of them repeats its copy. */}
+        <section className={sectionPad}>
+          <motion.div
+            variants={stagger()}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
+            <motion.div
+              variants={fadeUpTight}
+              className="mb-5 font-mono text-xs text-muted-foreground"
+            >
+              01 / WHAT WE BUILT
+            </motion.div>
+            <motion.h2
+              variants={fadeUp}
+              className="mb-4 max-w-[19ch] text-[clamp(34px,5vw,64px)] leading-none"
+            >
+              You already have cameras. You already have a register. Azurro
+              makes them agree.
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="mb-10 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
+            >
+              You stop having to ask.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-2"
+            variants={stagger(0.1)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
+            <motion.div
+              variants={fadeUp}
+              className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+            >
+              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                THE REGISTER
+              </div>
+              <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
+              <p className="text-base leading-normal text-muted-foreground">
+                Bookings, payments, credits, stock. Everything your centre takes
+                in, entered as the day runs.
+              </p>
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
+              className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+            >
+              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                THE CHECK
+              </div>
+              <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
+              <p className="text-base leading-normal text-muted-foreground">
+                It watches the grounds and tells you what actually happened, not
+                what was written down.
+              </p>
+            </motion.div>
+          </motion.div>
+        </section>
+
+        {/* Scoresheets in detail — ahead of the audit, because it is the half
+            that gets adopted first and the half the audit compares against. */}
         <section id="register" className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -536,22 +601,14 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              01 / THE REGISTER
+              02 / SCORESHEETS
             </motion.div>
             <motion.h2
               variants={fadeUp}
-              className="mb-4 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
+              className="mb-6 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
             >
-              Bookings, credits and stock, in a grid your staff will actually
-              use.
+              The half you&apos;d buy without believing anything about cameras.
             </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
-            >
-              This is the half you&apos;d buy without believing anything about
-              cameras.
-            </motion.p>
             <motion.p
               variants={fadeUp}
               className="mb-10 max-w-[52ch] text-base leading-[1.6] text-muted-foreground"
@@ -604,20 +661,19 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              02 / THE CHECK
+              03 / VAR-O1
             </motion.div>
             <motion.h2
               variants={fadeUp}
-              className="mb-4 max-w-[19ch] text-[clamp(34px,5vw,64px)] leading-none"
+              className="mb-4 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
             >
-              You already have cameras. You already have a register. Azurro
-              makes them agree.
+              Three findings, and one we refuse to make.
             </motion.h2>
             <motion.p
               variants={fadeUp}
               className="mb-10 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
             >
-              You stop having to ask.
+              Every one of them comes from something the cameras saw.
             </motion.p>
           </motion.div>
 
@@ -686,7 +742,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              03 / MOST MONTHS
+              04 / MOST MONTHS
             </motion.div>
             <motion.h2
               variants={fadeUp}
@@ -799,7 +855,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              04 / GETTING STARTED
+              05 / GETTING STARTED
             </motion.div>
             <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
               <motion.div
@@ -859,7 +915,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              05 / MORE THAN ONE CENTRE
+              06 / MORE THAN ONE CENTRE
             </motion.div>
             <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
               <motion.div
@@ -903,7 +959,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              06 / PRICING
+              07 / PRICING
             </motion.div>
             <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
               <motion.div
@@ -949,7 +1005,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              07 / FAQ
+              08 / FAQ
             </motion.div>
             <div className="-mx-6 flex flex-col border-t border-border">
               {FAQS.map((faq) => (
