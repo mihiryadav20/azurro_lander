@@ -571,9 +571,9 @@ export function AzurroLanding() {
               <img
                 src={markScoresheets}
                 alt=""
-                width={40}
-                height={40}
-                className="mb-4 block size-10 object-contain"
+                width={80}
+                height={80}
+                className="mb-4 block size-20 object-contain"
               />
               <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
               <p className="text-base leading-normal text-muted-foreground">
@@ -591,9 +591,9 @@ export function AzurroLanding() {
               <img
                 src={markVaro1}
                 alt=""
-                width={40}
-                height={40}
-                className="mb-4 block size-10 object-contain"
+                width={80}
+                height={80}
+                className="mb-4 block size-20 object-contain"
               />
               <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
               <p className="text-base leading-normal text-muted-foreground">
