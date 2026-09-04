@@ -9,6 +9,8 @@
 
 /** Quiz answers keyed the way QuizModal holds them. */
 export interface LeadAnswers {
+  /** Why they are here at all — the picked option from the first question. */
+  trigger?: string
   centres?: string
   grounds?: string
   presence?: string
@@ -60,7 +62,9 @@ function toPayload(sessionId: string, step: number, a: LeadAnswers) {
     name: orUndefined(a.name),
     phone: orUndefined(a.phone),
     business: orUndefined(a.business),
-    whyNow: orUndefined(a.why),
+    // The trigger option and the free-text box are the same question asked
+    // twice, so they share the one column rather than needing a new one.
+    whyNow: orUndefined([a.trigger, a.why?.trim()].filter(Boolean).join(" · ")),
   }
 }
 

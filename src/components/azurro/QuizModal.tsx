@@ -6,7 +6,14 @@ import { EASE, quizStep } from "@/components/azurro/motion"
 import { OTHER_CITY_LABEL, saveLead, type LeadAnswers } from "@/lib/lead"
 
 type QuestionKey =
-  "centres" | "grounds" | "presence" | "records" | "pay" | "cctv" | "where"
+  | "trigger"
+  | "centres"
+  | "grounds"
+  | "presence"
+  | "records"
+  | "pay"
+  | "cctv"
+  | "where"
 
 type Answers = Partial<Record<QuestionKey, string>>
 
@@ -17,6 +24,20 @@ interface QuestionStep {
 }
 
 const QSTEPS: QuestionStep[] = [
+  // First, deliberately. This buyer acts on a trigger rather than on a feature,
+  // and asking as a tap gets it answered by everyone — the same question as a
+  // free-text box at the end got answered by almost nobody.
+  {
+    key: "trigger",
+    q: "What brought you here?",
+    opts: [
+      "A manager left",
+      "I caught something once",
+      "Opening another centre",
+      "The numbers don't feel right",
+      "Just looking",
+    ],
+  },
   {
     key: "centres",
     q: "How many centres do you run?",
@@ -225,7 +246,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
       business: business.trim(),
     }
     if (!trimmed.name || !trimmed.phone || !trimmed.business) {
-      setHint("Name, phone and business name — all three, then we can call.")
+      setHint("Name, phone and business name. All three, then we can call.")
       return
     }
     setStep((s) => s + 1)
@@ -255,18 +276,23 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
       answers.pay === "Mostly cash" ||
       answers.pay === "Cash and UPI about equal"
     const away = answers.presence === "Rarely"
+    // One centre with the owner in it daily: he is the register, so there is no
+    // gap for us to find. Saying so costs a call we did not want anyway.
+    const solo = answers.centres === "1" && answers.presence === "Every day"
     return {
       summary: parts.length ? `${parts.join(", ")}.` : "",
       verdict:
         cashy && away
-          ? "That is the shape where we find the most."
+          ? "That's the shape where we find the most."
           : answers.pay === "Mostly UPI or online"
-            ? "You are mostly digital, so the gap we usually find is smaller. We would rather say that now than on the call."
-            : "Worth a look. We will show you what your own grid would say.",
+            ? "You're mostly digital, so the gap we usually find is smaller. We'd rather say that now than on the call."
+            : solo
+              ? "One centre with you in it every day is the shape where we find the least. Worth a call about the register. The camera audit probably isn't for you yet."
+              : "Worth a look. We will show you what your own grid would say.",
       cctvNote:
         answers.cctv === "No cameras yet"
-          ? "No cameras yet, so we will price the install with them in it."
-          : "We will use the cameras you already have.",
+          ? "No cameras yet, so we'll price the install with them in it."
+          : "We'll use the cameras you already have.",
     }
   }, [answers])
 
@@ -297,13 +323,13 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                   AZURRO
                 </span>
               </div>
-              <span className="hidden font-mono text-xs text-muted-foreground nav:inline">
+              <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">
                 {stepLabel}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="border border-border bg-transparent px-3 py-[7px] font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+                className="inline-flex min-h-11 items-center border border-border bg-transparent px-3 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
               >
                 CLOSE
               </button>
@@ -394,7 +420,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                       Who do we call?
                     </h2>
                     <p className="mb-9 max-w-[46ch] text-base leading-normal text-muted-foreground">
-                      Three fields. We call once, at a time you pick.
+                      Three fields. We call once, within one working day.
                     </p>
                     <div className="grid max-w-[900px] grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
                       <input
@@ -422,7 +448,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                     <div className="mt-3 max-w-[900px]">
                       <input
                         type="text"
-                        placeholder="What made you look at this today? (optional)"
+                        placeholder="Anything else we should know? (optional)"
                         value={why}
                         onChange={(e) => setWhy(e.target.value)}
                         className={`${quizInput} w-full`}

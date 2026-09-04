@@ -1,26 +1,24 @@
 import { motion } from "motion/react"
 
 import banner from "@/assets/azurro-banner.png"
-import { GithubIcon } from "@/components/icons/github-icon"
-import { XIcon } from "@/components/icons/x-icon"
 import { buttonVariants } from "@/components/ui/button"
 import { fadeIn, viewportEarly, viewportOnce } from "@/components/azurro/motion"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
-  { href: "#what", label: "Scoresheets" },
-  { href: "#var", label: "VAR-o1" },
+  { href: "#register", label: "Scoresheets" },
+  { href: "#audit", label: "VAR-o1" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
   { href: "#privacy", label: "Privacy" },
   { href: "#terms", label: "Terms" },
   { href: "#contact", label: "Contact us" },
 ]
 
-// Placeholders until Azurro's handles exist — see the note in the summary.
-const socialLinks = [
-  { href: "#", label: "X", icon: <XIcon /> },
-  { href: "#", label: "GitHub", icon: <GithubIcon /> },
-]
+// Empty until the handles exist. An href="#" that goes nowhere reads worse
+// than no icon at all on the page where someone is deciding whether we are a
+// real company — so nothing renders until there is somewhere to send them.
+const socialLinks: { href: string; label: string; icon: React.ReactNode }[] = []
 
 export function Footer() {
   return (
@@ -34,35 +32,37 @@ export function Footer() {
           viewport={viewportOnce}
         >
           <div className="flex flex-col gap-6 py-6">
-            <div className="flex flex-wrap items-center justify-end gap-4">
-              <div className="flex items-center">
-                {socialLinks.map(({ href, label, icon }) => (
-                  // buttonVariants on a bare <a> rather than <Button>: these
-                  // navigate, so they must stay links — Base UI's Button
-                  // stamps role="button" on whatever it renders. size-11 over
-                  // the icon size gives a 44px hit area, invisible on a ghost
-                  // button and clearing the iOS minimum.
-                  <a
-                    key={label}
-                    aria-label={label}
-                    href={href}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-11"
-                    )}
-                  >
-                    {icon}
-                  </a>
-                ))}
+            {socialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center justify-end gap-4">
+                <div className="flex items-center">
+                  {socialLinks.map(({ href, label, icon }) => (
+                    // buttonVariants on a bare <a> rather than <Button>: these
+                    // navigate, so they must stay links — Base UI's Button
+                    // stamps role="button" on whatever it renders. size-11 over
+                    // the icon size gives a 44px hit area, invisible on a ghost
+                    // button and clearing the iOS minimum.
+                    <a
+                      key={label}
+                      aria-label={label}
+                      href={href}
+                      className={cn(
+                        buttonVariants({ variant: "ghost", size: "icon" }),
+                        "size-11"
+                      )}
+                    >
+                      {icon}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <nav>
               <ul className="-my-1 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-muted-foreground">
                 {navLinks.map((link) => (
                   <li key={link.label}>
                     <a
-                      className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
+                      className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
                       href={link.href}
                     >
                       {link.label}
@@ -75,10 +75,11 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-[13px] text-muted-foreground">
             <p>
-              &copy; {new Date().getFullYear()} Azurro · Koramangala, Bangalore
+              &copy; {new Date().getFullYear()} Azurro · Bangalore and Navi
+              Mumbai
             </p>
             <a
-              className="inline-flex min-h-9 items-center font-mono transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center font-mono transition-colors hover:text-foreground"
               href="mailto:hello@azurro.in"
             >
               hello@azurro.in
