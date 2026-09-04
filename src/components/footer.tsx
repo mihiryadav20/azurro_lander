@@ -62,7 +62,7 @@ export function Footer() {
                 {navLinks.map((link) => (
                   <li key={link.label}>
                     <a
-                      className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
+                      className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
                       href={link.href}
                     >
                       {link.label}
@@ -79,7 +79,7 @@ export function Footer() {
               Mumbai
             </p>
             <a
-              className="inline-flex min-h-9 items-center font-mono transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center font-mono transition-colors hover:text-foreground"
               href="mailto:hello@azurro.in"
             >
               hello@azurro.in

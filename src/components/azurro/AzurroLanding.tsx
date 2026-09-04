@@ -242,6 +242,28 @@ export function AzurroLanding() {
   const [catchIndex, setCatchIndex] = useState(FIRST_CATCH)
   const [catchRow, catchCol] = CATCH_SLOTS[catchIndex]
 
+  // On a phone the grid is wider than the screen and opens on the first four
+  // slots, which leaves the catch — the only cell the mock exists to show —
+  // off the right edge behind a swipe most people will not make. Nudge it into
+  // view once, the first time the grid is looked at, and then leave the
+  // scroll position alone so a reader who has swiped keeps their place.
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const nudged = useRef(false)
+  useEffect(() => {
+    if (!gridInView || nudged.current) return
+    const scroller = scrollerRef.current
+    const catchCell = scroller?.querySelector<HTMLElement>("[data-catch]")
+    if (!scroller || !catchCell) return
+    if (scroller.scrollWidth <= scroller.clientWidth) return
+    nudged.current = true
+    const target =
+      catchCell.offsetLeft - (scroller.clientWidth - catchCell.offsetWidth) / 2
+    scroller.scrollTo({
+      left: Math.max(0, target),
+      behavior: reduceMotion ? "auto" : "smooth",
+    })
+  }, [gridInView, reduceMotion])
+
   useEffect(() => {
     if (reduceMotion || !gridInView || CATCH_SLOTS.length < 2) return
     const move = setInterval(() => {
@@ -444,19 +466,27 @@ export function AzurroLanding() {
             </div>
 
             {/* Six slots will not fit a phone at a legible size, so the grid
-                scrolls. min-w is the point where a cell still holds UNBOOKED
-                (~56px) and the label column still holds "GROUND 1" — dropping
-                it from 620px puts two more slots on screen at 360px. */}
-            <div className="overflow-x-auto overscroll-x-contain">
+                scrolls. The two numbers are tied together: min-w minus the
+                label column minus five gaps, over six, has to leave a cell wide
+                enough for UNBOOKED (~50px of text). At 408px with a 20vw label
+                that came to 48px and clipped the one cell the mock exists for. */}
+            <div
+              ref={scrollerRef}
+              className="overflow-x-auto overscroll-x-contain"
+            >
               <motion.div
-                className="grid min-w-[408px] gap-1 font-mono text-[11px] text-muted-foreground"
+                className="grid min-w-[440px] gap-1 font-mono text-[11px] text-muted-foreground"
                 style={{
                   gridTemplateColumns:
-                    "clamp(72px, 20vw, 110px) repeat(6, minmax(0, 1fr))",
+                    "clamp(72px, 16vw, 110px) repeat(6, minmax(0, 1fr))",
                 }}
                 variants={{ hidden: {}, visible: {} }}
               >
-                <span />
+                {/* The label column stays put while the slots scroll under it,
+                    so a reader who has swiped to a later slot can still tell
+                    which ground a row is. bg-card because the cells would
+                    otherwise show through as they pass beneath. */}
+                <span className="sticky left-0 z-10 bg-card" />
                 {TIMES.map((t, i) => (
                   <motion.span
                     key={t}
@@ -473,7 +503,7 @@ export function AzurroLanding() {
                     <motion.span
                       variants={gridCell}
                       custom={0}
-                      className="flex h-9 items-center"
+                      className="sticky left-0 z-10 flex h-9 items-center bg-card"
                     >
                       {row.label}
                     </motion.span>
@@ -485,6 +515,7 @@ export function AzurroLanding() {
                       return isCatch ? (
                         <motion.div
                           key={`${i}-catch`}
+                          data-catch=""
                           variants={unbookedCell}
                           className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-[0.04em] text-primary-foreground"
                         >
@@ -1131,7 +1162,7 @@ export function AzurroLanding() {
                 </span>
                 <a
                   href="mailto:hello@azurro.in"
-                  className="inline-flex min-h-9 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   hello@azurro.in
                 </a>

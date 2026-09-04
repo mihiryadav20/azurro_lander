@@ -323,13 +323,13 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                   AZURRO
                 </span>
               </div>
-              <span className="hidden font-mono text-xs text-muted-foreground nav:inline">
+              <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">
                 {stepLabel}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="border border-border bg-transparent px-3 py-[7px] font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+                className="inline-flex min-h-11 items-center border border-border bg-transparent px-3 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
               >
                 CLOSE
               </button>
