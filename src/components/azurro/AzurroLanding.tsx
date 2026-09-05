@@ -144,7 +144,7 @@ const VAR_ITEMS = [
 const OFFER_ITEMS = [
   {
     title: "One small PC",
-    desc: "It sits next to your DVR or NVR. About \u20b96,000, once, at what it costs us.",
+    desc: "It sits next to your DVR or NVR. You buy it and you own it. We tell you exactly which one.",
   },
   {
     title: "Nothing else to buy",
