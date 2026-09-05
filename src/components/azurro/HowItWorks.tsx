@@ -44,7 +44,7 @@ const NEEDS = [
   },
   {
     title: "One mini PC per centre",
-    desc: "Around ₹25,000 to ₹35,000. You buy it, you own it. We tell you exactly which one.",
+    desc: "You buy it, you own it. We tell you exactly which one.",
   },
 ]
 
