@@ -627,11 +627,16 @@ export function AzurroLanding() {
                 in, entered as the day runs.
               </p>
             </motion.div>
-            <motion.div
+            {/* The only card that leads anywhere. Setup is the first question
+                every owner asks about the camera half, and the answer is far
+                too long to sit on this page. */}
+            <motion.a
+              href="/how-it-works"
               variants={fadeUp}
-              className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              whileTap={tap}
+              className="group flex flex-col bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
-              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+              <div className="mb-5 inline-flex self-start bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
                 THE CHECK
               </div>
               <img
@@ -642,11 +647,14 @@ export function AzurroLanding() {
                 className="mb-4 block size-20 object-contain"
               />
               <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
-              <p className="text-base leading-normal text-muted-foreground">
+              <p className="mb-5 text-base leading-normal text-muted-foreground">
                 It watches the grounds and tells you what actually happened, not
                 what was written down.
               </p>
-            </motion.div>
+              <span className="mt-auto inline-flex min-h-11 items-center font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                HOW SETUP WORKS →
+              </span>
+            </motion.a>
           </motion.div>
         </section>
 
