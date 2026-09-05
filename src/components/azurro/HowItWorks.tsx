@@ -83,25 +83,6 @@ const STEPS = [
   },
 ]
 
-const NEVER = [
-  {
-    title: "No AI decides anything.",
-    desc: "Whether a slot gets flagged is fixed logic you can audit. The only place we use a language model is turning numbers we already calculated into plain English.",
-  },
-  {
-    title: "We never report a no show.",
-    desc: "If your register says booked and the camera saw nothing, we stay quiet. Cameras miss things. We will not turn our own detection failure into an accusation against your staff.",
-  },
-  {
-    title: "We never flag on a guess.",
-    desc: "Every flag comes with its evidence attached, and you can inspect it.",
-  },
-  {
-    title: "We do not sell you hardware.",
-    desc: "You buy the mini PC yourself and you own it. We have no margin on it.",
-  },
-]
-
 const TIMELINE = [
   ["Day 1", "site survey"],
   ["Day 3", "register live"],
@@ -407,24 +388,6 @@ export function HowItWorks() {
               </motion.div>
             ))}
           </motion.div>
-        </section>
-
-        {/* 05 / WHAT WE DO NOT DO */}
-        <section className={sectionPad}>
-          <motion.div
-            variants={stagger()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            <motion.div
-              variants={fadeUpTight}
-              className="mb-5 font-mono text-xs text-muted-foreground"
-            >
-              05 / WHAT WE DO NOT DO
-            </motion.div>
-          </motion.div>
-          <ItemRows items={NEVER} />
         </section>
 
         {/* Timeline strip. Held back with the three week claim above. */}
