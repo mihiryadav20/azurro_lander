@@ -1118,7 +1118,7 @@ export function AzurroLanding() {
                   </p>
                   <div className="mt-auto">
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[clamp(40px,4vw,60px)] leading-[1.05] font-medium text-foreground tabular-nums">
+                      <span className="font-display text-[clamp(46px,4.6vw,68px)] leading-[0.95] text-foreground tabular-nums">
                         {band.rate}
                       </span>
                       <span className="text-[15px] whitespace-nowrap text-muted-foreground">
