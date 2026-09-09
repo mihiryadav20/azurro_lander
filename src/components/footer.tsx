@@ -20,7 +20,16 @@ const navLinks = [
 // real company — so nothing renders until there is somewhere to send them.
 const socialLinks: { href: string; label: string; icon: React.ReactNode }[] = []
 
-export function Footer() {
+interface FooterProps {
+  /**
+   * Prefix for the in-page anchors. Empty on the landing page so they stay
+   * same-document scrolls; "/" on a sub-page, where they have to navigate
+   * home first before the anchor means anything.
+   */
+  base?: string
+}
+
+export function Footer({ base = "" }: FooterProps) {
   return (
     <footer>
       <div className="mx-auto max-w-[1200px] px-6 pt-[clamp(56px,9vw,96px)]">
@@ -63,7 +72,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-                      href={link.href}
+                      href={`${base}${link.href}`}
                     >
                       {link.label}
                     </a>
