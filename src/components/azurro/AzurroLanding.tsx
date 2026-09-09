@@ -6,7 +6,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react"
-import { Menu, X } from "lucide-react"
+import { Check, Menu, X } from "lucide-react"
 import logo from "@/assets/azurro-logo.png"
 import markScoresheets from "@/assets/mark-scoresheets.png"
 import markVaro1 from "@/assets/mark-varo1.png"
@@ -146,6 +146,18 @@ const VAR_ITEMS = [
  * the same findings, so nothing here describes a feature set: the only thing
  * that changes across the three is the per-ground rate.
  */
+/**
+ * Shown once under the three bands rather than inside each. These are the
+ * words already on the page, not a feature matrix: the point is that the list
+ * is identical whichever band you land in.
+ */
+const INCLUDED = [
+  "Scoresheets",
+  "VAR-o1",
+  "The same three findings",
+  "First centre free for one month",
+]
+
 const BANDS = [
   { name: "Site", range: "1–15 audited grounds", rate: "₹1,800" },
   { name: "Chain", range: "16–40 audited grounds", rate: "₹1,300" },
@@ -1088,24 +1100,70 @@ export function AzurroLanding() {
                 <motion.div
                   key={band.name}
                   variants={fadeUp}
-                  className="flex flex-col bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+                  className="flex flex-col bg-card p-[clamp(24px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]"
                 >
-                  <div className="mb-5 inline-flex self-start bg-secondary px-1.5 py-px font-mono text-xs tracking-[0.04em] text-muted-foreground">
-                    {band.name.toUpperCase()}
-                  </div>
-                  <div className="mb-2 text-[15px] leading-[1.6] text-muted-foreground">
+                  <h3 className="mb-2 text-[clamp(28px,3.2vw,36px)] leading-none">
+                    {band.name}
+                  </h3>
+                  <p className="mb-8 text-[15px] leading-[1.6] text-muted-foreground">
                     {band.range}
-                  </div>
-                  <div className="mt-auto pt-4">
-                    <span className="text-[clamp(36px,4.5vw,52px)] leading-none text-foreground">
-                      {band.rate}
-                    </span>
-                    <span className="mt-2 block font-mono text-xs text-muted-foreground">
-                      per ground / month
-                    </span>
+                  </p>
+                  <div className="mt-auto">
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-[clamp(40px,4vw,60px)] leading-[1.05] font-medium text-foreground tabular-nums">
+                        {band.rate}
+                      </span>
+                      <span className="text-[15px] whitespace-nowrap text-muted-foreground">
+                        / ground
+                      </span>
+                    </div>
+                    <p className="mt-2 font-mono text-xs text-muted-foreground">
+                      BILLED MONTHLY
+                    </p>
+                    <motion.a
+                      href="#contact"
+                      onClick={openQuiz}
+                      whileTap={tap}
+                      className={`${outlineBtn} mt-7 min-h-12 w-full justify-center px-4 font-medium`}
+                    >
+                      See if your centre fits
+                    </motion.a>
                   </div>
                 </motion.div>
               ))}
+            </motion.div>
+
+            {/* One shared list, not three. Every band gets exactly the same
+                thing, so a per-card checklist would draw a comparison that
+                does not exist. */}
+            <motion.div
+              className="mt-2 bg-card p-[clamp(24px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]"
+              variants={stagger(0.07)}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+            >
+              <motion.div
+                variants={fadeUpTight}
+                className="mb-5 font-mono text-xs text-muted-foreground"
+              >
+                ON EVERY BAND
+              </motion.div>
+              <motion.div
+                variants={stagger(0.07)}
+                className="grid gap-x-10 gap-y-4 sm:grid-cols-2"
+              >
+                {INCLUDED.map((item) => (
+                  <motion.div
+                    key={item}
+                    variants={fadeUpTight}
+                    className="flex items-center gap-3"
+                  >
+                    <Check className="size-4 shrink-0 text-foreground" />
+                    <span className="text-[15px] text-foreground">{item}</span>
+                  </motion.div>
+                ))}
+              </motion.div>
             </motion.div>
 
             <motion.div
