@@ -13,7 +13,7 @@ import {
   TooltipProvider,
 } from "@/components/ui/tooltip";
 import { Tagline } from "@/components/pro-blocks/landing-page/tagline";
-import { VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 const pricingData = {
   plans: [
