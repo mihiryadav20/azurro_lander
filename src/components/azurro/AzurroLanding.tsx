@@ -6,7 +6,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react"
-import { Check, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import logo from "@/assets/azurro-logo.png"
 import markScoresheets from "@/assets/mark-scoresheets.png"
 import markVaro1 from "@/assets/mark-varo1.png"
@@ -141,29 +141,6 @@ const VAR_ITEMS = [
   { title: "Overtime play", desc: "Game ran past the slot it was booked for." },
 ]
 
-/**
- * Bands, not tiers. Every band gets the same Scoresheets, the same VAR-o1 and
- * the same findings, so nothing here describes a feature set: the only thing
- * that changes across the three is the per-ground rate.
- */
-/**
- * Shown once under the three bands rather than inside each. These are the
- * words already on the page, not a feature matrix: the point is that the list
- * is identical whichever band you land in.
- */
-const INCLUDED = [
-  "Scoresheets",
-  "VAR-o1",
-  "The same three findings",
-  "First centre free for one month",
-]
-
-const BANDS = [
-  { name: "Site", range: "1–15 audited grounds", rate: "₹1,800" },
-  { name: "Chain", range: "16–40 audited grounds", rate: "₹1,300" },
-  { name: "Estate", range: "41+ audited grounds", rate: "₹1,100" },
-]
-
 const OFFER_ITEMS = [
   {
     title: "One small PC",
@@ -193,22 +170,6 @@ const FAQS = [
     a: "Yes. We connect to the DVR or NVR you already have, over RTSP. No new cameras, no rewiring.",
   },
   {
-    q: "What is an audited ground?",
-    a: "One VAR-o1 can read, with the camera sending. We grade every ground at install. If we can't see it, it isn't on the invoice.",
-  },
-  {
-    q: "Most of my centres have one ground each.",
-    a: "You still pay per ground. Thirty single-ground centres is thirty grounds, which is Chain, ₹39,000 a month. We don't charge per centre.",
-  },
-  {
-    q: "What happens between bands?",
-    a: "Your bill is the band rate, or the previous band's total at its maximum, whichever is higher. You never pay less by growing, and never more for crossing a line.",
-  },
-  {
-    q: "Do the three plans include different things?",
-    a: "No. Same register, same cameras, same three findings. The rate changes at 16 audited grounds and at 41.",
-  },
-  {
     q: "Will my staff actually use it?",
     a: "A booking takes seconds to enter, faster than writing it down. The grid is the only screen they need.",
   },
@@ -223,14 +184,6 @@ const FAQS = [
   {
     q: "What happens in a month when you find nothing?",
     a: "Most months, that's what happens. Staff know the grounds are counted, so it stops. You still get proof we looked: every camera, every fifteen seconds, all month.",
-  },
-  {
-    q: "When does the free month start?",
-    a: "The morning your first centre goes live. Fitting the box doesn't start the clock.",
-  },
-  {
-    q: "What happens on day 31?",
-    a: "You go on Site, Chain or Estate from your audited count that month. Or you walk.",
   },
 ]
 
@@ -1056,8 +1009,8 @@ export function AzurroLanding() {
                   that&apos;s usually a manager question, not a market one.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
-                  Every ground you own counts toward one rate. More grounds,
-                  lower rate, one invoice.
+                  Second centre onwards is half price. Having more than one is
+                  the whole point.
                 </p>
               </motion.div>
             </div>
@@ -1086,124 +1039,27 @@ export function AzurroLanding() {
                 <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
                   Per audited ground, per month.
                 </h2>
-                <p className="max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
+                {/* TODO: put the real figure here. Without a number an owner
+                    cannot approve this himself, and the call becomes
+                    mandatory — which loses the self-serve buyer. */}
+                <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
+                  A single caught slot covers about a quarter.
+                </p>
+              </motion.div>
+              <motion.div
+                variants={fadeUp}
+                className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              >
+                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   You pay for grounds we can read. If we can&apos;t read one, we
                   say so before install and it stays off the invoice.
                 </p>
+                <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
+                  Second centre onwards at half. No setup fee, no lock-in on the
+                  cameras you already own.
+                </p>
               </motion.div>
             </div>
-
-            {/* Three bands, equal weight. Nothing is promoted, badged or
-                highlighted: they differ only by rate, and any visual emphasis
-                would imply a feature difference that does not exist. One
-                column below md so the rate stays legible on a phone. */}
-            <motion.div
-              className="mt-[clamp(28px,4vw,48px)] grid gap-2 md:grid-cols-3"
-              variants={stagger(0.09)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-            >
-              {BANDS.map((band) => (
-                <motion.div
-                  key={band.name}
-                  variants={fadeUp}
-                  className="flex flex-col bg-card p-[clamp(24px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]"
-                >
-                  <h3 className="mb-2 text-[clamp(28px,3.2vw,36px)] leading-none">
-                    {band.name}
-                  </h3>
-                  <p className="mb-8 text-[15px] leading-[1.6] text-muted-foreground">
-                    {band.range}
-                  </p>
-                  <div className="mt-auto">
-                    <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-display text-[clamp(46px,4.6vw,68px)] leading-[0.95] text-foreground tabular-nums">
-                        {band.rate}
-                      </span>
-                      <span className="text-[15px] whitespace-nowrap text-muted-foreground">
-                        / ground
-                      </span>
-                    </div>
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">
-                      BILLED MONTHLY
-                    </p>
-                    <motion.a
-                      href="#contact"
-                      onClick={openQuiz}
-                      whileTap={tap}
-                      className={`${outlineBtn} mt-7 min-h-12 w-full justify-center px-4 font-medium`}
-                    >
-                      See if your centre fits
-                    </motion.a>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-
-            {/* One shared list, not three. Every band gets exactly the same
-                thing, so a per-card checklist would draw a comparison that
-                does not exist. */}
-            <motion.div
-              className="mt-2 bg-card p-[clamp(24px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]"
-              variants={stagger(0.07)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-            >
-              <motion.div
-                variants={fadeUpTight}
-                className="mb-5 font-mono text-xs text-muted-foreground"
-              >
-                ON EVERY BAND
-              </motion.div>
-              <motion.div
-                variants={stagger(0.07)}
-                className="grid gap-x-10 gap-y-4 sm:grid-cols-2"
-              >
-                {INCLUDED.map((item) => (
-                  <motion.div
-                    key={item}
-                    variants={fadeUpTight}
-                    className="flex items-center gap-3"
-                  >
-                    <Check className="size-4 shrink-0 text-foreground" />
-                    <span className="text-[15px] text-foreground">{item}</span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              className="mt-[clamp(24px,3vw,36px)] flex flex-col gap-4"
-              variants={stagger(0.09)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-            >
-              <motion.p
-                variants={fadeUpTight}
-                className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground"
-              >
-                Same Scoresheets, same VAR-o1, same findings on all three. The
-                plan is how many grounds you have, not which features you get.
-              </motion.p>
-              <motion.p
-                variants={fadeUpTight}
-                className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground"
-              >
-                We charge per ground, never per centre. One ground at a school
-                is one ground. Thirty of them is thirty grounds, at the Chain
-                rate, on one invoice.
-              </motion.p>
-              <motion.p
-                variants={fadeUpTight}
-                className="max-w-[62ch] text-base leading-[1.6] text-foreground"
-              >
-                First centre free for one month. No setup fee, no lock-in on the
-                cameras you already own.
-              </motion.p>
-            </motion.div>
           </motion.div>
         </section>
 
@@ -1265,10 +1121,6 @@ export function AzurroLanding() {
               <p className="mb-3 max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground">
                 You also find out which of your grounds we can read properly.
                 Better to know that now than after an invoice.
-              </p>
-              <p className="mb-3 max-w-[46ch] text-[15px] leading-[1.6] text-foreground">
-                On day 31 you pick a plan from your audited count. If it
-                isn&apos;t for you, nothing carries over.
               </p>
               <p className="max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground opacity-75">
                 We&apos;ll ask for your name, phone, business, city, and how
