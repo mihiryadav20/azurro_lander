@@ -23,7 +23,6 @@
   "menuAccent": "subtle",
   "registries": {
     "@magicui": "https://magicui.design/r/{name}",
-    "@efferd": "https://efferd.com/r/{style}/{name}.json",
-    "@shadcndesign": "https://shadcndesign-free.vercel.app/r/{name}.json"
+    "@efferd": "https://efferd.com/r/{style}/{name}.json"
   }
 }
