@@ -84,8 +84,8 @@ export function Footer({ base = "" }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-[13px] text-muted-foreground">
             <p>
-              &copy; {new Date().getFullYear()} Azurro · Bangalore and Navi
-              Mumbai
+              &copy; {new Date().getFullYear()} Azurro · Koramangala,
+              Bangalore
             </p>
             <a
               className="inline-flex min-h-11 items-center font-mono transition-colors hover:text-foreground"
