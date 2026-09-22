@@ -14,6 +14,25 @@
       name="description"
       content="Azurro audits the games your booking system can't see: games played on court that never made it into the register."
     />
+    <!-- This page is sent as a link in outreach email and on LinkedIn, so the
+         unfurled preview is part of the page. It is the only page on the site
+         carrying Open Graph tags; the others are not linked out this way.
+         og:image is served from public/ rather than src/assets/ because Vite
+         content-hashes the latter, and an unfurl needs a stable absolute URL. -->
+    <meta
+      property="og:title"
+      content="Your booking system can only check the bookings that were entered."
+    />
+    <meta
+      property="og:description"
+      content="Azurro audits the games your booking system can't see: games played on court that never made it into the register."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://azurro.co.in/audits" />
+    <meta
+      property="og:image"
+      content="https://azurro.co.in/og/azurro-banner.png"
+    />
     <title>Audits · Azurro</title>
   </head>
   <body>
