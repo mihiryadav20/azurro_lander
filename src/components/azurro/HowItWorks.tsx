@@ -413,7 +413,7 @@ export function HowItWorks() {
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <motion.a
-              href="mailto:hello@azurro.in?subject=Survey%20call"
+              href="mailto:hello@azurro.co.in?subject=Survey%20call"
               onClick={openQuiz}
               whileTap={tap}
               className={`${primaryBtn} min-h-12 px-[22px]`}
@@ -421,10 +421,10 @@ export function HowItWorks() {
               Book a survey call
             </motion.a>
             <a
-              href="mailto:hello@azurro.in"
+              href="mailto:hello@azurro.co.in"
               className="inline-flex min-h-11 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
             >
-              hello@azurro.in
+              hello@azurro.co.in
             </a>
           </div>
         </Section>
