@@ -6,14 +6,15 @@ import { defineConfig } from "vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Two documents, not a client-side router: the Worker serves static assets
-  // with no SPA fallback, so a real how-it-works.html is what makes the URL
-  // survive a refresh or a link someone forwards.
+  // Separate documents, not a client-side router: the Worker serves static
+  // assets with no SPA fallback, so a real .html per page is what makes each
+  // URL survive a refresh or a link someone forwards.
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
         howItWorks: path.resolve(__dirname, "how-it-works.html"),
+        audits: path.resolve(__dirname, "audits.html"),
       },
     },
   },
