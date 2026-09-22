@@ -1158,7 +1158,7 @@ export function AzurroLanding() {
               </div>
               <div className="flex w-full flex-col items-start gap-3">
                 <motion.a
-                  href="mailto:hello@azurro.in?subject=Demo%20request"
+                  href="mailto:hello@azurro.co.in?subject=Demo%20request"
                   onClick={openQuiz}
                   whileTap={tap}
                   className={`${primaryBtn} min-h-12 w-full max-w-[360px] justify-center px-[18px]`}
@@ -1169,10 +1169,10 @@ export function AzurroLanding() {
                   WE CAN TAKE THREE CENTRES THIS QUARTER
                 </span>
                 <a
-                  href="mailto:hello@azurro.in"
+                  href="mailto:hello@azurro.co.in"
                   className="inline-flex min-h-11 items-center font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  hello@azurro.in
+                  hello@azurro.co.in
                 </a>
               </div>
             </motion.div>

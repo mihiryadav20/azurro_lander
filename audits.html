@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <meta
+      name="description"
+      content="Azurro audits the games your booking system can't see: games played on court that never made it into the register."
+    />
+    <!-- This page is sent as a link in outreach email and on LinkedIn, so the
+         unfurled preview is part of the page. It is the only page on the site
+         carrying Open Graph tags; the others are not linked out this way.
+         og:image is served from public/ rather than src/assets/ because Vite
+         content-hashes the latter, and an unfurl needs a stable absolute URL. -->
+    <meta
+      property="og:title"
+      content="Your booking system can only check the bookings that were entered."
+    />
+    <meta
+      property="og:description"
+      content="Azurro audits the games your booking system can't see: games played on court that never made it into the register."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://azurro.co.in/audits" />
+    <meta
+      property="og:image"
+      content="https://azurro.co.in/og/azurro-banner.png"
+    />
+    <title>Audits · Azurro</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/audits.tsx"></script>
+  </body>
+</html>

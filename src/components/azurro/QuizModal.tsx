@@ -508,10 +508,10 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                         Done
                       </button>
                       <a
-                        href="mailto:hello@azurro.in"
+                        href="mailto:hello@azurro.co.in"
                         className="font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        hello@azurro.in
+                        hello@azurro.co.in
                       </a>
                     </div>
                   </motion.div>

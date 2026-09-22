@@ -89,9 +89,9 @@ export function Footer({ base = "" }: FooterProps) {
             </p>
             <a
               className="inline-flex min-h-11 items-center font-mono transition-colors hover:text-foreground"
-              href="mailto:hello@azurro.in"
+              href="mailto:hello@azurro.co.in"
             >
-              hello@azurro.in
+              hello@azurro.co.in
             </a>
           </div>
         </motion.div>
