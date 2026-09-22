@@ -1,17 +1,7 @@
-import { useEffect, useState } from "react"
-import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { MotionConfig } from "motion/react"
 
 import logo from "@/assets/azurro-logo.png"
-import loaderAnimation from "@/assets/loader.webp"
 import { Footer } from "@/components/footer"
-import { QuizModal } from "@/components/azurro/QuizModal"
-import { overlay, overlayContent } from "@/components/azurro/motion"
-
-/** How long the loader holds before the confirmation takes over. */
-const LOADER_MS = 5000
-
-const primaryBtn =
-  "inline-flex items-center bg-primary text-primary-foreground text-sm font-semibold transition-opacity hover:opacity-85"
 
 /**
  * Same document system as how-it-works: one measured column beside a mono
@@ -20,8 +10,12 @@ const primaryBtn =
  * The constants and the Section helper are copied from HowItWorks.tsx rather
  * than imported, because that file is out of scope for this change and hoisting
  * them into a shared module would mean editing it. The copies differ in one
- * way: no motion. This page's body is static by design, so the stagger and
- * fade variants are dropped and the wrappers are plain elements.
+ * way: no motion. This page is static, so the stagger and fade variants are
+ * dropped and the wrappers are plain elements.
+ *
+ * The page carries no call to action. The reader is sent here from an outreach
+ * email or a LinkedIn message, so the conversation is already open; the only
+ * onward link is to the installation detail on how-it-works.
  */
 const shell = "mx-auto w-full max-w-[1100px] px-6"
 const sectionRow =
@@ -58,8 +52,7 @@ function Section({
   label,
   children,
 }: {
-  /** Omitted on the closing call to action, which carries no section heading. */
-  label?: string
+  label: string
   children: React.ReactNode
 }) {
   return (
@@ -67,7 +60,7 @@ function Section({
       <div
         className={`${sectionRow} border-t border-border pt-[clamp(28px,4vw,48px)]`}
       >
-        {label ? <h2 className={railLabel}>{label}</h2> : <div aria-hidden />}
+        <h2 className={railLabel}>{label}</h2>
         <div>{children}</div>
       </div>
     </section>
@@ -75,22 +68,13 @@ function Section({
 }
 
 export function Audits() {
-  const [stage, setStage] = useState<"idle" | "quiz" | "loader" | "thanks">(
-    "idle"
-  )
-
-  useEffect(() => {
-    if (stage !== "loader") return
-    const timer = setTimeout(() => setStage("thanks"), LOADER_MS)
-    return () => clearTimeout(timer)
-  }, [stage])
-
   return (
+    /* Nothing on the page itself animates. MotionConfig is still here because
+       the shared Footer animates its own wordmark, and this is what makes that
+       respect a reduced-motion preference. */
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip">
-        {/* Same header as how-it-works, minus its call to action button: the
-            design direction for this page asks for a single, restrained CTA,
-            and that one sits at the end of the document. */}
+        {/* Same header as how-it-works, minus its call to action button. */}
         <div className="sticky top-0 z-30 border-b border-border bg-background">
           <div className="mx-auto flex max-w-[1100px] items-center gap-x-2 px-6 py-3">
             <a
@@ -183,82 +167,9 @@ export function Audits() {
           </p>
         </Section>
 
-        <Section>
-          <button
-            type="button"
-            onClick={() => setStage("quiz")}
-            className={`${primaryBtn} min-h-11 px-[22px]`}
-          >
-            Talk to us
-          </button>
-        </Section>
-
         <div className="pt-[clamp(48px,8vw,96px)]">
           <Footer base="/" />
         </div>
-
-        <QuizModal
-          open={stage === "quiz"}
-          onClose={() => setStage("idle")}
-          onDone={() => setStage("loader")}
-        />
-
-        <AnimatePresence mode="wait">
-          {stage === "loader" && (
-            <motion.div
-              key="loader"
-              role="status"
-              aria-label="Submitting"
-              variants={overlay}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="fixed inset-0 z-[60] flex items-center justify-center bg-black"
-            >
-              <motion.img
-                variants={overlayContent}
-                src={loaderAnimation}
-                alt=""
-                className="h-auto w-[min(78vw,420px)]"
-              />
-            </motion.div>
-          )}
-
-          {stage === "thanks" && (
-            <motion.div
-              key="thanks"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Thanks"
-              variants={overlay}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-6"
-              onClick={() => setStage("idle")}
-            >
-              <motion.div
-                variants={overlayContent}
-                onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-[420px] border border-border bg-background p-8"
-              >
-                <p className="mb-2 font-display text-[32px] leading-none text-foreground">
-                  Got it.
-                </p>
-                <p className="text-base leading-normal text-muted-foreground">
-                  We&apos;ll call within one working day.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setStage("idle")}
-                  className={`${primaryBtn} mt-6 min-h-11 justify-center px-[22px]`}
-                >
-                  Close
-                </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </MotionConfig>
   )
