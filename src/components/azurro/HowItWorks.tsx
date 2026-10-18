@@ -5,6 +5,7 @@ import logo from "@/assets/azurro-logo.png"
 import loaderAnimation from "@/assets/loader.webp"
 import markVaro1 from "@/assets/mark-varo1.png"
 import { Footer } from "@/components/footer"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { QuizModal } from "@/components/azurro/QuizModal"
 import {
   fadeUp,
@@ -160,6 +161,9 @@ export function HowItWorks() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip">
+        {/* Reading position, above the sticky header and below the quiz
+            overlay. Same treatment as the other two pages. */}
+        <ScrollProgress className="bg-[#1E90FF] bg-none" />
         <div className="sticky top-0 z-30 border-b border-border bg-background">
           <div className="mx-auto flex max-w-[1100px] items-center gap-x-2 px-6 py-3">
             <a
