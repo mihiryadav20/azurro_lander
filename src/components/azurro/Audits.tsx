@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react"
 
 import logo from "@/assets/azurro-logo.png"
 import { Footer } from "@/components/footer"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 
 /**
  * Same document system as how-it-works: one measured column beside a mono
@@ -74,6 +75,9 @@ export function Audits() {
        respect a reduced-motion preference. */
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip">
+        {/* Reading position, above the sticky header. Same treatment as the
+            landing page: bg-none drops the component's stock gradient. */}
+        <ScrollProgress className="bg-[#1E90FF] bg-none" />
         {/* Same header as how-it-works, minus its call to action button. */}
         <div className="sticky top-0 z-30 border-b border-border bg-background">
           <div className="mx-auto flex max-w-[1100px] items-center gap-x-2 px-6 py-3">

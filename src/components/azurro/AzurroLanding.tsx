@@ -13,6 +13,7 @@ import markVaro1 from "@/assets/mark-varo1.png"
 import loaderAnimation from "@/assets/loader.webp"
 import { Footer } from "@/components/footer"
 import { QuizModal } from "@/components/azurro/QuizModal"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { WordRotate } from "@/components/ui/word-rotate"
 import {
   AnimatedSpan,
@@ -284,6 +285,10 @@ export function AzurroLanding() {
           which makes this div the sticky header's scroll container and kills
           the stick. `clip` contains the rails without creating one. */}
       <div className="relative z-0 min-h-full overflow-x-clip bg-background">
+        {/* Reading position, above the sticky header and below the quiz
+            overlay. bg-none drops the component's stock purple-to-orange
+            gradient; the rule is the one piece of colour on the page. */}
+        <ScrollProgress className="bg-[#1E90FF] bg-none" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[-1] opacity-40"
