@@ -58,14 +58,25 @@ const navLink =
 // has to step at `nav` the way it did when the header itself changed height.
 const sectionPad =
   "mx-auto max-w-[1200px] px-6 pt-[clamp(56px,9vw,96px)] scroll-mt-[77px]"
-// Below sm the terminal is narrower than its own longest line — whitespace-pre
-// there puts the tail of every line (the POST and its status) behind a nested
-// horizontal scroll. break-all wraps at the column the way a real narrow
-// terminal does; Chrome breaks after a hyphen no matter what, so wrapping on
-// word boundaries would split in-roi anyway, just with a ragged edge.
+// Below sm the terminal is narrower than its longest line. whitespace-pre
+// would hide each line's tail behind a nested horizontal scroll, and
+// break-all split tokens mid-word ("occup|ied"). So phones get
+// whitespace-normal, and termText (below) makes it wrap only between columns.
 const termLine =
-  "font-mono whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal " +
+  "font-mono whitespace-normal sm:whitespace-pre " +
   "text-[clamp(11px,2.2cqw,12px)] leading-[1.72]"
+// Built at runtime: Prettier rewrites a "\u00a0" escape into an invisible
+// literal, which any editor could quietly turn back into a plain space.
+const NBSP = String.fromCharCode(0xa0)
+// A terminal line separates its columns with runs of two or more spaces.
+// This joins the words inside each column with no-break spaces, and makes the
+// indent no-break too, since whitespace-normal would strip it. From sm up,
+// whitespace-pre shows the same aligned columns: a no-break space renders like
+// any other. The spaces around a · are left alone so summaries can still wrap.
+const termText = (line: string) =>
+  line
+    .replace(/^ +/, (indent) => NBSP.repeat(indent.length))
+    .replace(/([^\s·]) (?=[^\s·])/g, (_, ch: string) => ch + NBSP)
 const mobileNavLink =
   "flex min-h-11 items-center border-b border-border px-1 text-[15px] text-muted-foreground " +
   "transition-colors last:border-b-0 hover:text-foreground"
@@ -931,26 +942,36 @@ export function AzurroLanding() {
                     {"> varo run --interval 15"}
                   </TypingAnimation>
                   <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {"VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"}
+                    {termText(
+                      "VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {
+                    {termText(
                       "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
-                    }
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan
                     className={`${termLine} mt-[1.72em] text-green-500`}
                   >
-                    {"  GR1   14:02:18   people 6   slot 19:00   occupied"}
+                    {termText(
+                      "  GR1   14:02:18   people 6   slot 19:00   occupied"
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {"  GR2   14:02:18   people 0   slot 19:00   empty"}
+                    {termText(
+                      "  GR2   14:02:18   people 0   slot 19:00   empty"
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {"  GR3   14:02:19   people 4   slot 19:00   occupied"}
+                    {termText(
+                      "  GR3   14:02:19   people 4   slot 19:00   occupied"
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {"  PB3   14:02:19   people 0   slot 19:00   empty"}
+                    {termText(
+                      "  PB3   14:02:19   people 0   slot 19:00   empty"
+                    )}
                   </AnimatedSpan>
                   <TypingAnimation
                     duration={26}
@@ -959,12 +980,12 @@ export function AzurroLanding() {
                     {"> varo slot --date 12-09"}
                   </TypingAnimation>
                   <AnimatedSpan className={`${termLine} text-blue-500`}>
-                    {
+                    {termText(
                       "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
-                    }
+                    )}
                   </AnimatedSpan>
                   <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {"  9 grounds · 5,760 samples · 1 finding"}
+                    {termText("  9 grounds · 5,760 samples · 1 finding")}
                   </AnimatedSpan>
                 </Terminal>
               </motion.div>
