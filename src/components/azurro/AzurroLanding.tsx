@@ -626,7 +626,7 @@ export function AzurroLanding() {
               href="#register"
               variants={fadeUp}
               whileTap={tap}
-              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)]"
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-8 flex items-start justify-between gap-4">
@@ -668,7 +668,7 @@ export function AzurroLanding() {
               href="/how-it-works"
               variants={fadeUp}
               whileTap={tap}
-              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)]"
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-8 flex items-start justify-between gap-4">
