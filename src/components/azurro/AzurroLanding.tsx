@@ -650,10 +650,10 @@ export function AzurroLanding() {
                 </p>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
-                <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
+                <span className="text-xs tracking-[0.08em] text-muted-foreground">
                   REGISTER SAYS
                 </span>
-                <span className="text-[13px] text-foreground">
+                <span className="text-sm text-foreground">
                   GR3 · 19:00 · Booked · Paid
                 </span>
               </div>
@@ -690,10 +690,10 @@ export function AzurroLanding() {
                 </p>
               </div>
               <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
-                <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
+                <span className="text-xs tracking-[0.08em] text-muted-foreground">
                   CAMERAS SAW
                 </span>
-                <span className="text-[13px] text-foreground">
+                <span className="text-sm text-foreground">
                   GR3 · 19:00 · 4 people
                 </span>
               </div>
