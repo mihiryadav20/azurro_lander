@@ -624,16 +624,18 @@ export function AzurroLanding() {
               variants={fadeUp}
               className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
             >
-              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-                THE REGISTER
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <img
+                  src={markScoresheets}
+                  alt=""
+                  width={80}
+                  height={80}
+                  className="block size-20 object-contain"
+                />
+                <span className="font-mono text-xs text-muted-foreground">
+                  01 / THE REGISTER
+                </span>
               </div>
-              <img
-                src={markScoresheets}
-                alt=""
-                width={80}
-                height={80}
-                className="mb-4 block size-20 object-contain"
-              />
               <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
               <p className="text-base leading-normal text-muted-foreground">
                 Bookings, payments, credits, stock. Everything your centre takes
@@ -649,16 +651,18 @@ export function AzurroLanding() {
               whileTap={tap}
               className="group flex flex-col bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
-              <div className="mb-5 inline-flex self-start bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-                THE CHECK
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <img
+                  src={markVaro1}
+                  alt=""
+                  width={80}
+                  height={80}
+                  className="block size-20 object-contain"
+                />
+                <span className="font-mono text-xs text-muted-foreground">
+                  02 / THE CHECK
+                </span>
               </div>
-              <img
-                src={markVaro1}
-                alt=""
-                width={80}
-                height={80}
-                className="mb-4 block size-20 object-contain"
-              />
               <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
               <p className="mb-5 text-base leading-normal text-muted-foreground">
                 It watches the grounds and tells you what actually happened, not
