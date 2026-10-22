@@ -270,28 +270,6 @@ export function AzurroLanding() {
   const [catchIndex, setCatchIndex] = useState(FIRST_CATCH)
   const [catchRow, catchCol] = CATCH_SLOTS[catchIndex]
 
-  // On a phone the grid is wider than the screen and opens on the first four
-  // slots, which leaves the catch — the only cell the mock exists to show —
-  // off the right edge behind a swipe most people will not make. Nudge it into
-  // view once, the first time the grid is looked at, and then leave the
-  // scroll position alone so a reader who has swiped keeps their place.
-  const scrollerRef = useRef<HTMLDivElement>(null)
-  const nudged = useRef(false)
-  useEffect(() => {
-    if (!gridInView || nudged.current) return
-    const scroller = scrollerRef.current
-    const catchCell = scroller?.querySelector<HTMLElement>("[data-catch]")
-    if (!scroller || !catchCell) return
-    if (scroller.scrollWidth <= scroller.clientWidth) return
-    nudged.current = true
-    const target =
-      catchCell.offsetLeft - (scroller.clientWidth - catchCell.offsetWidth) / 2
-    scroller.scrollTo({
-      left: Math.max(0, target),
-      behavior: reduceMotion ? "auto" : "smooth",
-    })
-  }, [gridInView, reduceMotion])
-
   useEffect(() => {
     if (reduceMotion || !gridInView || CATCH_SLOTS.length < 2) return
     const move = setInterval(() => {
@@ -502,81 +480,61 @@ export function AzurroLanding() {
                 and all 24 cells fit with no scrolling. The markup stays in row
                 order (time header, then each ground's label and six cells);
                 flowing it into columns of seven is the whole transposition. */}
-            <div
-              ref={scrollerRef}
-              className="overflow-x-auto overscroll-x-contain"
+            <motion.div
+              className="grid grid-flow-col grid-cols-[auto_repeat(4,minmax(0,1fr))] grid-rows-[auto_repeat(6,auto)] gap-1 font-mono text-[11px] text-muted-foreground sm:grid-flow-row sm:grid-cols-[clamp(72px,16vw,110px)_repeat(6,minmax(0,1fr))] sm:grid-rows-none"
+              variants={{ hidden: {}, visible: {} }}
             >
-              <motion.div
-                className="grid grid-flow-col grid-cols-[auto_repeat(4,minmax(0,1fr))] grid-rows-[auto_repeat(6,auto)] gap-1 font-mono text-[11px] text-muted-foreground sm:min-w-[440px] sm:grid-flow-row sm:grid-cols-[clamp(72px,16vw,110px)_repeat(6,minmax(0,1fr))] sm:grid-rows-none"
-                variants={{ hidden: {}, visible: {} }}
-              >
-                {/* The label column stays put while the slots scroll under it,
-                    so a reader who has swiped to a later slot can still tell
-                    which ground a row is. bg-card because the cells would
-                    otherwise show through as they pass beneath. */}
-                <span className="sticky left-0 z-10 bg-card" />
-                {TIMES.map((t, i) => (
-                  <motion.span
-                    key={t}
-                    variants={gridCell}
-                    custom={i}
-                    className="self-center sm:self-auto sm:pb-1"
-                  >
-                    {t}
-                  </motion.span>
-                ))}
+              <span />
+              {TIMES.map((t, i) => (
+                <motion.span
+                  key={t}
+                  variants={gridCell}
+                  custom={i}
+                  className="self-center sm:self-auto sm:pb-1"
+                >
+                  {t}
+                </motion.span>
+              ))}
 
-                {OCCUPANCY_ROWS.map((row, r) => (
-                  <Fragment key={row.label}>
-                    <motion.span
-                      variants={gridCell}
-                      custom={0}
-                      className="sticky left-0 z-10 flex items-end justify-center bg-card pb-1 sm:h-9 sm:items-center sm:justify-start sm:pb-0"
-                    >
-                      <span className="sm:hidden">{row.short}</span>
-                      <span className="hidden sm:inline">{row.label}</span>
-                    </motion.span>
-                    {row.cells.map((cell, i) => {
-                      // The key carries the cell's state so a slot that gains or
-                      // loses the catch remounts and replays its animation
-                      // instead of silently swapping class names.
-                      const isCatch = r === catchRow && i === catchCol
-                      return isCatch ? (
-                        <motion.div
-                          key={`${i}-catch`}
-                          data-catch=""
-                          variants={unbookedCell}
-                          className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-[0.04em] text-primary-foreground"
-                        >
-                          UNBOOKED
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key={`${i}-${cell}`}
-                          variants={gridCell}
-                          custom={i}
-                          className={
-                            cell === "booked"
-                              ? "h-9 bg-secondary"
-                              : "h-9 border border-border"
-                          }
-                        />
-                      )
-                    })}
-                  </Fragment>
-                ))}
-              </motion.div>
-            </div>
-            {/* The grid only overflows below md, so the hint only shows there.
-                A fade at the scroll edge was the alternative and it would hide
-                the last slot at the end of the scroll — not acceptable on the
-                one block that is meant to be read cell by cell. */}
-            <p
-              aria-hidden="true"
-              className="pt-3 font-mono text-[10px] tracking-[0.04em] text-muted-foreground md:hidden"
-            >
-              SWIPE FOR LATER SLOTS →
-            </p>
+              {OCCUPANCY_ROWS.map((row, r) => (
+                <Fragment key={row.label}>
+                  <motion.span
+                    variants={gridCell}
+                    custom={0}
+                    className="flex items-end justify-center pb-1 sm:h-9 sm:items-center sm:justify-start sm:pb-0"
+                  >
+                    <span className="sm:hidden">{row.short}</span>
+                    <span className="hidden sm:inline">{row.label}</span>
+                  </motion.span>
+                  {row.cells.map((cell, i) => {
+                    // The key carries the cell's state so a slot that gains or
+                    // loses the catch remounts and replays its animation
+                    // instead of silently swapping class names.
+                    const isCatch = r === catchRow && i === catchCol
+                    return isCatch ? (
+                      <motion.div
+                        key={`${i}-catch`}
+                        variants={unbookedCell}
+                        className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-[0.04em] text-primary-foreground"
+                      >
+                        UNBOOKED
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key={`${i}-${cell}`}
+                        variants={gridCell}
+                        custom={i}
+                        className={
+                          cell === "booked"
+                            ? "h-9 bg-secondary"
+                            : "h-9 border border-border"
+                        }
+                      />
+                    )
+                  })}
+                </Fragment>
+              ))}
+            </motion.div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 font-mono text-[11px] text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <span className="block h-3 w-3 bg-secondary" />
