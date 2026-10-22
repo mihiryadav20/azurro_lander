@@ -515,7 +515,7 @@ export function AzurroLanding() {
                       <motion.div
                         key={`${i}-catch`}
                         variants={unbookedCell}
-                        className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-[0.04em] text-primary-foreground"
+                        className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-normal text-primary-foreground min-[360px]:text-[11px] sm:tracking-[0.04em]"
                       >
                         UNBOOKED
                       </motion.div>
