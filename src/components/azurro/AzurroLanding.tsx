@@ -944,11 +944,8 @@ export function AzurroLanding() {
             >
               05 / GETTING STARTED
             </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
-              <motion.div
-                variants={fadeUp}
-                className="max-w-[460px] flex-[1_1_300px]"
-              >
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-10">
+              <motion.div variants={fadeUp}>
                 <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
                   Half a day per centre.
                 </h2>
@@ -962,7 +959,7 @@ export function AzurroLanding() {
               </motion.div>
               <motion.div
                 variants={fadeUp}
-                className="flex-[1.4_1_420px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
                 <div className="mb-4 font-mono text-xs text-muted-foreground">
                   INSTALL CHECKLIST
