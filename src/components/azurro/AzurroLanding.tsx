@@ -765,7 +765,7 @@ export function AzurroLanding() {
           </motion.div>
 
           <motion.div
-            className="bg-card shadow-[inset_0_0_0_1px_var(--border)]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-2"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
@@ -775,17 +775,15 @@ export function AzurroLanding() {
               <motion.div
                 key={item.title}
                 variants={fadeUpTight}
-                className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-6 gap-y-2 px-6 py-5 ${
-                  i < VAR_ITEMS.length - 1 ? "border-b border-border" : ""
-                }`}
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <div className="flex items-center gap-2">
-                  <span className="block h-1.5 w-1.5 bg-foreground" />
-                  <span className="text-[15px] font-medium text-foreground">
-                    {item.title}
-                  </span>
-                </div>
-                <p className="text-[15px] leading-[1.6] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-[clamp(28px,3vw,36px)] leading-none">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
                   {item.desc}
                 </p>
               </motion.div>
