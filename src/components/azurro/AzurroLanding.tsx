@@ -706,20 +706,21 @@ export function AzurroLanding() {
             </div>
           </motion.div>
 
+          {/* The 1px gap over bg-border draws the rules between cells. The
+              container tops out at three 300px columns, so six items always
+              fill whole rows and no bare gap colour shows through. */}
           <motion.div
-            className="bg-card shadow-[inset_0_0_0_1px_var(--border)]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-px bg-border p-px"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
           >
-            {REGISTER_ITEMS.map((item, i) => (
+            {REGISTER_ITEMS.map((item) => (
               <motion.div
                 key={item.title}
                 variants={fadeUpTight}
-                className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-6 gap-y-2 px-6 py-5 ${
-                  i < REGISTER_ITEMS.length - 1 ? "border-b border-border" : ""
-                }`}
+                className="bg-card px-6 py-7"
               >
                 <div className="flex items-center gap-2">
                   <span className="block h-1.5 w-1.5 bg-foreground" />
@@ -727,7 +728,7 @@ export function AzurroLanding() {
                     {item.title}
                   </span>
                 </div>
-                <p className="text-[15px] leading-[1.6] text-muted-foreground">
+                <p className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
                   {item.desc}
                 </p>
               </motion.div>
