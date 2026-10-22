@@ -622,27 +622,29 @@ export function AzurroLanding() {
           >
             <motion.div
               variants={fadeUp}
-              className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              className="flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)]"
             >
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <img
-                  src={markScoresheets}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="block size-20 object-contain"
-                />
-                <span className="font-mono text-xs text-muted-foreground">
-                  01 / THE REGISTER
-                </span>
+              <div className="flex-1 p-6">
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <img
+                    src={markScoresheets}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="block size-20 object-contain"
+                  />
+                  <span className="font-mono text-xs text-muted-foreground">
+                    01 / THE REGISTER
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
+                  Scoresheets
+                </h3>
+                <p className="text-base leading-normal text-muted-foreground">
+                  Bookings, payments, credits, stock. Everything your centre
+                  takes in, entered as the day runs.
+                </p>
               </div>
-              <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
-                Scoresheets
-              </h3>
-              <p className="text-base leading-normal text-muted-foreground">
-                Bookings, payments, credits, stock. Everything your centre takes
-                in, entered as the day runs.
-              </p>
             </motion.div>
             {/* The only card that leads anywhere. Setup is the first question
                 every owner asks about the camera half, and the answer is far
@@ -651,29 +653,32 @@ export function AzurroLanding() {
               href="/how-it-works"
               variants={fadeUp}
               whileTap={tap}
-              className="group flex flex-col bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <img
-                  src={markVaro1}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="block size-20 object-contain"
-                />
-                <span className="font-mono text-xs text-muted-foreground">
-                  02 / THE CHECK
-                </span>
+              <div className="flex-1 p-6">
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <img
+                    src={markVaro1}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="block size-20 object-contain"
+                  />
+                  <span className="font-mono text-xs text-muted-foreground">
+                    02 / THE CHECK
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
+                  VAR-o1
+                </h3>
+                <p className="text-base leading-normal text-muted-foreground">
+                  It watches the grounds and tells you what actually happened,
+                  not what was written down.
+                </p>
               </div>
-              <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
-                VAR-o1
-              </h3>
-              <p className="mb-5 text-base leading-normal text-muted-foreground">
-                It watches the grounds and tells you what actually happened, not
-                what was written down.
-              </p>
-              <span className="mt-auto inline-flex min-h-11 items-center font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
-                HOW SETUP WORKS →
+              <span className="flex min-h-14 items-center justify-between gap-3 border-t border-border px-6 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                HOW SETUP WORKS
+                <span aria-hidden="true">→</span>
               </span>
             </motion.a>
           </motion.div>
