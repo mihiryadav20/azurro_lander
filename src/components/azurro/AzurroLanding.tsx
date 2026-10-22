@@ -800,11 +800,13 @@ export function AzurroLanding() {
             <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
               WHAT WE DON&apos;T CLAIM
             </div>
+            <h3 className="mb-5 text-[clamp(28px,3.2vw,44px)] leading-none">
+              We never flag an empty ground as a missed booking.
+            </h3>
             <p className="mb-3 max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
               We flag what the cameras actually saw: a ground occupied with
-              nothing in the register. We never flag an empty ground as a missed
-              booking. At our detection rates that would be a guess with
-              somebody&apos;s name on it.
+              nothing in the register. At our detection rates that would be a
+              guess with somebody&apos;s name on it.
             </p>
             <p className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
               Where a camera cannot see enough of a ground, we say so. We grade
