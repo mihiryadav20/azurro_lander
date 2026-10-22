@@ -629,15 +629,17 @@ export function AzurroLanding() {
               className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <img
-                    src={markScoresheets}
-                    alt=""
-                    width={80}
-                    height={80}
-                    className="block size-20 object-contain"
-                  />
-                  <span className="font-mono text-xs text-muted-foreground">
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div className="flex size-24 shrink-0 items-end">
+                    <img
+                      src={markScoresheets}
+                      alt=""
+                      width={84}
+                      height={84}
+                      className="block size-[84px] object-contain"
+                    />
+                  </div>
+                  <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
                     01 / THE REGISTER
                   </span>
                 </div>
@@ -669,15 +671,17 @@ export function AzurroLanding() {
               className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <img
-                    src={markVaro1}
-                    alt=""
-                    width={80}
-                    height={80}
-                    className="block size-20 object-contain"
-                  />
-                  <span className="font-mono text-xs text-muted-foreground">
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div className="flex size-24 shrink-0 items-end">
+                    <img
+                      src={markVaro1}
+                      alt=""
+                      width={92}
+                      height={92}
+                      className="block size-[92px] object-contain"
+                    />
+                  </div>
+                  <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
                     02 / THE CHECK
                   </span>
                 </div>
