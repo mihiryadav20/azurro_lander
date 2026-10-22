@@ -607,14 +607,14 @@ export function AzurroLanding() {
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="mb-10 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
+              className="mb-12 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
             >
               You stop having to ask.
             </motion.p>
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-2"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-4"
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="visible"
