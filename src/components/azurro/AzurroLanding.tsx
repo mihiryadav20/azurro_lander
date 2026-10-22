@@ -58,14 +58,25 @@ const navLink =
 // has to step at `nav` the way it did when the header itself changed height.
 const sectionPad =
   "mx-auto max-w-[1200px] px-6 pt-[clamp(56px,9vw,96px)] scroll-mt-[77px]"
-// Below sm the terminal is narrower than its own longest line — whitespace-pre
-// there puts the tail of every line (the POST and its status) behind a nested
-// horizontal scroll. break-all wraps at the column the way a real narrow
-// terminal does; Chrome breaks after a hyphen no matter what, so wrapping on
-// word boundaries would split in-roi anyway, just with a ragged edge.
+// Below sm the terminal is narrower than its longest line. whitespace-pre
+// would hide each line's tail behind a nested horizontal scroll, and
+// break-all split tokens mid-word ("occup|ied"). So phones get
+// whitespace-normal, and termText (below) makes it wrap only between columns.
 const termLine =
-  "font-mono whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal " +
+  "font-mono whitespace-normal sm:whitespace-pre " +
   "text-[clamp(11px,2.2cqw,12px)] leading-[1.72]"
+// Built at runtime: Prettier rewrites a "\u00a0" escape into an invisible
+// literal, which any editor could quietly turn back into a plain space.
+const NBSP = String.fromCharCode(0xa0)
+// A terminal line separates its columns with runs of two or more spaces.
+// This joins the words inside each column with no-break spaces, and makes the
+// indent no-break too, since whitespace-normal would strip it. From sm up,
+// whitespace-pre shows the same aligned columns: a no-break space renders like
+// any other. The spaces around a · are left alone so summaries can still wrap.
+const termText = (line: string) =>
+  line
+    .replace(/^ +/, (indent) => NBSP.repeat(indent.length))
+    .replace(/([^\s·]) (?=[^\s·])/g, (_, ch: string) => ch + NBSP)
 const mobileNavLink =
   "flex min-h-11 items-center border-b border-border px-1 text-[15px] text-muted-foreground " +
   "transition-colors last:border-b-0 hover:text-foreground"
@@ -80,21 +91,29 @@ const NAV_LINKS = [
 
 const TIMES = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
 
-const OCCUPANCY_ROWS: { label: string; cells: ("empty" | "booked")[] }[] = [
+const OCCUPANCY_ROWS: {
+  label: string
+  short: string
+  cells: ("empty" | "booked")[]
+}[] = [
   {
     label: "GROUND 1",
+    short: "GR1",
     cells: ["empty", "booked", "booked", "booked", "empty", "empty"],
   },
   {
     label: "GROUND 2",
+    short: "GR2",
     cells: ["booked", "booked", "empty", "booked", "booked", "empty"],
   },
   {
     label: "GROUND 3",
+    short: "GR3",
     cells: ["empty", "booked", "booked", "empty", "empty", "empty"],
   },
   {
     label: "GROUND 4",
+    short: "GR4",
     cells: ["booked", "empty", "booked", "booked", "booked", "empty"],
   },
 ]
@@ -127,6 +146,14 @@ const REGISTER_ITEMS = [
   {
     title: "Month-end close",
     desc: "Daily, sales and occupancy reports as PDFs, ready on the first.",
+  },
+  {
+    title: "Payments",
+    desc: "Every payment recorded against the booking it belongs to, cash or online.",
+  },
+  {
+    title: "Morning report",
+    desc: "One message every morning: what came in, what's owed, and anything that doesn't add up.",
   },
 ]
 
@@ -243,28 +270,6 @@ export function AzurroLanding() {
   const [catchIndex, setCatchIndex] = useState(FIRST_CATCH)
   const [catchRow, catchCol] = CATCH_SLOTS[catchIndex]
 
-  // On a phone the grid is wider than the screen and opens on the first four
-  // slots, which leaves the catch — the only cell the mock exists to show —
-  // off the right edge behind a swipe most people will not make. Nudge it into
-  // view once, the first time the grid is looked at, and then leave the
-  // scroll position alone so a reader who has swiped keeps their place.
-  const scrollerRef = useRef<HTMLDivElement>(null)
-  const nudged = useRef(false)
-  useEffect(() => {
-    if (!gridInView || nudged.current) return
-    const scroller = scrollerRef.current
-    const catchCell = scroller?.querySelector<HTMLElement>("[data-catch]")
-    if (!scroller || !catchCell) return
-    if (scroller.scrollWidth <= scroller.clientWidth) return
-    nudged.current = true
-    const target =
-      catchCell.offsetLeft - (scroller.clientWidth - catchCell.offsetWidth) / 2
-    scroller.scrollTo({
-      left: Math.max(0, target),
-      behavior: reduceMotion ? "auto" : "smooth",
-    })
-  }, [gridInView, reduceMotion])
-
   useEffect(() => {
     if (reduceMotion || !gridInView || CATCH_SLOTS.length < 2) return
     const move = setInterval(() => {
@@ -323,10 +328,10 @@ export function AzurroLanding() {
                 <img
                   src={logo}
                   alt="Azurro"
-                  className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px]"
+                  className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
                 />
               </span>
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
+              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground max-[345px]:hidden">
                 AZURRO
               </span>
             </div>
@@ -344,7 +349,7 @@ export function AzurroLanding() {
               href="#contact"
               onClick={openQuiz}
               whileTap={tap}
-              className={`${outlineBtn} min-h-10 px-3 font-medium whitespace-nowrap nav:px-3.5`}
+              className={`${outlineBtn} min-h-11 px-3 font-medium whitespace-nowrap nav:min-h-10 nav:px-3.5`}
             >
               See what we'd find
             </motion.a>
@@ -354,7 +359,7 @@ export function AzurroLanding() {
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-10 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:bg-secondary nav:hidden"
+              className="inline-flex size-11 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:bg-secondary nav:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" />
@@ -470,89 +475,66 @@ export function AzurroLanding() {
               </motion.span>
             </div>
 
-            {/* Six slots will not fit a phone at a legible size, so the grid
-                scrolls. The two numbers are tied together: min-w minus the
-                label column minus five gaps, over six, has to leave a cell wide
-                enough for UNBOOKED (~50px of text). At 408px with a 20vw label
-                that came to 48px and clipped the one cell the mock exists for. */}
-            <div
-              ref={scrollerRef}
-              className="overflow-x-auto overscroll-x-contain"
+            {/* Six slots across will not fit a phone at a legible size, so
+                below sm the grid turns on its side: grounds across, slots down,
+                and all 24 cells fit with no scrolling. The markup stays in row
+                order (time header, then each ground's label and six cells);
+                flowing it into columns of seven is the whole transposition. */}
+            <motion.div
+              className="grid grid-flow-col grid-cols-[auto_repeat(4,minmax(0,1fr))] grid-rows-[auto_repeat(6,auto)] gap-1 font-mono text-[11px] text-muted-foreground sm:grid-flow-row sm:grid-cols-[clamp(72px,16vw,110px)_repeat(6,minmax(0,1fr))] sm:grid-rows-none"
+              variants={{ hidden: {}, visible: {} }}
             >
-              <motion.div
-                className="grid min-w-[440px] gap-1 font-mono text-[11px] text-muted-foreground"
-                style={{
-                  gridTemplateColumns:
-                    "clamp(72px, 16vw, 110px) repeat(6, minmax(0, 1fr))",
-                }}
-                variants={{ hidden: {}, visible: {} }}
-              >
-                {/* The label column stays put while the slots scroll under it,
-                    so a reader who has swiped to a later slot can still tell
-                    which ground a row is. bg-card because the cells would
-                    otherwise show through as they pass beneath. */}
-                <span className="sticky left-0 z-10 bg-card" />
-                {TIMES.map((t, i) => (
-                  <motion.span
-                    key={t}
-                    variants={gridCell}
-                    custom={i}
-                    className="pb-1"
-                  >
-                    {t}
-                  </motion.span>
-                ))}
+              <span />
+              {TIMES.map((t, i) => (
+                <motion.span
+                  key={t}
+                  variants={gridCell}
+                  custom={i}
+                  className="self-center sm:self-auto sm:pb-1"
+                >
+                  {t}
+                </motion.span>
+              ))}
 
-                {OCCUPANCY_ROWS.map((row, r) => (
-                  <Fragment key={row.label}>
-                    <motion.span
-                      variants={gridCell}
-                      custom={0}
-                      className="sticky left-0 z-10 flex h-9 items-center bg-card"
-                    >
-                      {row.label}
-                    </motion.span>
-                    {row.cells.map((cell, i) => {
-                      // The key carries the cell's state so a slot that gains or
-                      // loses the catch remounts and replays its animation
-                      // instead of silently swapping class names.
-                      const isCatch = r === catchRow && i === catchCol
-                      return isCatch ? (
-                        <motion.div
-                          key={`${i}-catch`}
-                          data-catch=""
-                          variants={unbookedCell}
-                          className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-[0.04em] text-primary-foreground"
-                        >
-                          UNBOOKED
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key={`${i}-${cell}`}
-                          variants={gridCell}
-                          custom={i}
-                          className={
-                            cell === "booked"
-                              ? "h-9 bg-secondary"
-                              : "h-9 border border-border"
-                          }
-                        />
-                      )
-                    })}
-                  </Fragment>
-                ))}
-              </motion.div>
-            </div>
-            {/* The grid only overflows below md, so the hint only shows there.
-                A fade at the scroll edge was the alternative and it would hide
-                the last slot at the end of the scroll — not acceptable on the
-                one block that is meant to be read cell by cell. */}
-            <p
-              aria-hidden="true"
-              className="pt-3 font-mono text-[10px] tracking-[0.04em] text-muted-foreground md:hidden"
-            >
-              SWIPE FOR LATER SLOTS →
-            </p>
+              {OCCUPANCY_ROWS.map((row, r) => (
+                <Fragment key={row.label}>
+                  <motion.span
+                    variants={gridCell}
+                    custom={0}
+                    className="flex items-end justify-center pb-1 sm:h-9 sm:items-center sm:justify-start sm:pb-0"
+                  >
+                    <span className="sm:hidden">{row.short}</span>
+                    <span className="hidden sm:inline">{row.label}</span>
+                  </motion.span>
+                  {row.cells.map((cell, i) => {
+                    // The key carries the cell's state so a slot that gains or
+                    // loses the catch remounts and replays its animation
+                    // instead of silently swapping class names.
+                    const isCatch = r === catchRow && i === catchCol
+                    return isCatch ? (
+                      <motion.div
+                        key={`${i}-catch`}
+                        variants={unbookedCell}
+                        className="flex h-9 items-center justify-center bg-primary text-[10px] tracking-normal text-primary-foreground min-[360px]:text-[11px] sm:tracking-[0.04em]"
+                      >
+                        UNBOOKED
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key={`${i}-${cell}`}
+                        variants={gridCell}
+                        custom={i}
+                        className={
+                          cell === "booked"
+                            ? "h-9 bg-secondary"
+                            : "h-9 border border-border"
+                        }
+                      />
+                    )
+                  })}
+                </Fragment>
+              ))}
+            </motion.div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 font-mono text-[11px] text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <span className="block h-3 w-3 bg-secondary" />
@@ -599,65 +581,107 @@ export function AzurroLanding() {
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="mb-10 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
+              className="mb-12 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
             >
               You stop having to ask.
             </motion.p>
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-2"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-4"
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <motion.div
+            {/* The register is detailed further down this page; the camera
+                half's setup is too long to sit here, so it gets its own. */}
+            <motion.a
+              href="#register"
               variants={fadeUp}
-              className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              whileTap={tap}
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)]"
             >
-              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-                THE REGISTER
+              <div className="flex-1 p-[clamp(28px,3vw,44px)]">
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div className="flex size-16 shrink-0 items-end sm:size-24">
+                    <img
+                      src={markScoresheets}
+                      alt=""
+                      width={84}
+                      height={84}
+                      className="block size-[58px] bg-secondary object-contain p-3 sm:size-[84px] sm:p-4"
+                    />
+                  </div>
+                  <span className="text-right font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
+                    01 / THE REGISTER
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[clamp(44px,14vw,52px)] leading-none">
+                  Scoresheets
+                </h3>
+                <p className="max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
+                  Bookings, payments, credits, stock. Everything your centre
+                  takes in, entered as the day runs.
+                </p>
               </div>
-              <img
-                src={markScoresheets}
-                alt=""
-                width={80}
-                height={80}
-                className="mb-4 block size-20 object-contain"
-              />
-              <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
-              <p className="text-base leading-normal text-muted-foreground">
-                Bookings, payments, credits, stock. Everything your centre takes
-                in, entered as the day runs.
-              </p>
-            </motion.div>
-            {/* The only card that leads anywhere. Setup is the first question
-                every owner asks about the camera half, and the answer is far
-                too long to sit on this page. */}
+              <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
+                <span className="text-xs tracking-[0.08em] text-muted-foreground">
+                  REGISTER SAYS
+                </span>
+                <span className="text-sm text-foreground">
+                  GR3 · 19:00 · Booked · Paid
+                </span>
+              </div>
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-[13px] tracking-[0.08em] text-foreground">
+                SEE THE REGISTER
+                <span aria-hidden="true" className="text-base">
+                  →
+                </span>
+              </span>
+            </motion.a>
             <motion.a
               href="/how-it-works"
               variants={fadeUp}
               whileTap={tap}
-              className="group flex flex-col bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)]"
             >
-              <div className="mb-5 inline-flex self-start bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-                THE CHECK
+              <div className="flex-1 p-[clamp(28px,3vw,44px)]">
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div className="flex size-16 shrink-0 items-end sm:size-24">
+                    <img
+                      src={markVaro1}
+                      alt=""
+                      width={92}
+                      height={92}
+                      className="block size-16 bg-secondary object-contain p-3 sm:size-[92px] sm:p-4"
+                    />
+                  </div>
+                  <span className="text-right font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
+                    02 / THE CHECK
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[clamp(44px,14vw,52px)] leading-none">
+                  VAR-o1
+                </h3>
+                <p className="max-w-[42ch] text-base leading-[1.6] text-muted-foreground">
+                  It watches the grounds and tells you what actually happened,
+                  not what was written down.
+                </p>
               </div>
-              <img
-                src={markVaro1}
-                alt=""
-                width={80}
-                height={80}
-                className="mb-4 block size-20 object-contain"
-              />
-              <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
-              <p className="mb-5 text-base leading-normal text-muted-foreground">
-                It watches the grounds and tells you what actually happened, not
-                what was written down.
-              </p>
-              <span className="mt-auto inline-flex min-h-11 items-center font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
-                HOW SETUP WORKS →
+              <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
+                <span className="text-xs tracking-[0.08em] text-muted-foreground">
+                  CAMERAS SAW
+                </span>
+                <span className="text-sm text-foreground">
+                  GR3 · 19:00 · 4 people
+                </span>
+              </div>
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-[13px] tracking-[0.08em] text-foreground">
+                HOW SETUP WORKS
+                <span aria-hidden="true" className="text-base">
+                  →
+                </span>
               </span>
             </motion.a>
           </motion.div>
@@ -678,37 +702,41 @@ export function AzurroLanding() {
             >
               02 / SCORESHEETS
             </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="mb-6 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
-            >
-              The half you&apos;d buy without believing anything about cameras.
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mb-10 max-w-[52ch] text-base leading-[1.6] text-muted-foreground"
-            >
-              A booking takes seconds to enter, faster than writing it down.
-              Credits stop living in a WhatsApp thread. Stock stops living on a
-              clipboard. And the month closes itself, so you stop asking your
-              manager for numbers.
-            </motion.p>
+            <div className="mb-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-end gap-x-[clamp(32px,6vw,96px)] gap-y-6">
+              <motion.h2
+                variants={fadeUp}
+                className="text-[clamp(34px,5vw,64px)] leading-none"
+              >
+                The half you&apos;d buy without believing anything about
+                cameras.
+              </motion.h2>
+              <motion.p
+                variants={fadeUp}
+                className="text-base leading-[1.6] text-muted-foreground"
+              >
+                A booking takes seconds to enter, faster than writing it down.
+                Credits stop living in a WhatsApp thread. Stock stops living on
+                a clipboard. And the month closes itself, so you stop asking
+                your manager for numbers.
+              </motion.p>
+            </div>
           </motion.div>
 
+          {/* The 1px gap over bg-border draws the rules between cells. The
+              container tops out at three 300px columns, so six items always
+              fill whole rows and no bare gap colour shows through. */}
           <motion.div
-            className="bg-card shadow-[inset_0_0_0_1px_var(--border)]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-px bg-border p-px"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
           >
-            {REGISTER_ITEMS.map((item, i) => (
+            {REGISTER_ITEMS.map((item) => (
               <motion.div
                 key={item.title}
                 variants={fadeUpTight}
-                className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-6 gap-y-2 px-6 py-5 ${
-                  i < REGISTER_ITEMS.length - 1 ? "border-b border-border" : ""
-                }`}
+                className="bg-card px-6 py-7"
               >
                 <div className="flex items-center gap-2">
                   <span className="block h-1.5 w-1.5 bg-foreground" />
@@ -716,7 +744,7 @@ export function AzurroLanding() {
                     {item.title}
                   </span>
                 </div>
-                <p className="text-[15px] leading-[1.6] text-muted-foreground">
+                <p className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
                   {item.desc}
                 </p>
               </motion.div>
@@ -753,7 +781,7 @@ export function AzurroLanding() {
           </motion.div>
 
           <motion.div
-            className="bg-card shadow-[inset_0_0_0_1px_var(--border)]"
+            className="grid gap-2 md:grid-cols-3"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
@@ -763,17 +791,15 @@ export function AzurroLanding() {
               <motion.div
                 key={item.title}
                 variants={fadeUpTight}
-                className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-6 gap-y-2 px-6 py-5 ${
-                  i < VAR_ITEMS.length - 1 ? "border-b border-border" : ""
-                }`}
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <div className="flex items-center gap-2">
-                  <span className="block h-1.5 w-1.5 bg-foreground" />
-                  <span className="text-[15px] font-medium text-foreground">
-                    {item.title}
-                  </span>
-                </div>
-                <p className="text-[15px] leading-[1.6] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-[clamp(28px,3vw,36px)] leading-none">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
                   {item.desc}
                 </p>
               </motion.div>
@@ -785,22 +811,28 @@ export function AzurroLanding() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="mt-2 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+            className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-[clamp(32px,6vw,96px)] gap-y-5 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
           >
-            <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-              WHAT WE DON&apos;T CLAIM
+            <div>
+              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                WHAT WE DON&apos;T CLAIM
+              </div>
+              <h3 className="text-[clamp(28px,3.2vw,44px)] leading-none">
+                We never flag an empty ground as a missed booking.
+              </h3>
             </div>
-            <p className="mb-3 max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              We flag what the cameras actually saw: a ground occupied with
-              nothing in the register. We never flag an empty ground as a missed
-              booking. At our detection rates that would be a guess with
-              somebody&apos;s name on it.
-            </p>
-            <p className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              Where a camera cannot see enough of a ground, we say so. We grade
-              every ground before install, so you find out then and not six
-              months later.
-            </p>
+            <div>
+              <p className="mb-3 text-base leading-[1.6] text-muted-foreground">
+                We flag what the cameras actually saw: a ground occupied with
+                nothing in the register. At our detection rates that would be a
+                guess with somebody&apos;s name on it.
+              </p>
+              <p className="text-base leading-[1.6] text-muted-foreground">
+                Where a camera cannot see enough of a ground, we say so. We
+                grade every ground before install, so you find out then and not
+                six months later.
+              </p>
+            </div>
           </motion.div>
         </section>
 
@@ -811,7 +843,7 @@ export function AzurroLanding() {
             variants={stagger()}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportOnce}
+            viewport={viewportEarly}
           >
             <motion.div
               variants={fadeUpTight}
@@ -819,102 +851,108 @@ export function AzurroLanding() {
             >
               04 / MOST MONTHS
             </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
-            >
-              Most months, we find nothing. That&apos;s the point.
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
-            >
-              Staff know the grounds are counted. So it stops, usually inside
-              the first month.
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-            >
-              What you keep paying for is proof that we looked: nine of nine
-              cameras alive, a count every fifteen seconds, all month. A clean
-              report that can&apos;t tell clean from we weren&apos;t watching is
-              worth nothing. Ours says which.
-            </motion.p>
-          </motion.div>
-
-          <motion.div
-            className="mt-[clamp(36px,5vw,56px)] flex flex-wrap items-center gap-[clamp(28px,4vw,56px)]"
-            variants={stagger(0.12)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            <motion.p
-              variants={fadeUp}
-              className="max-w-[460px] flex-[1_1_300px] text-[clamp(19px,2.2vw,24px)] leading-[1.35] text-foreground"
-            >
-              Every flag comes with the run it came from: the ground, the time,
-              and what the cameras counted. Enough to put in front of the person
-              it concerns.
-            </motion.p>
-            {/* Terminal runs its own typing sequence off its own inView check;
-                this wrapper only handles the reveal. */}
-            <motion.div variants={fadeUp} className="flex-[1.4_1_420px]">
-              <Terminal
-                loop={!reduceMotion}
-                loopDelay={5200}
-                className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
-              >
-                <AnimatedSpan
-                  className={`${termLine} tracking-[0.04em] text-muted-foreground`}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-12">
+              <div>
+                <motion.h2
+                  variants={fadeUp}
+                  className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
                 >
-                  varo · terna-nerul
-                </AnimatedSpan>
-                <TypingAnimation
-                  duration={26}
-                  className={`${termLine} text-foreground`}
+                  Most months, we find nothing. That&apos;s the point.
+                </motion.h2>
+                <motion.p
+                  variants={fadeUp}
+                  className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
                 >
-                  {"> varo run --interval 15"}
-                </TypingAnimation>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {"VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {
-                    "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
-                  }
-                </AnimatedSpan>
-                <AnimatedSpan
-                  className={`${termLine} mt-[1.72em] text-green-500`}
+                  Staff know the grounds are counted. So it stops, usually
+                  inside the first month.
+                </motion.p>
+                <motion.p
+                  variants={fadeUp}
+                  className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
                 >
-                  {"  GR1   14:02:18   people 6   slot 19:00   occupied"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  GR2   14:02:18   people 0   slot 19:00   empty"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  GR3   14:02:19   people 4   slot 19:00   occupied"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  PB3   14:02:19   people 0   slot 19:00   empty"}
-                </AnimatedSpan>
-                <TypingAnimation
-                  duration={26}
-                  className={`${termLine} mt-[1.72em] text-foreground`}
+                  What you keep paying for is proof that we looked: nine of nine
+                  cameras alive, a count every fifteen seconds, all month. A
+                  clean report that can&apos;t tell clean from we weren&apos;t
+                  watching is worth nothing. Ours says which.
+                </motion.p>
+                <motion.p
+                  variants={fadeUp}
+                  className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
                 >
-                  {"> varo slot --date 12-09"}
-                </TypingAnimation>
-                <AnimatedSpan className={`${termLine} text-blue-500`}>
-                  {
-                    "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
-                  }
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {"  9 grounds · 5,760 samples · 1 finding"}
-                </AnimatedSpan>
-              </Terminal>
-            </motion.div>
+                  Every flag comes with the run it came from: the ground, the
+                  time, and what the cameras counted. Enough to put in front of
+                  the person it concerns.
+                </motion.p>
+              </div>
+              {/* Terminal runs its own typing sequence off its own inView check;
+                this wrapper only handles the reveal. min-w-0 lets the grid
+                cell shrink below the terminal's longest line. */}
+              <motion.div variants={fadeUp} className="min-w-0">
+                <Terminal
+                  loop={!reduceMotion}
+                  loopDelay={5200}
+                  className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
+                >
+                  <AnimatedSpan
+                    className={`${termLine} tracking-[0.04em] text-muted-foreground`}
+                  >
+                    varo · terna-nerul
+                  </AnimatedSpan>
+                  <TypingAnimation
+                    duration={26}
+                    className={`${termLine} text-foreground`}
+                  >
+                    {"> varo run --interval 15"}
+                  </TypingAnimation>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {termText(
+                      "VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {termText(
+                      "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan
+                    className={`${termLine} mt-[1.72em] text-green-500`}
+                  >
+                    {termText(
+                      "  GR1   14:02:18   people 6   slot 19:00   occupied"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {termText(
+                      "  GR2   14:02:18   people 0   slot 19:00   empty"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {termText(
+                      "  GR3   14:02:19   people 4   slot 19:00   occupied"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {termText(
+                      "  PB3   14:02:19   people 0   slot 19:00   empty"
+                    )}
+                  </AnimatedSpan>
+                  <TypingAnimation
+                    duration={26}
+                    className={`${termLine} mt-[1.72em] text-foreground`}
+                  >
+                    {"> varo slot --date 12-09"}
+                  </TypingAnimation>
+                  <AnimatedSpan className={`${termLine} text-blue-500`}>
+                    {termText(
+                      "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
+                    )}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {termText("  9 grounds · 5,760 samples · 1 finding")}
+                  </AnimatedSpan>
+                </Terminal>
+              </motion.div>
+            </div>
           </motion.div>
         </section>
 
@@ -932,11 +970,8 @@ export function AzurroLanding() {
             >
               05 / GETTING STARTED
             </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
-              <motion.div
-                variants={fadeUp}
-                className="max-w-[460px] flex-[1_1_300px]"
-              >
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-10">
+              <motion.div variants={fadeUp}>
                 <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
                   Half a day per centre.
                 </h2>
@@ -950,20 +985,17 @@ export function AzurroLanding() {
               </motion.div>
               <motion.div
                 variants={fadeUp}
-                className="flex-[1.4_1_420px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <div className="mb-4 font-mono text-xs text-muted-foreground">
+                <div className="mb-2 font-mono text-xs text-muted-foreground">
                   INSTALL CHECKLIST
                 </div>
-                <motion.div
-                  variants={stagger(0.07)}
-                  className="flex flex-col gap-3"
-                >
+                <motion.div variants={stagger(0.07)}>
                   {CHECKLIST.map((step, i) => (
                     <motion.div
                       key={step}
                       variants={fadeUpTight}
-                      className="flex items-baseline gap-3"
+                      className="grid grid-cols-[44px_1fr] items-baseline border-b border-border py-3.5 last:border-b-0 last:pb-0"
                     >
                       <span className="font-mono text-xs text-foreground">
                         {String(i + 1).padStart(2, "0")}
@@ -977,52 +1009,9 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* More than one centre — the reason this buyer is on the page at all,
-            and the reason he expands rather than churns. */}
-        <section className={sectionPad}>
-          <motion.div
-            variants={stagger()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            <motion.div
-              variants={fadeUpTight}
-              className="mb-5 font-mono text-xs text-muted-foreground"
-            >
-              06 / MORE THAN ONE CENTRE
-            </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
-              <motion.div
-                variants={fadeUp}
-                className="max-w-[520px] flex-[1_1_320px]"
-              >
-                <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
-                  You can&apos;t be in two places at once.
-                </h2>
-                <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                  Six centres, one screen.
-                </p>
-              </motion.div>
-              <motion.div
-                variants={fadeUp}
-                className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
-              >
-                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  Compare a ground at one centre against the same ground at
-                  another. When one runs thirty percent below its twin,
-                  that&apos;s usually a manager question, not a market one.
-                </p>
-                <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
-                  Second centre onwards is half price. Having more than one is
-                  the whole point.
-                </p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Pricing */}
+        {/* Pricing, and more than one centre — side by side, because the
+            second-centre discount is the bridge between them, and more than
+            one centre is the reason this buyer is on the page at all. */}
         <section id="pricing" className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -1034,27 +1023,25 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              07 / PRICING
+              06 / PRICING &amp; MORE THAN ONE CENTRE
             </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-2">
               <motion.div
                 variants={fadeUp}
-                className="max-w-[460px] flex-[1_1_300px]"
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
+                <div className="mb-6 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                  PRICING
+                </div>
+                <h2 className="mb-5 text-[clamp(34px,4vw,52px)] leading-none">
                   Per audited ground, per month.
                 </h2>
                 {/* TODO: put the real figure here. Without a number an owner
                     cannot approve this himself, and the call becomes
                     mandatory — which loses the self-serve buyer. */}
-                <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
+                <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
                   A single caught slot covers about a quarter.
                 </p>
-              </motion.div>
-              <motion.div
-                variants={fadeUp}
-                className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
-              >
                 <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   You pay for grounds we can read. If we can&apos;t read one, we
                   say so before install and it stays off the invoice.
@@ -1062,6 +1049,28 @@ export function AzurroLanding() {
                 <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   Second centre onwards at half. No setup fee, no lock-in on the
                   cameras you already own.
+                </p>
+              </motion.div>
+              <motion.div
+                variants={fadeUp}
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              >
+                <div className="mb-6 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                  MORE THAN ONE CENTRE
+                </div>
+                <h2 className="mb-5 text-[clamp(34px,4vw,52px)] leading-none">
+                  You can&apos;t be in two places at once.
+                </h2>
+                <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
+                  Six centres, one screen.
+                </p>
+                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
+                  Compare a ground at one centre against the same ground at
+                  another. When one runs thirty percent below its twin,
+                  that&apos;s usually a manager question, not a market one.
+                </p>
+                <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
+                  Having more than one is the whole point.
                 </p>
               </motion.div>
             </div>
@@ -1080,7 +1089,7 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              08 / FAQ
+              07 / FAQ
             </motion.div>
             <div className="-mx-6 flex flex-col border-t border-border">
               {FAQS.map((faq) => (

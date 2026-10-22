@@ -99,6 +99,10 @@ export const AnimatedSpan = ({
       onAnimationComplete={() => {
         if (!sequence) return
         if (itemIndex === null) return
+        // Motion also reports the no-op hidden-to-hidden animation on mount
+        // as complete. Counting that would advance the sequence past this
+        // line before it ever showed, which is how the first line went blank.
+        if (!hasStarted) return
         sequence.completeItem(itemIndex)
       }}
       {...props}
