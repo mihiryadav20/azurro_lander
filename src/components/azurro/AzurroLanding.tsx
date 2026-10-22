@@ -628,7 +628,7 @@ export function AzurroLanding() {
               whileTap={tap}
               className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
-              <div className="flex-1 p-6">
+              <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <img
                     src={markScoresheets}
@@ -649,7 +649,7 @@ export function AzurroLanding() {
                   takes in, entered as the day runs.
                 </p>
               </div>
-              <div className="flex flex-col gap-1.5 border-t border-border px-6 py-4 font-mono">
+              <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
                 <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
                   REGISTER SAYS
                 </span>
@@ -657,7 +657,7 @@ export function AzurroLanding() {
                   GR3 · 19:00 · Booked · Paid
                 </span>
               </div>
-              <span className="flex min-h-14 items-center justify-between gap-3 border-t border-border px-6 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
                 SEE THE REGISTER
                 <span aria-hidden="true">→</span>
               </span>
@@ -668,7 +668,7 @@ export function AzurroLanding() {
               whileTap={tap}
               className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
-              <div className="flex-1 p-6">
+              <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <img
                     src={markVaro1}
@@ -689,7 +689,7 @@ export function AzurroLanding() {
                   not what was written down.
                 </p>
               </div>
-              <div className="flex flex-col gap-1.5 border-t border-border px-6 py-4 font-mono">
+              <div className="flex flex-col gap-1.5 border-t border-border px-[clamp(28px,3vw,44px)] py-4 font-mono">
                 <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
                   CAMERAS SAW
                 </span>
@@ -697,7 +697,7 @@ export function AzurroLanding() {
                   GR3 · 19:00 · 4 people
                 </span>
               </div>
-              <span className="flex min-h-14 items-center justify-between gap-3 border-t border-border px-6 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
                 HOW SETUP WORKS
                 <span aria-hidden="true">→</span>
               </span>
