@@ -803,7 +803,7 @@ export function AzurroLanding() {
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-2"
+            className="grid gap-2 md:grid-cols-3"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
