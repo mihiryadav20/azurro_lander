@@ -7,7 +7,6 @@ import {
   useReducedMotion,
 } from "motion/react"
 import { Menu, X } from "lucide-react"
-import logo from "@/assets/azurro-logo.png"
 import markScoresheets from "@/assets/mark-scoresheets.png"
 import markVaro1 from "@/assets/mark-varo1.png"
 import loaderAnimation from "@/assets/loader.webp"
@@ -323,15 +322,8 @@ export function AzurroLanding() {
           transition={{ duration: 0.4, ease: EASE }}
         >
           <div className="mx-auto flex max-w-[1200px] items-center gap-x-2 px-6 py-3 nav:gap-x-4">
-            <div className="mr-auto flex items-center gap-[9px]">
-              <span className="relative block h-7 w-5 overflow-hidden">
-                <img
-                  src={logo}
-                  alt="Azurro"
-                  className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
-                />
-              </span>
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground max-[345px]:hidden">
+            <div className="mr-auto flex items-center">
+              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
                 AZURRO
               </span>
             </div>
