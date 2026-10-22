@@ -795,24 +795,28 @@ export function AzurroLanding() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="mt-2 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+            className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-[clamp(32px,6vw,96px)] gap-y-5 bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
           >
-            <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
-              WHAT WE DON&apos;T CLAIM
+            <div>
+              <div className="mb-5 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                WHAT WE DON&apos;T CLAIM
+              </div>
+              <h3 className="text-[clamp(28px,3.2vw,44px)] leading-none">
+                We never flag an empty ground as a missed booking.
+              </h3>
             </div>
-            <h3 className="mb-5 text-[clamp(28px,3.2vw,44px)] leading-none">
-              We never flag an empty ground as a missed booking.
-            </h3>
-            <p className="mb-3 max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              We flag what the cameras actually saw: a ground occupied with
-              nothing in the register. At our detection rates that would be a
-              guess with somebody&apos;s name on it.
-            </p>
-            <p className="max-w-[62ch] text-base leading-[1.6] text-muted-foreground">
-              Where a camera cannot see enough of a ground, we say so. We grade
-              every ground before install, so you find out then and not six
-              months later.
-            </p>
+            <div>
+              <p className="mb-3 text-base leading-[1.6] text-muted-foreground">
+                We flag what the cameras actually saw: a ground occupied with
+                nothing in the register. At our detection rates that would be a
+                guess with somebody&apos;s name on it.
+              </p>
+              <p className="text-base leading-[1.6] text-muted-foreground">
+                Where a camera cannot see enough of a ground, we say so. We
+                grade every ground before install, so you find out then and not
+                six months later.
+              </p>
+            </div>
           </motion.div>
         </section>
 
