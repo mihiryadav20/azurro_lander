@@ -128,6 +128,14 @@ const REGISTER_ITEMS = [
     title: "Month-end close",
     desc: "Daily, sales and occupancy reports as PDFs, ready on the first.",
   },
+  {
+    title: "Payments",
+    desc: "Every payment recorded against the booking it belongs to, cash or online.",
+  },
+  {
+    title: "Morning report",
+    desc: "One message every morning: what came in, what's owed, and anything that doesn't add up.",
+  },
 ]
 
 const VAR_ITEMS = [
