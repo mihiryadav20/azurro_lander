@@ -1020,8 +1020,7 @@ export function AzurroLanding() {
                   that&apos;s usually a manager question, not a market one.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
-                  Second centre onwards is half price. Having more than one is
-                  the whole point.
+                  Having more than one is the whole point.
                 </p>
               </motion.div>
             </div>
