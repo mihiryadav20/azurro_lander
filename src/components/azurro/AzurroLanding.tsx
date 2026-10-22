@@ -636,7 +636,7 @@ export function AzurroLanding() {
                       alt=""
                       width={84}
                       height={84}
-                      className="block size-[84px] object-contain"
+                      className="block size-[84px] bg-secondary object-contain p-4"
                     />
                   </div>
                   <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
@@ -678,7 +678,7 @@ export function AzurroLanding() {
                       alt=""
                       width={92}
                       height={92}
-                      className="block size-[92px] object-contain"
+                      className="block size-[92px] bg-secondary object-contain p-4"
                     />
                   </div>
                   <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
