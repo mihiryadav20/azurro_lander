@@ -352,7 +352,7 @@ export function AzurroLanding() {
               href="#contact"
               onClick={openQuiz}
               whileTap={tap}
-              className={`${outlineBtn} min-h-10 px-3 font-medium whitespace-nowrap nav:px-3.5`}
+              className={`${outlineBtn} min-h-11 px-3 font-medium whitespace-nowrap nav:min-h-10 nav:px-3.5`}
             >
               See what we'd find
             </motion.a>
@@ -362,7 +362,7 @@ export function AzurroLanding() {
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-10 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:bg-secondary nav:hidden"
+              className="inline-flex size-11 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:bg-secondary nav:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" />
