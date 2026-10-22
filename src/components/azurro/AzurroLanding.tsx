@@ -686,21 +686,24 @@ export function AzurroLanding() {
             >
               02 / SCORESHEETS
             </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="mb-6 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
-            >
-              The half you&apos;d buy without believing anything about cameras.
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mb-10 max-w-[52ch] text-base leading-[1.6] text-muted-foreground"
-            >
-              A booking takes seconds to enter, faster than writing it down.
-              Credits stop living in a WhatsApp thread. Stock stops living on a
-              clipboard. And the month closes itself, so you stop asking your
-              manager for numbers.
-            </motion.p>
+            <div className="mb-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-end gap-x-[clamp(32px,6vw,96px)] gap-y-6">
+              <motion.h2
+                variants={fadeUp}
+                className="text-[clamp(34px,5vw,64px)] leading-none"
+              >
+                The half you&apos;d buy without believing anything about
+                cameras.
+              </motion.h2>
+              <motion.p
+                variants={fadeUp}
+                className="text-base leading-[1.6] text-muted-foreground"
+              >
+                A booking takes seconds to enter, faster than writing it down.
+                Credits stop living in a WhatsApp thread. Stock stops living on
+                a clipboard. And the month closes itself, so you stop asking
+                your manager for numbers.
+              </motion.p>
+            </div>
           </motion.div>
 
           <motion.div
