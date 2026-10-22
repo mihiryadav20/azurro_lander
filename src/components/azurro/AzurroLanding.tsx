@@ -983,51 +983,9 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* More than one centre — the reason this buyer is on the page at all,
-            and the reason he expands rather than churns. */}
-        <section className={sectionPad}>
-          <motion.div
-            variants={stagger()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            <motion.div
-              variants={fadeUpTight}
-              className="mb-5 font-mono text-xs text-muted-foreground"
-            >
-              06 / MORE THAN ONE CENTRE
-            </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
-              <motion.div
-                variants={fadeUp}
-                className="max-w-[520px] flex-[1_1_320px]"
-              >
-                <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
-                  You can&apos;t be in two places at once.
-                </h2>
-                <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                  Six centres, one screen.
-                </p>
-              </motion.div>
-              <motion.div
-                variants={fadeUp}
-                className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
-              >
-                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  Compare a ground at one centre against the same ground at
-                  another. When one runs thirty percent below its twin,
-                  that&apos;s usually a manager question, not a market one.
-                </p>
-                <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
-                  Having more than one is the whole point.
-                </p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Pricing */}
+        {/* Pricing, and more than one centre — side by side, because the
+            second-centre discount is the bridge between them, and more than
+            one centre is the reason this buyer is on the page at all. */}
         <section id="pricing" className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -1039,27 +997,25 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              07 / PRICING
+              06 / PRICING &amp; MORE THAN ONE CENTRE
             </motion.div>
-            <div className="flex flex-wrap items-start gap-[clamp(28px,4vw,56px)]">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-2">
               <motion.div
                 variants={fadeUp}
-                className="max-w-[460px] flex-[1_1_300px]"
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
+                <div className="mb-6 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                  PRICING
+                </div>
+                <h2 className="mb-5 text-[clamp(34px,4vw,52px)] leading-none">
                   Per audited ground, per month.
                 </h2>
                 {/* TODO: put the real figure here. Without a number an owner
                     cannot approve this himself, and the call becomes
                     mandatory — which loses the self-serve buyer. */}
-                <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
+                <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
                   A single caught slot covers about a quarter.
                 </p>
-              </motion.div>
-              <motion.div
-                variants={fadeUp}
-                className="flex-[1.2_1_380px] bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
-              >
                 <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   You pay for grounds we can read. If we can&apos;t read one, we
                   say so before install and it stays off the invoice.
@@ -1067,6 +1023,28 @@ export function AzurroLanding() {
                 <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
                   Second centre onwards at half. No setup fee, no lock-in on the
                   cameras you already own.
+                </p>
+              </motion.div>
+              <motion.div
+                variants={fadeUp}
+                className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
+              >
+                <div className="mb-6 inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                  MORE THAN ONE CENTRE
+                </div>
+                <h2 className="mb-5 text-[clamp(34px,4vw,52px)] leading-none">
+                  You can&apos;t be in two places at once.
+                </h2>
+                <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
+                  Six centres, one screen.
+                </p>
+                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
+                  Compare a ground at one centre against the same ground at
+                  another. When one runs thirty percent below its twin,
+                  that&apos;s usually a manager question, not a market one.
+                </p>
+                <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
+                  Having more than one is the whole point.
                 </p>
               </motion.div>
             </div>
