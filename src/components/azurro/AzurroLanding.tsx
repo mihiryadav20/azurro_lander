@@ -645,6 +645,14 @@ export function AzurroLanding() {
                   takes in, entered as the day runs.
                 </p>
               </div>
+              <div className="flex flex-col gap-1.5 border-t border-border px-6 py-4 font-mono">
+                <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
+                  REGISTER SAYS
+                </span>
+                <span className="text-[13px] text-foreground">
+                  GR3 · 19:00 · Booked · Paid
+                </span>
+              </div>
             </motion.div>
             {/* The only card that leads anywhere. Setup is the first question
                 every owner asks about the camera half, and the answer is far
@@ -675,6 +683,14 @@ export function AzurroLanding() {
                   It watches the grounds and tells you what actually happened,
                   not what was written down.
                 </p>
+              </div>
+              <div className="flex flex-col gap-1.5 border-t border-border px-6 py-4 font-mono">
+                <span className="text-[11px] tracking-[0.04em] text-muted-foreground">
+                  CAMERAS SAW
+                </span>
+                <span className="text-[13px] text-foreground">
+                  GR3 · 19:00 · 4 people
+                </span>
               </div>
               <span className="flex min-h-14 items-center justify-between gap-3 border-t border-border px-6 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
                 HOW SETUP WORKS
