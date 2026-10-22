@@ -657,9 +657,11 @@ export function AzurroLanding() {
                   GR3 · 19:00 · Booked · Paid
                 </span>
               </div>
-              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-[13px] tracking-[0.08em] text-muted-foreground transition-colors group-hover:text-foreground">
                 SEE THE REGISTER
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true" className="text-base">
+                  →
+                </span>
               </span>
             </motion.a>
             <motion.a
@@ -697,9 +699,11 @@ export function AzurroLanding() {
                   GR3 · 19:00 · 4 people
                 </span>
               </div>
-              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="flex items-center justify-between gap-3 border-t border-border px-[clamp(28px,3vw,44px)] py-[18px] font-mono text-[13px] tracking-[0.08em] text-muted-foreground transition-colors group-hover:text-foreground">
                 HOW SETUP WORKS
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true" className="text-base">
+                  →
+                </span>
               </span>
             </motion.a>
           </motion.div>
