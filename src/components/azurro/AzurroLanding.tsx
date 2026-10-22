@@ -639,7 +639,7 @@ export function AzurroLanding() {
                       className="block size-[58px] bg-secondary object-contain p-3 sm:size-[84px] sm:p-4"
                     />
                   </div>
-                  <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
+                  <span className="text-right font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
                     01 / THE REGISTER
                   </span>
                 </div>
@@ -683,7 +683,7 @@ export function AzurroLanding() {
                       className="block size-16 bg-secondary object-contain p-3 sm:size-[92px] sm:p-4"
                     />
                   </div>
-                  <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
+                  <span className="text-right font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
                     02 / THE CHECK
                   </span>
                 </div>
