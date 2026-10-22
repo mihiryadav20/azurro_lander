@@ -857,6 +857,14 @@ export function AzurroLanding() {
               report that can&apos;t tell clean from we weren&apos;t watching is
               worth nothing. Ours says which.
             </motion.p>
+            <motion.p
+              variants={fadeUp}
+              className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
+            >
+              Every flag comes with the run it came from: the ground, the time,
+              and what the cameras counted. Enough to put in front of the person
+              it concerns.
+            </motion.p>
           </motion.div>
 
           <motion.div
@@ -866,14 +874,6 @@ export function AzurroLanding() {
             whileInView="visible"
             viewport={viewportEarly}
           >
-            <motion.p
-              variants={fadeUp}
-              className="max-w-[460px] flex-[1_1_300px] text-[clamp(19px,2.2vw,24px)] leading-[1.35] text-foreground"
-            >
-              Every flag comes with the run it came from: the ground, the time,
-              and what the cameras counted. Enough to put in front of the person
-              it concerns.
-            </motion.p>
             {/* Terminal runs its own typing sequence off its own inView check;
                 this wrapper only handles the reveal. */}
             <motion.div variants={fadeUp} className="flex-[1.4_1_420px]">
