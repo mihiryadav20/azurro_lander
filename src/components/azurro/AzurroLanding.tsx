@@ -961,18 +961,15 @@ export function AzurroLanding() {
                 variants={fadeUp}
                 className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]"
               >
-                <div className="mb-4 font-mono text-xs text-muted-foreground">
+                <div className="mb-2 font-mono text-xs text-muted-foreground">
                   INSTALL CHECKLIST
                 </div>
-                <motion.div
-                  variants={stagger(0.07)}
-                  className="flex flex-col gap-3"
-                >
+                <motion.div variants={stagger(0.07)}>
                   {CHECKLIST.map((step, i) => (
                     <motion.div
                       key={step}
                       variants={fadeUpTight}
-                      className="flex items-baseline gap-3"
+                      className="grid grid-cols-[44px_1fr] items-baseline border-b border-border py-3.5 last:border-b-0 last:pb-0"
                     >
                       <span className="font-mono text-xs text-foreground">
                         {String(i + 1).padStart(2, "0")}
