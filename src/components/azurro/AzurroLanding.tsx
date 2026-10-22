@@ -353,7 +353,7 @@ export function AzurroLanding() {
                   className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
                 />
               </span>
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
+              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground max-[345px]:hidden">
                 AZURRO
               </span>
             </div>
