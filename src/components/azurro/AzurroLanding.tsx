@@ -636,7 +636,9 @@ export function AzurroLanding() {
                   01 / THE REGISTER
                 </span>
               </div>
-              <h3 className="mb-3 text-[40px] leading-none">Scoresheets</h3>
+              <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
+                Scoresheets
+              </h3>
               <p className="text-base leading-normal text-muted-foreground">
                 Bookings, payments, credits, stock. Everything your centre takes
                 in, entered as the day runs.
@@ -663,7 +665,9 @@ export function AzurroLanding() {
                   02 / THE CHECK
                 </span>
               </div>
-              <h3 className="mb-3 text-[40px] leading-none">VAR-o1</h3>
+              <h3 className="mb-3 text-[clamp(40px,4.4vw,52px)] leading-none">
+                VAR-o1
+              </h3>
               <p className="mb-5 text-base leading-normal text-muted-foreground">
                 It watches the grounds and tells you what actually happened, not
                 what was written down.
