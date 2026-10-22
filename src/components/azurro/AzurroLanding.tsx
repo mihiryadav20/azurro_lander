@@ -827,7 +827,7 @@ export function AzurroLanding() {
             variants={stagger()}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportOnce}
+            viewport={viewportEarly}
           >
             <motion.div
               variants={fadeUpTight}
@@ -835,102 +835,98 @@ export function AzurroLanding() {
             >
               04 / MOST MONTHS
             </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
-            >
-              Most months, we find nothing. That&apos;s the point.
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
-            >
-              Staff know the grounds are counted. So it stops, usually inside
-              the first month.
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-            >
-              What you keep paying for is proof that we looked: nine of nine
-              cameras alive, a count every fifteen seconds, all month. A clean
-              report that can&apos;t tell clean from we weren&apos;t watching is
-              worth nothing. Ours says which.
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-            >
-              Every flag comes with the run it came from: the ground, the time,
-              and what the cameras counted. Enough to put in front of the person
-              it concerns.
-            </motion.p>
-          </motion.div>
-
-          <motion.div
-            className="mt-[clamp(36px,5vw,56px)] flex flex-wrap items-center gap-[clamp(28px,4vw,56px)]"
-            variants={stagger(0.12)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportEarly}
-          >
-            {/* Terminal runs its own typing sequence off its own inView check;
-                this wrapper only handles the reveal. */}
-            <motion.div variants={fadeUp} className="flex-[1.4_1_420px]">
-              <Terminal
-                loop={!reduceMotion}
-                loopDelay={5200}
-                className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
-              >
-                <AnimatedSpan
-                  className={`${termLine} tracking-[0.04em] text-muted-foreground`}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-12">
+              <div>
+                <motion.h2
+                  variants={fadeUp}
+                  className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
                 >
-                  varo · terna-nerul
-                </AnimatedSpan>
-                <TypingAnimation
-                  duration={26}
-                  className={`${termLine} text-foreground`}
+                  Most months, we find nothing. That&apos;s the point.
+                </motion.h2>
+                <motion.p
+                  variants={fadeUp}
+                  className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
                 >
-                  {"> varo run --interval 15"}
-                </TypingAnimation>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {"VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {
-                    "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
-                  }
-                </AnimatedSpan>
-                <AnimatedSpan
-                  className={`${termLine} mt-[1.72em] text-green-500`}
+                  Staff know the grounds are counted. So it stops, usually
+                  inside the first month.
+                </motion.p>
+                <motion.p
+                  variants={fadeUp}
+                  className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
                 >
-                  {"  GR1   14:02:18   people 6   slot 19:00   occupied"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  GR2   14:02:18   people 0   slot 19:00   empty"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  GR3   14:02:19   people 4   slot 19:00   occupied"}
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-green-500`}>
-                  {"  PB3   14:02:19   people 0   slot 19:00   empty"}
-                </AnimatedSpan>
-                <TypingAnimation
-                  duration={26}
-                  className={`${termLine} mt-[1.72em] text-foreground`}
+                  What you keep paying for is proof that we looked: nine of nine
+                  cameras alive, a count every fifteen seconds, all month. A
+                  clean report that can&apos;t tell clean from we weren&apos;t
+                  watching is worth nothing. Ours says which.
+                </motion.p>
+                <motion.p
+                  variants={fadeUp}
+                  className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
                 >
-                  {"> varo slot --date 12-09"}
-                </TypingAnimation>
-                <AnimatedSpan className={`${termLine} text-blue-500`}>
-                  {
-                    "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
-                  }
-                </AnimatedSpan>
-                <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                  {"  9 grounds · 5,760 samples · 1 finding"}
-                </AnimatedSpan>
-              </Terminal>
-            </motion.div>
+                  Every flag comes with the run it came from: the ground, the
+                  time, and what the cameras counted. Enough to put in front of
+                  the person it concerns.
+                </motion.p>
+              </div>
+              {/* Terminal runs its own typing sequence off its own inView check;
+                this wrapper only handles the reveal. min-w-0 lets the grid
+                cell shrink below the terminal's longest line. */}
+              <motion.div variants={fadeUp} className="min-w-0">
+                <Terminal
+                  loop={!reduceMotion}
+                  loopDelay={5200}
+                  className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
+                >
+                  <AnimatedSpan
+                    className={`${termLine} tracking-[0.04em] text-muted-foreground`}
+                  >
+                    varo · terna-nerul
+                  </AnimatedSpan>
+                  <TypingAnimation
+                    duration={26}
+                    className={`${termLine} text-foreground`}
+                  >
+                    {"> varo run --interval 15"}
+                  </TypingAnimation>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {"VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {
+                      "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
+                    }
+                  </AnimatedSpan>
+                  <AnimatedSpan
+                    className={`${termLine} mt-[1.72em] text-green-500`}
+                  >
+                    {"  GR1   14:02:18   people 6   slot 19:00   occupied"}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {"  GR2   14:02:18   people 0   slot 19:00   empty"}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {"  GR3   14:02:19   people 4   slot 19:00   occupied"}
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-green-500`}>
+                    {"  PB3   14:02:19   people 0   slot 19:00   empty"}
+                  </AnimatedSpan>
+                  <TypingAnimation
+                    duration={26}
+                    className={`${termLine} mt-[1.72em] text-foreground`}
+                  >
+                    {"> varo slot --date 12-09"}
+                  </TypingAnimation>
+                  <AnimatedSpan className={`${termLine} text-blue-500`}>
+                    {
+                      "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
+                    }
+                  </AnimatedSpan>
+                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
+                    {"  9 grounds · 5,760 samples · 1 finding"}
+                  </AnimatedSpan>
+                </Terminal>
+              </motion.div>
+            </div>
           </motion.div>
         </section>
 
