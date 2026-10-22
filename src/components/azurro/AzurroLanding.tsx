@@ -620,9 +620,13 @@ export function AzurroLanding() {
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <motion.div
+            {/* The register is detailed further down this page; the camera
+                half's setup is too long to sit here, so it gets its own. */}
+            <motion.a
+              href="#register"
               variants={fadeUp}
-              className="flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)]"
+              whileTap={tap}
+              className="group flex flex-col bg-card shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
             >
               <div className="flex-1 p-6">
                 <div className="mb-6 flex items-start justify-between gap-4">
@@ -653,10 +657,11 @@ export function AzurroLanding() {
                   GR3 · 19:00 · Booked · Paid
                 </span>
               </div>
-            </motion.div>
-            {/* The only card that leads anywhere. Setup is the first question
-                every owner asks about the camera half, and the answer is far
-                too long to sit on this page. */}
+              <span className="flex min-h-14 items-center justify-between gap-3 border-t border-border px-6 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                SEE THE REGISTER
+                <span aria-hidden="true">→</span>
+              </span>
+            </motion.a>
             <motion.a
               href="/how-it-works"
               variants={fadeUp}
