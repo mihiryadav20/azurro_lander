@@ -91,21 +91,29 @@ const NAV_LINKS = [
 
 const TIMES = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
 
-const OCCUPANCY_ROWS: { label: string; cells: ("empty" | "booked")[] }[] = [
+const OCCUPANCY_ROWS: {
+  label: string
+  short: string
+  cells: ("empty" | "booked")[]
+}[] = [
   {
     label: "GROUND 1",
+    short: "GR1",
     cells: ["empty", "booked", "booked", "booked", "empty", "empty"],
   },
   {
     label: "GROUND 2",
+    short: "GR2",
     cells: ["booked", "booked", "empty", "booked", "booked", "empty"],
   },
   {
     label: "GROUND 3",
+    short: "GR3",
     cells: ["empty", "booked", "booked", "empty", "empty", "empty"],
   },
   {
     label: "GROUND 4",
+    short: "GR4",
     cells: ["booked", "empty", "booked", "booked", "booked", "empty"],
   },
 ]
@@ -489,21 +497,17 @@ export function AzurroLanding() {
               </motion.span>
             </div>
 
-            {/* Six slots will not fit a phone at a legible size, so the grid
-                scrolls. The two numbers are tied together: min-w minus the
-                label column minus five gaps, over six, has to leave a cell wide
-                enough for UNBOOKED (~50px of text). At 408px with a 20vw label
-                that came to 48px and clipped the one cell the mock exists for. */}
+            {/* Six slots across will not fit a phone at a legible size, so
+                below sm the grid turns on its side: grounds across, slots down,
+                and all 24 cells fit with no scrolling. The markup stays in row
+                order (time header, then each ground's label and six cells);
+                flowing it into columns of seven is the whole transposition. */}
             <div
               ref={scrollerRef}
               className="overflow-x-auto overscroll-x-contain"
             >
               <motion.div
-                className="grid min-w-[440px] gap-1 font-mono text-[11px] text-muted-foreground"
-                style={{
-                  gridTemplateColumns:
-                    "clamp(72px, 16vw, 110px) repeat(6, minmax(0, 1fr))",
-                }}
+                className="grid grid-flow-col grid-cols-[auto_repeat(4,minmax(0,1fr))] grid-rows-[auto_repeat(6,auto)] gap-1 font-mono text-[11px] text-muted-foreground sm:min-w-[440px] sm:grid-flow-row sm:grid-cols-[clamp(72px,16vw,110px)_repeat(6,minmax(0,1fr))] sm:grid-rows-none"
                 variants={{ hidden: {}, visible: {} }}
               >
                 {/* The label column stays put while the slots scroll under it,
@@ -516,7 +520,7 @@ export function AzurroLanding() {
                     key={t}
                     variants={gridCell}
                     custom={i}
-                    className="pb-1"
+                    className="self-center sm:self-auto sm:pb-1"
                   >
                     {t}
                   </motion.span>
@@ -527,9 +531,10 @@ export function AzurroLanding() {
                     <motion.span
                       variants={gridCell}
                       custom={0}
-                      className="sticky left-0 z-10 flex h-9 items-center bg-card"
+                      className="sticky left-0 z-10 flex items-end justify-center bg-card pb-1 sm:h-9 sm:items-center sm:justify-start sm:pb-0"
                     >
-                      {row.label}
+                      <span className="sm:hidden">{row.short}</span>
+                      <span className="hidden sm:inline">{row.label}</span>
                     </motion.span>
                     {row.cells.map((cell, i) => {
                       // The key carries the cell's state so a slot that gains or
