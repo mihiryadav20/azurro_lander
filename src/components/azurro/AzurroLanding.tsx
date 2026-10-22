@@ -630,13 +630,13 @@ export function AzurroLanding() {
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-8 flex items-start justify-between gap-4">
-                  <div className="flex size-24 shrink-0 items-end">
+                  <div className="flex size-16 shrink-0 items-end sm:size-24">
                     <img
                       src={markScoresheets}
                       alt=""
                       width={84}
                       height={84}
-                      className="block size-[84px] bg-secondary object-contain p-4"
+                      className="block size-[58px] bg-secondary object-contain p-3 sm:size-[84px] sm:p-4"
                     />
                   </div>
                   <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
@@ -674,13 +674,13 @@ export function AzurroLanding() {
             >
               <div className="flex-1 p-[clamp(28px,3vw,44px)]">
                 <div className="mb-8 flex items-start justify-between gap-4">
-                  <div className="flex size-24 shrink-0 items-end">
+                  <div className="flex size-16 shrink-0 items-end sm:size-24">
                     <img
                       src={markVaro1}
                       alt=""
                       width={92}
                       height={92}
-                      className="block size-[92px] bg-secondary object-contain p-4"
+                      className="block size-16 bg-secondary object-contain p-3 sm:size-[92px] sm:p-4"
                     />
                   </div>
                   <span className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
