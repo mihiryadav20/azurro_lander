@@ -6,11 +6,11 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react"
-import { Menu, X } from "lucide-react"
 import markScoresheets from "@/assets/mark-scoresheets.png"
 import markVaro1 from "@/assets/mark-varo1.png"
 import loaderAnimation from "@/assets/loader.webp"
 import { Footer } from "@/components/footer"
+import { Navbar } from "@/components/azurro/Navbar"
 import { QuizModal } from "@/components/azurro/QuizModal"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { WordRotate } from "@/components/ui/word-rotate"
@@ -43,14 +43,6 @@ const HERO_ROTATING_WORDS = ["ground", "court", "turf", "slot"]
 
 const primaryBtn =
   "inline-flex items-center bg-primary text-primary-foreground text-sm font-semibold transition-opacity hover:opacity-85"
-const outlineBtn =
-  "inline-flex items-center border border-border text-foreground text-[13px] transition-colors hover:bg-secondary"
-const navLink =
-  "relative inline-flex min-h-9 items-center px-3 text-muted-foreground transition-colors hover:text-foreground " +
-  "after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 " +
-  "after:bg-foreground after:transition-transform after:duration-300 " +
-  "after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100 " +
-  "motion-reduce:after:transition-none"
 // scroll-mt clears the sticky header on anchor jumps; each section's own top
 // padding supplies the breathing room below it. The header is one row at every
 // width now (66px, +1 rounding at the narrowest), so this offset no longer
@@ -76,17 +68,7 @@ const termText = (line: string) =>
   line
     .replace(/^ +/, (indent) => NBSP.repeat(indent.length))
     .replace(/([^\s·]) (?=[^\s·])/g, (_, ch: string) => ch + NBSP)
-const mobileNavLink =
-  "flex min-h-11 items-center border-b border-border px-1 text-[15px] text-muted-foreground " +
-  "transition-colors last:border-b-0 hover:text-foreground"
 const tap = { scale: 0.985 }
-
-const NAV_LINKS = [
-  { href: "#register", label: "Scoresheets" },
-  { href: "#audit", label: "VAR-o1" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-]
 
 const TIMES = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
 
@@ -219,9 +201,6 @@ export function AzurroLanding() {
   // running, so the looping animations on the page need their own opt-out.
   const reduceMotion = useReducedMotion()
 
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
-
   // Quiz, loader and confirmation are one sequence, so they share a single
   // stage rather than three booleans that could contradict each other.
   const [stage, setStage] = useState<"idle" | "quiz" | "loader" | "thanks">(
@@ -238,27 +217,6 @@ export function AzurroLanding() {
     const timer = setTimeout(() => setStage("thanks"), LOADER_MS)
     return () => clearTimeout(timer)
   }, [stage])
-
-  // The panel only exists below `nav`; resizing past it (rotating a tablet,
-  // widening a window) must drop the open state too, or a hidden trigger
-  // leaves stale "expanded" state on the desktop nav for a11y tools to trip on.
-  useEffect(() => {
-    const query = window.matchMedia(
-      `(min-width: ${getComputedStyle(document.documentElement).getPropertyValue("--breakpoint-nav")})`
-    )
-    const onChange = () => setMenuOpen(false)
-    query.addEventListener("change", onChange)
-    return () => query.removeEventListener("change", onChange)
-  }, [])
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false)
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [menuOpen])
 
   // VAR-o1 keeps finding a new one. The catch moves between empty slots while
   // the grid is on screen, and holds still once it scrolls away.
@@ -314,79 +272,7 @@ export function AzurroLanding() {
           </div>
         </div>
 
-        {/* Header — opacity only; a transform here would fight position: sticky. */}
-        <motion.div
-          className="sticky top-0 z-30 border-b border-border bg-background"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: EASE }}
-        >
-          <div className="mx-auto flex max-w-[1200px] items-center gap-x-2 px-6 py-3 nav:gap-x-4">
-            <div className="mr-auto flex items-center">
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
-                AZURRO
-              </span>
-            </div>
-            {/* Inline from `nav` up; below it these links live in the panel
-                the hamburger opens, so this row is display:none there rather
-                than just visually hidden. */}
-            <div className="hidden items-center gap-1 text-[13px] nav:flex">
-              {NAV_LINKS.map((link) => (
-                <a key={link.href} href={link.href} className={navLink}>
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <motion.a
-              href="#contact"
-              onClick={openQuiz}
-              whileTap={tap}
-              className={`${outlineBtn} min-h-11 px-3 font-medium whitespace-nowrap nav:min-h-10 nav:px-3.5`}
-            >
-              See what we'd find
-            </motion.a>
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-11 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:bg-secondary nav:hidden"
-            >
-              {menuOpen ? (
-                <X className="size-5" />
-              ) : (
-                <Menu className="size-5" />
-              )}
-            </button>
-          </div>
-
-          <AnimatePresence initial={false}>
-            {menuOpen && (
-              <motion.div
-                id="mobile-nav"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE }}
-                className="overflow-hidden border-t border-border nav:hidden"
-              >
-                <nav className="mx-auto flex max-w-[1200px] flex-col px-6">
-                  {NAV_LINKS.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={closeMenu}
-                      className={mobileNavLink}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </nav>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+        <Navbar onCta={openQuiz} />
 
         {/* Hero — above the fold, so it staggers on mount rather than on scroll. */}
         <motion.section
