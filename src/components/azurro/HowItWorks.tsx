@@ -270,7 +270,7 @@ export function HowItWorks() {
             set as a hanging pair against a rule. No panel needed. */}
         <Section label="02 / The camera rule">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[14ch] text-[clamp(36px,6.5vw,84px)] leading-[0.9]">
-            One camera. One whole ground. Nothing else in frame.
+            One whole ground in frame. Nothing else counted.
           </h2>
           <motion.div
             className="flex flex-col gap-8"
@@ -281,8 +281,8 @@ export function HowItWorks() {
           >
             <motion.p variants={fadeUpTight} className={lede}>
               Security cameras are aimed to cover as much as possible. One
-              camera watching two pitches and a walkway is good security and
-              useless to us.
+              camera watching two pitches and a walkway is good security and a
+              problem for us.
             </motion.p>
             <motion.div
               variants={fadeUpTight}
@@ -293,17 +293,18 @@ export function HowItWorks() {
                 happened.
               </p>
               <p className={bodyStrong}>
-                If the frame spills onto the next pitch or a walkway, we count
-                people who are not playing. That is the serious one, because an
-                empty ground could read as busy, and that means accusing someone
-                who did nothing wrong.
+                If we count the next pitch or the walkway, we count people who
+                are not playing. That is the serious one, because an empty
+                ground could read as busy, and that means accusing someone who
+                did nothing wrong.
               </p>
             </motion.div>
             <motion.p variants={fadeUpTight} className={body}>
-              So we check every camera against the ground it is meant to watch,
-              adjust it until the frame holds the full surface and nothing
-              beyond it, and record what we set. If a fixed camera cannot do
-              both, we say so instead of proceeding.
+              So we check every camera against the ground it is meant to watch.
+              The whole playing surface must be in frame. Everything else in the
+              frame is masked out and never counted, and we record the outline
+              we set for every ground. If a camera cannot see the whole ground,
+              your installer re-aims it, or we say so instead of proceeding.
             </motion.p>
           </motion.div>
         </Section>
