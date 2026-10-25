@@ -309,12 +309,12 @@ export function HowItWorks() {
           </motion.div>
         </Section>
 
-        {/* The three "No footage" sentences are the supplied words in the
+        {/* The three "No video" sentences are the supplied words in the
             supplied order, set as a stack so the repetition reads as the
             argument it already is. */}
         <Section label="03 / Privacy">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[13ch] text-[clamp(36px,6.5vw,84px)] leading-[0.9]">
-            No video leaves your premises. Ever.
+            We get numbers. Never video.
           </h2>
           <motion.div
             className="flex flex-col gap-8"
@@ -329,9 +329,9 @@ export function HowItWorks() {
             </motion.p>
             <motion.div variants={fadeUpTight} className="flex flex-col">
               {[
-                "No footage is uploaded.",
-                "No footage is stored in the cloud.",
-                "No footage is kept by us.",
+                "No video is uploaded.",
+                "No video is stored in the cloud.",
+                "No video is kept by us.",
               ].map((line) => (
                 <p
                   key={line}
@@ -341,8 +341,21 @@ export function HowItWorks() {
                 </p>
               ))}
             </motion.div>
+            {/* "We delete those stills once setup is done." follows the first
+                paragraph once deleting them after setup is routine. */}
             <motion.p variants={fadeUpTight} className={body}>
-              If someone hacked our servers tomorrow they would find integers.
+              Setup is the only time we see your cameras. We look at each view
+              with your team over a screen share, and keep one still per camera
+              to mark the edges of its ground.
+            </motion.p>
+            <motion.p variants={fadeUpTight} className={body}>
+              The PC holds one key, tied to your centre. It can send counts and
+              read your own camera settings. It cannot see your bookings or any
+              other centre, and it holds no password to our database.
+            </motion.p>
+            <motion.p variants={fadeUpTight} className={bodyStrong}>
+              If someone hacked our servers tomorrow, they would find counts.
+              Never pictures.
             </motion.p>
           </motion.div>
         </Section>
