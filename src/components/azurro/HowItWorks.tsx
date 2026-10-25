@@ -486,7 +486,7 @@ export function HowItWorks() {
         </Section>
 
         {TIMELINE_CONFIRMED ? (
-          <Section label="05 / Timeline">
+          <Section label="06 / Timeline">
             <motion.dl
               className="m-0 flex flex-col"
               variants={stagger(0.07)}
