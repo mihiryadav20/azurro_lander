@@ -229,8 +229,8 @@ export function HowItWorks() {
             )}
           </motion.h1>
           <motion.p variants={fadeUp} className={lede}>
-            No new hardware beyond a single mini PC. No video ever leaves your
-            premises.
+            No new hardware beyond a single mini PC. Your cameras send us
+            numbers, never video.
           </motion.p>
         </motion.section>
 
