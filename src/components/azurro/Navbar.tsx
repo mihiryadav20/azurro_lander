@@ -86,7 +86,10 @@ export function Navbar({
           width
         )}
       >
-        <a href="/" className="mr-auto inline-flex min-h-11 items-center">
+        <a
+          href="/"
+          className="mr-auto inline-flex min-h-11 items-center nav:min-h-10"
+        >
           <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
             AZURRO
           </span>
