@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 
-import logo from "@/assets/azurro-logo.png"
 import { EASE, quizStep } from "@/components/azurro/motion"
 import { OTHER_CITY_LABEL, saveLead, type LeadAnswers } from "@/lib/lead"
 
@@ -311,14 +310,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
         >
           <div className="shrink-0 border-b border-border">
             <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-3">
-              <div className="mr-auto flex items-center gap-[9px]">
-                <span className="relative block h-7 w-5 overflow-hidden">
-                  <img
-                    src={logo}
-                    alt="Azurro"
-                    className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
-                  />
-                </span>
+              <div className="mr-auto flex items-center">
                 <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
                   AZURRO
                 </span>
