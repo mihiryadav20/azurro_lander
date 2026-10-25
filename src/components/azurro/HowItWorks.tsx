@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { CheckIcon, CopyIcon } from "lucide-react"
 
 import loaderAnimation from "@/assets/loader.webp"
 import markVaro1 from "@/assets/mark-varo1.png"
 import { Footer } from "@/components/footer"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Navbar } from "@/components/azurro/Navbar"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { QuizModal } from "@/components/azurro/QuizModal"
 import {
   fadeUp,
@@ -123,6 +131,38 @@ const TIMELINE = [
   ["Day 21", "you review the evidence"],
   ["Day 23", "flags live"],
 ]
+
+const INSTALL_COMMAND = "irm https://get.azurro.co.in | iex"
+
+/** The one install command, read-only, with a button that copies it whole. */
+function InstallCommand() {
+  const { copy, copied } = useCopyToClipboard()
+
+  return (
+    <InputGroup className="mt-3 max-w-xs">
+      <InputGroupInput
+        aria-label="Install command"
+        className="font-mono"
+        readOnly
+        type="text"
+        value={INSTALL_COMMAND}
+      />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton
+          aria-label={copied ? "Copied" : "Copy"}
+          onClick={() => copy(INSTALL_COMMAND)}
+          size="icon-xs"
+        >
+          {copied ? (
+            <CheckIcon aria-hidden="true" />
+          ) : (
+            <CopyIcon aria-hidden="true" />
+          )}
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
 
 /** A rule, the index rail, and the measured column. */
 function Section({
@@ -463,9 +503,7 @@ export function HowItWorks() {
                 </li>
                 <li>
                   Paste this exactly as written, including https://
-                  <code className="mt-3 block w-fit max-w-full overflow-x-auto border border-border bg-card px-4 py-3 font-mono text-[13px] whitespace-nowrap text-foreground select-all sm:text-[15px]">
-                    irm https://get.azurro.co.in | iex
-                  </code>
+                  <InstallCommand />
                 </li>
                 <li>
                   When it asks for the key, we paste it. Nothing shows on screen
