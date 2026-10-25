@@ -76,35 +76,38 @@ const NEEDS = [
 const STEPS = [
   {
     title: "Site survey",
-    body: "We map your centre. How many grounds, which camera sees what, which grounds you sell in combination. Mostly a call and a floor plan.",
-    out: "You get back: whether your cameras are sufficient, and the exact mini PC to buy.",
+    body: "We map your centre: how many grounds, which camera sees what, which grounds you sell in combination, and how your network is laid out. Mostly a call, a floor plan and a screenshot of each camera's view.",
+    out: "You get back: whether your cameras are sufficient, what to change on your network if anything, and the exact mini PC to buy.",
   },
   {
     title: "Your register goes live",
     body: "Centres, grounds, staff logins, pricing. Existing bookings imported if you have them.",
-    out: "Your team starts booking on day three. This works on its own, before any camera setup.",
-  },
-  {
-    title: "Cameras aligned and connected",
-    body: "On site. Every camera checked against its ground, adjusted, mapped, recorded.",
+    out: "Your team starts booking on day three. This works on its own, before any camera setup. From here, every booking goes into the register, because the register is what the cameras are checked against.",
   },
   {
     title: "Software installed",
-    body: "One installer on the mini PC. Runs as a background service, starts with the machine, restarts itself if it stops.",
+    body: "Remotely, in about an hour, with someone from your team at the PC. One installer. It runs as a background service under its own Windows account, in a locked folder, starts with the machine, and restarts itself if it stops. If your internet drops, it keeps counting and sends the numbers when the line is back.",
   },
   {
+    title: "Cameras connected and mapped",
+    body: "Each camera is connected through your view-only login and checked against its ground. Its ground outline is drawn and recorded.",
+  },
+  // "Nothing is flagged during this time. We would rather be silent than
+  // wrong." returns as this step's `out` once flags are actually held back
+  // until the baseline ends; nothing in the product does that yet.
+  {
     title: "Baseline period",
-    body: "Seven to fourteen days of watching and learning your site. Lighting, angles, how your grounds actually get used.",
-    out: "Nothing is flagged during this time. We would rather be silent than wrong.",
+    body: "Seven to fourteen days of checking our counts against reality: lighting, angles, how your grounds actually get used.",
   },
   {
     title: "You check our work",
-    body: "We sit with you and compare what the cameras recorded against what your register says. Ground by ground, slot by slot.",
-    out: "You see where we agree and where we do not, and why. We do not go live until you have seen the evidence yourself.",
+    body: "We sit with you and compare what the cameras counted against what your register says. Ground by ground, slot by slot.",
+    out: "You see where we agree, where we do not, and why. We do not go live until you have seen the evidence yourself.",
   },
   {
     title: "Flags go live",
-    body: "Every flag carries what is behind it. Which ground, which slot, what the camera recorded.",
+    body: "A flag means a ground was in use with no booking, or a blocked slot got played. Every flag shows what is behind it: which ground, which half-hour, how much of it the ground was in use, and the most people the camera saw at once.",
+    out: "Not every flag is theft: maintenance, a comped game, staff practice. Only your back office can clear a flag, and only with a written reason, which stays on record. Staff cannot clear flags.",
   },
 ]
 
