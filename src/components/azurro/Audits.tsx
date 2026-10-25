@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react"
 
-import logo from "@/assets/azurro-logo.png"
+import { Navbar } from "@/components/azurro/Navbar"
 import { Footer } from "@/components/footer"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 
@@ -71,33 +71,14 @@ function Section({
 export function Audits() {
   return (
     /* Nothing on the page itself animates. MotionConfig is still here because
-       the shared Footer animates its own wordmark, and this is what makes that
+       the shared Navbar and Footer animate, and this is what makes them
        respect a reduced-motion preference. */
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip">
         {/* Reading position, above the sticky header. Same treatment as the
             landing page: bg-none drops the component's stock gradient. */}
         <ScrollProgress className="bg-[#1E90FF] bg-none" />
-        {/* Same header as how-it-works, minus its call to action button. */}
-        <div className="sticky top-0 z-30 border-b border-border bg-background">
-          <div className="mx-auto flex max-w-[1100px] items-center gap-x-2 px-6 py-3">
-            <a
-              href="/"
-              className="mr-auto inline-flex min-h-11 items-center gap-[9px]"
-            >
-              <span className="relative block h-7 w-5 overflow-hidden">
-                <img
-                  src={logo}
-                  alt="Azurro"
-                  className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
-                />
-              </span>
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
-                AZURRO
-              </span>
-            </a>
-          </div>
-        </div>
+        <Navbar base="/" width="max-w-[1100px]" />
 
         {/* Masthead. The headline is the largest thing on the page by a clear
             margin; the line under it is a paragraph, not a heading. */}
