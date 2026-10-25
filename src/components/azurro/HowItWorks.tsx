@@ -68,7 +68,8 @@ const NEEDS = [
   },
   {
     title: "One network for both",
-    desc: "The PC must sit on the same network as your CCTV recorder: the same Wi-Fi, or the same router the recorder plugs into. That network must also have internet, all day. A cable is best. Some centres keep CCTV on its own Wi-Fi with no internet. If yours does, the survey tells you exactly what to change. Section 05 has a two-minute check.",
+    desc: "The PC must sit on the same network as your CCTV recorder: the same Wi-Fi, or the same router the recorder plugs into. That network must also have internet, all day. A cable is best. Some centres keep CCTV on its own Wi-Fi with no internet. If yours does, the survey tells you exactly what to change. ",
+    check: "Section 05",
   },
   {
     title: "One mini PC per centre",
@@ -242,7 +243,20 @@ export function HowItWorks() {
                 <dt className="mb-2 font-display text-[clamp(22px,2.6vw,30px)] leading-[1.05] text-foreground">
                   {item.title}
                 </dt>
-                <dd className={`m-0 ${body}`}>{item.desc}</dd>
+                <dd className={`m-0 ${body}`}>
+                  {item.desc}
+                  {item.check ? (
+                    <>
+                      <a
+                        href="#install"
+                        className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                      >
+                        {item.check}
+                      </a>{" "}
+                      has a two-minute check.
+                    </>
+                  ) : null}
+                </dd>
               </motion.div>
             ))}
           </motion.dl>
