@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
 
-import logo from "@/assets/azurro-logo.png"
 import loaderAnimation from "@/assets/loader.webp"
 import markVaro1 from "@/assets/mark-varo1.png"
 import { Footer } from "@/components/footer"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Navbar } from "@/components/azurro/Navbar"
 import { QuizModal } from "@/components/azurro/QuizModal"
 import {
   fadeUp,
@@ -28,8 +28,6 @@ const LOADER_MS = 5000
 
 const primaryBtn =
   "inline-flex items-center bg-primary text-primary-foreground text-sm font-semibold transition-opacity hover:opacity-85"
-const outlineBtn =
-  "inline-flex items-center border border-border text-foreground text-[13px] transition-colors hover:bg-secondary"
 const tap = { scale: 0.985 }
 
 /**
@@ -173,33 +171,7 @@ export function HowItWorks() {
         {/* Reading position, above the sticky header and below the quiz
             overlay. Same treatment as the other two pages. */}
         <ScrollProgress className="bg-[#1E90FF] bg-none" />
-        <div className="sticky top-0 z-30 border-b border-border bg-background">
-          <div className="mx-auto flex max-w-[1100px] items-center gap-x-2 px-6 py-3">
-            <a
-              href="/"
-              className="mr-auto inline-flex min-h-11 items-center gap-[9px]"
-            >
-              <span className="relative block h-7 w-5 overflow-hidden">
-                <img
-                  src={logo}
-                  alt="Azurro"
-                  className="absolute -top-[17px] -left-[21px] h-[62px] w-[62px] max-w-none"
-                />
-              </span>
-              <span className="font-display text-2xl leading-none font-bold tracking-[0.02em] text-foreground">
-                AZURRO
-              </span>
-            </a>
-            <motion.a
-              href="#survey"
-              onClick={openQuiz}
-              whileTap={tap}
-              className={`${outlineBtn} min-h-10 px-3 font-medium whitespace-nowrap`}
-            >
-              Book a survey call
-            </motion.a>
-          </div>
-        </div>
+        <Navbar base="/" onCta={openQuiz} width="max-w-[1100px]" />
 
         {/* Masthead. No pill and no panel: a mono running head, the title at
             the largest size anywhere on the site, one measured lede. */}
