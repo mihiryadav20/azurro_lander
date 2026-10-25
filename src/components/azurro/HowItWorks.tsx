@@ -62,8 +62,8 @@ const NEEDS = [
     desc: "Any recorder that offers RTSP, which almost every commercial system does. You give us a view-only login.",
   },
   {
-    title: "A network that reaches both",
-    desc: "The PC must reach your recorder and the internet at the same time, all day. A cable to the same router as your recorder is best. Some centres keep CCTV on its own network with no internet. If yours does, the survey tells you exactly what to change.",
+    title: "One network for both",
+    desc: "The PC must sit on the same network as your CCTV recorder: the same Wi-Fi, or the same router the recorder plugs into. That network must also have internet, all day. A cable is best. Some centres keep CCTV on its own Wi-Fi with no internet. If yours does, the survey tells you exactly what to change. Section 05 has a two-minute check.",
   },
   {
     title: "One mini PC per centre",
