@@ -52,18 +52,24 @@ const body = `${measure} text-[17px] leading-[1.65] text-muted-foreground`
 const bodyStrong = `${measure} text-[17px] leading-[1.65] text-foreground`
 const lede = `${measure} text-[clamp(19px,2.1vw,25px)] leading-[1.4] text-foreground`
 
+// "We never ask for your admin password." belongs after the view-only login
+// line once every centre is actually on a view-only NVR login.
 const NEEDS = [
   {
     title: "Your existing CCTV",
-    desc: "One camera per ground. Most centres already qualify, or qualify after a small adjustment we make during setup.",
+    desc: "Every ground fully in view of a camera. Most centres already qualify. Some need a camera re-aimed by their installer, and we tell you exactly which.",
   },
   {
     title: "Your NVR or DVR",
-    desc: "Any standard commercial system works.",
+    desc: "Any recorder that offers RTSP, which almost every commercial system does. You give us a view-only login.",
+  },
+  {
+    title: "A network that reaches both",
+    desc: "The PC must reach your recorder and the internet at the same time, all day. A cable to the same router as your recorder is best. Some centres keep CCTV on its own network with no internet. If yours does, the survey tells you exactly what to change.",
   },
   {
     title: "One mini PC per centre",
-    desc: "You buy it, you own it. We tell you exactly which one.",
+    desc: "You buy it, you own it. We tell you exactly which one. Keep it for this job alone, and on during opening hours.",
   },
 ]
 
@@ -236,7 +242,7 @@ export function HowItWorks() {
 
         <Section label="01 / What you need">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[18ch] text-[clamp(32px,5vw,62px)] leading-[0.95]">
-            Three things, and you probably have two of them.
+            Four things, and you probably have three of them.
           </h2>
           <motion.dl
             className="m-0 flex flex-col"
