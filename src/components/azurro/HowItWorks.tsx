@@ -50,6 +50,11 @@ const body = `${measure} text-[17px] leading-[1.65] text-muted-foreground`
 const bodyStrong = `${measure} text-[17px] leading-[1.65] text-foreground`
 const lede = `${measure} text-[clamp(19px,2.1vw,25px)] leading-[1.4] text-foreground`
 
+/** Sub-heads inside the install section, in the face the needs list uses. */
+const installHead =
+  "font-display text-[clamp(22px,2.6vw,30px)] leading-[1.05] text-foreground"
+const listGap = "flex flex-col gap-2 marker:text-muted-foreground"
+
 // "We never ask for your admin password." belongs after the view-only login
 // line once every centre is actually on a view-only NVR login.
 const NEEDS = [
@@ -143,7 +148,9 @@ function Section({
         <motion.div variants={fadeUpTight} className={railLabel}>
           {label}
         </motion.div>
-        <div>{children}</div>
+        {/* min-w-0 lets the column shrink to the screen; anything that cannot
+            wrap (the install command) scrolls inside itself instead. */}
+        <div className="min-w-0">{children}</div>
       </motion.div>
     </section>
   )
@@ -371,6 +378,111 @@ export function HowItWorks() {
               </motion.li>
             ))}
           </motion.ol>
+        </Section>
+
+        {/* Install-day instructions, read with us on AnyDesk. Sub-heads use the
+            same display face as the "What you need" items; the one command is
+            set apart so it can be selected and pasted whole. */}
+        <Section label="05 / Installing the PC" id="install">
+          <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[18ch] text-[clamp(32px,5vw,62px)] leading-[0.95]">
+            One command, one key, about an hour.
+          </h2>
+          <motion.div
+            className="flex flex-col gap-[clamp(32px,4vw,48px)]"
+            variants={stagger(0.09)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
+            <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
+              <h3 className={installHead}>Before the day</h3>
+              <ul className={`m-0 list-disc pl-5 ${body} ${listGap}`}>
+                <li>
+                  Windows 10 or 11, 64-bit, with an administrator login. Pro is
+                  recommended, so the disk can be encrypted.
+                </li>
+                <li>AnyDesk installed, so we can join you.</li>
+                <li>The network check below passes.</li>
+              </ul>
+            </motion.div>
+
+            <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
+              <h3 className={installHead}>The network check</h3>
+              <p className={body}>
+                The PC goes on the same network as your CCTV recorder, and that
+                network needs internet. If a computer at your centre already
+                shows your CCTV over the network, that is the network to use.
+              </p>
+              <p className={body}>Test it on the PC, on one connection:</p>
+              <ol className={`m-0 list-decimal pl-5 ${body} ${listGap}`}>
+                <li>
+                  Open your recorder&apos;s address in a browser (your CCTV
+                  installer knows it). Its login page should load.
+                </li>
+                <li>Open google.com. It should load too.</li>
+              </ol>
+              <p className={bodyStrong}>
+                If only one of them works, your CCTV is on a separate network.
+                Tell us before install day, and we will tell you what to change.
+              </p>
+            </motion.div>
+
+            <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
+              <h3 className={installHead}>Your setup key</h3>
+              <p className={body}>
+                Once your centre is in the register, we create one key for each
+                PC. The key ties the PC to your centre. Whoever holds it can
+                send counts in your cameras&apos; name, so it never passes
+                through the front desk: we paste it ourselves during the
+                install, or hand it to the owner only. It is shown once. We can
+                cancel it at any time, and a replacement PC gets a new key.
+              </p>
+            </motion.div>
+
+            <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
+              <h3 className={installHead}>Running the installer</h3>
+              <p className={body}>With us on AnyDesk:</p>
+              <ol className={`m-0 list-decimal pl-5 ${body} ${listGap}`}>
+                <li>
+                  Open PowerShell as administrator: Start, type PowerShell,
+                  right-click it, then Run as administrator.
+                </li>
+                <li>
+                  Paste this exactly as written, including https://
+                  <code className="mt-3 block w-fit max-w-full overflow-x-auto border border-border bg-card px-4 py-3 font-mono text-[13px] whitespace-nowrap text-foreground select-all sm:text-[15px]">
+                    irm https://get.azurro.co.in | iex
+                  </code>
+                </li>
+                <li>
+                  When it asks for the key, we paste it. Nothing shows on screen
+                  as it goes in.
+                </li>
+              </ol>
+              <p className={body}>
+                Then it runs by itself. It downloads the installer (about 850
+                MB), checks it has not been tampered with, installs into
+                C:\varo, creates its own Windows account, locks its folder and
+                starts. Do not click inside the PowerShell window while it runs,
+                because that pauses it.
+              </p>
+            </motion.div>
+
+            <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
+              <h3 className={installHead}>When it is done</h3>
+              <p className={body}>
+                The PC shows a final check. Until your cameras are connected,
+                the service reads Paused. That is expected. We connect your
+                cameras from our side, and the PC picks them up within a few
+                minutes.
+              </p>
+              <p
+                className={`${bodyStrong} border-l border-border pl-[clamp(20px,3vw,36px)]`}
+              >
+                Only run this command during a session with us. If anyone sends
+                you a different address to run, do not run it. Ask us.
+              </p>
+            </motion.div>
+          </motion.div>
         </Section>
 
         {TIMELINE_CONFIRMED ? (
