@@ -5,11 +5,17 @@
  *
  * All copy must be present here so crawlers, link previews and curl get the
  * real page without running JavaScript.
+ *
+ * renderToString, not renderToStaticMarkup: hydration (main.tsx) needs the
+ * same tree the client renders on first pass, extra attributes and all.
+ * renderToStaticMarkup drops some of them (e.g. extraRootAttributes), so
+ * hydrating its output can trip mismatches that a string render never does.
  */
-import { renderToStaticMarkup } from "react-dom/server"
+import { renderToString } from "react-dom/server"
 
 import App from "@/App"
 
 export function render(): string {
-  return renderToStaticMarkup(<App />)
+  return renderToString(<App />)
 }
+
