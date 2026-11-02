@@ -15,17 +15,10 @@ import { QuizModal } from "@/components/azurro/QuizModal"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { WordRotate } from "@/components/ui/word-rotate"
 import {
-  AnimatedSpan,
-  Terminal,
-  TypingAnimation,
-} from "@/components/ui/terminal"
-import {
   EASE,
-  fadeIn,
   fadeUp,
   fadeUpTight,
   gridCell,
-  livePulse,
   overlay,
   overlayContent,
   stagger,
@@ -53,25 +46,6 @@ const sectionPad =
 // padding supplies the breathing room below it. The header is one row at every
 // width now (66px, +1 rounding at the narrowest), so this offset no longer
 // has to step at `nav` the way it did when the header itself changed height.
-// Below sm the terminal is narrower than its longest line. whitespace-pre
-// would hide each line's tail behind a nested horizontal scroll, and
-// break-all split tokens mid-word ("occup|ied"). So phones get
-// whitespace-normal, and termText (below) makes it wrap only between columns.
-const termLine =
-  "font-mono whitespace-normal sm:whitespace-pre " +
-  "text-[clamp(11px,2.2cqw,12px)] leading-[1.72]"
-// Built at runtime: Prettier rewrites a "\u00a0" escape into an invisible
-// literal, which any editor could quietly turn back into a plain space.
-const NBSP = String.fromCharCode(0xa0)
-// A terminal line separates its columns with runs of two or more spaces.
-// This joins the words inside each column with no-break spaces, and makes the
-// indent no-break too, since whitespace-normal would strip it. From sm up,
-// whitespace-pre shows the same aligned columns: a no-break space renders like
-// any other. The spaces around a · are left alone so summaries can still wrap.
-const termText = (line: string) =>
-  line
-    .replace(/^ +/, (indent) => NBSP.repeat(indent.length))
-    .replace(/([^\s·]) (?=[^\s·])/g, (_, ch: string) => ch + NBSP)
 const tap = { scale: 0.985 }
 
 const TIMES = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
@@ -150,6 +124,21 @@ const VAR_ITEMS = [
     title: "Unbooked play",
     desc: "Ground was occupied. Nothing in the register.",
   },
+]
+
+// Invented numbers for the sample report — the real report format, not real
+// numbers, is what this card shows. Outputs only, nothing about how we count.
+const MORNING_REPORT_ROWS = [
+  { label: "Sales recorded", value: "₹38,500" },
+  { label: "Still owed", value: "₹2,400 · 2 bookings" },
+  { label: "Cameras working", value: "8 of 8, all day" },
+  { label: "Grounds we could see", value: "6 of 6" },
+  { label: "Played, never booked", value: "2" },
+]
+
+const MORNING_REPORT_DROPDOWNS = [
+  "Ground 3 · 21:00–21:30 · 5 people",
+  "Ground 1 · 19:30–20:00 · 4 people",
 ]
 
 const OFFER_ITEMS = [
@@ -356,14 +345,11 @@ export function AzurroLanding() {
           >
             <div className="flex flex-wrap items-center gap-2 pb-4">
               <span className="font-mono text-xs text-muted-foreground">
-                SCORESHEETS · TODAY · OCCUPANCY
+                SCORESHEETS · YESTERDAY · OCCUPANCY
               </span>
-              <motion.span
-                variants={reduceMotion ? fadeIn : livePulse}
-                className="ml-auto inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground"
-              >
-                LIVE
-              </motion.span>
+              <span className="ml-auto inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                SAMPLE
+              </span>
             </div>
 
             {/* Six slots across will not fit a phone at a legible size, so
@@ -727,8 +713,10 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* The empty month — the report he gets in most months, and the reason
-            the subscription is worth keeping once the theft has stopped. */}
+        {/* Proof we looked — the report is the product even on a quiet day,
+            because "nothing happened" and "we weren't watching" have to read
+            differently. Sample card shows the report's outputs only, with
+            invented numbers labelled SAMPLE. */}
         <section className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -740,108 +728,63 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              04 / MOST MONTHS
+              04 / PROOF WE LOOKED
             </motion.div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-12">
-              <div>
-                <motion.h2
-                  variants={fadeUp}
-                  className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
-                >
-                  Most months, we find nothing. That&apos;s the point.
-                </motion.h2>
-                <motion.p
-                  variants={fadeUp}
-                  className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
-                >
-                  Staff know the grounds are counted. So it stops, usually
-                  inside the first month.
-                </motion.p>
-                <motion.p
-                  variants={fadeUp}
-                  className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-                >
-                  What you keep paying for is proof that we looked: nine of nine
-                  cameras alive, a count every fifteen seconds, all month. A
-                  clean report that can&apos;t tell clean from we weren&apos;t
-                  watching is worth nothing. Ours says which.
-                </motion.p>
-                <motion.p
-                  variants={fadeUp}
-                  className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-                >
-                  Every flag comes with the run it came from: the ground, the
-                  time, and what the cameras counted. Enough to put in front of
-                  the person it concerns.
-                </motion.p>
-              </div>
-              {/* Terminal runs its own typing sequence off its own inView check;
-                  this wrapper only handles the reveal. min-w-0 lets the grid
-                  cell shrink below the terminal's longest line. */}
+              <motion.div variants={fadeUp}>
+                <h2 className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none">
+                  A clean report you can trust.
+                </h2>
+                <p className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
+                  Every report says which cameras were working and which grounds
+                  we could see, hour by hour. A clean report that can&apos;t
+                  tell &lsquo;nothing happened&rsquo; from &lsquo;we
+                  weren&apos;t watching&rsquo; is worth nothing. Ours says
+                  which.
+                </p>
+                <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
+                  Every finding comes with the ground, the time, and what the
+                  cameras counted.
+                </p>
+              </motion.div>
               <motion.div variants={fadeUp} className="min-w-0">
-                <Terminal
-                  loop={!reduceMotion}
-                  loopDelay={5200}
-                  className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
-                >
-                  <AnimatedSpan
-                    className={`${termLine} tracking-[0.04em] text-muted-foreground`}
-                  >
-                    varo · terna-nerul
-                  </AnimatedSpan>
-                  <TypingAnimation
-                    duration={26}
-                    className={`${termLine} text-foreground`}
-                  >
-                    {"> varo run --interval 15"}
-                  </TypingAnimation>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText(
-                      "VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText(
-                      "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan
-                    className={`${termLine} mt-[1.72em] text-green-500`}
-                  >
-                    {termText(
-                      "  GR1   14:02:18   people 6   slot 19:00   occupied"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  GR2   14:02:18   people 0   slot 19:00   empty"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  GR3   14:02:19   people 4   slot 19:00   occupied"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  PB3   14:02:19   people 0   slot 19:00   empty"
-                    )}
-                  </AnimatedSpan>
-                  <TypingAnimation
-                    duration={26}
-                    className={`${termLine} mt-[1.72em] text-foreground`}
-                  >
-                    {"> varo slot --date 12-09"}
-                  </TypingAnimation>
-                  <AnimatedSpan className={`${termLine} text-blue-500`}>
-                    {termText(
-                      "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText("  9 grounds · 5,760 samples · 1 finding")}
-                  </AnimatedSpan>
-                </Terminal>
+                <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]">
+                  <div className="mb-3 font-mono text-xs text-muted-foreground">
+                    AZURRO · MORNING REPORT · YESTERDAY · SAMPLE
+                  </div>
+                  <dl className="border-t border-border">
+                    {MORNING_REPORT_ROWS.map((row, i) => {
+                      const last = i === MORNING_REPORT_ROWS.length - 1
+                      return (
+                        <div
+                          key={row.label}
+                          className="border-b border-border py-3 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-baseline justify-between gap-4">
+                            <dt className="text-[15px] text-muted-foreground">
+                              {row.label}
+                            </dt>
+                            <dd className="text-right font-mono text-[13px] text-foreground">
+                              {row.value}
+                            </dd>
+                          </div>
+                          {last && (
+                            <div className="mt-2 flex flex-col gap-1 pl-6">
+                              {MORNING_REPORT_DROPDOWNS.map((line) => (
+                                <span
+                                  key={line}
+                                  className="font-mono text-xs text-muted-foreground"
+                                >
+                                  {line}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </dl>
+                </div>
               </motion.div>
             </div>
           </motion.div>
