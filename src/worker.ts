@@ -1,7 +1,15 @@
 /**
- * Worker entry point. Only /api/lead is routed here (see wrangler.jsonc's
- * assets.run_worker_first) — every other request is served directly from
- * the assets binding without invoking this script.
+ * Worker entry point.
+ *
+ * /api/lead is handled here. Each marketing route is also handled here so the
+ * response is that route's prerendered HTML file, never the home page's
+ * index.html. html_handling is "none" (see wrangler.jsonc): pretty URLs are
+ * not rewritten by the asset layer, this map is the rewrite.
+ *
+ * Static files (JS, CSS, images) are not listed in run_worker_first, so the
+ * asset layer serves them without invoking this script. An extensionless path
+ * that is not in PAGE_HTML 404s. not_found_handling is "none", so a miss is
+ * never filled with index.html.
  *
  * The lead-handling logic itself lives in server/lead.ts, written against
  * plain Request/Response so it does not care which runtime adapter calls it.
@@ -18,6 +26,23 @@ interface Env extends LeadEnv {
 
 interface ExecutionContext {
   waitUntil(p: Promise<unknown>): void
+}
+
+/** Pretty path → the prerendered file in dist/. Keep in step with scripts/prerender.mjs. */
+const PAGE_HTML: Record<string, string> = {
+  "/": "/index.html",
+  "/how-it-works": "/how-it-works.html",
+  "/audits": "/audits.html",
+  "/privacy": "/privacy.html",
+  "/terms": "/terms.html",
+}
+
+function pageFile(pathname: string): string | undefined {
+  const path =
+    pathname.length > 1 && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname
+  return PAGE_HTML[path]
 }
 
 /**
@@ -45,7 +70,11 @@ function rateLimited(ip: string, now: number): boolean {
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext
+  ): Promise<Response> {
     const url = new URL(request.url)
 
     if (url.pathname === "/api/lead") {
@@ -67,9 +96,27 @@ export default {
       return handleLead(request, env, ctx)
     }
 
-    // Anything that reaches the Worker outside of run_worker_first's match
-    // (there shouldn't be any) still falls through to static assets rather
-    // than 404ing from here.
+    const file = pageFile(url.pathname)
+    if (file) {
+      const assetUrl = new URL(file, url.origin)
+      return env.ASSETS.fetch(
+        new Request(assetUrl, {
+          method: request.method,
+          headers: request.headers,
+        })
+      )
+    }
+
+    // Extensionless paths that are not pages (and any other miss that reached
+    // the script) must not fall through to index.html.
+    const last = url.pathname.split("/").pop() ?? ""
+    if (!last.includes(".")) {
+      return new Response("Not found", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      })
+    }
+
     return env.ASSETS.fetch(request)
   },
 }

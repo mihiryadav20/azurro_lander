@@ -10,8 +10,8 @@ const navLinks = [
   { href: "#audit", label: "VAR-o1" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
-  { href: "#privacy", label: "Privacy" },
-  { href: "#terms", label: "Terms" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
   { href: "#contact", label: "Contact us" },
 ]
 
@@ -72,7 +72,11 @@ export function Footer({ base = "" }: FooterProps) {
                   <li key={link.label}>
                     <a
                       className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-                      href={`${base}${link.href}`}
+                      href={
+                        link.href.startsWith("/")
+                          ? link.href
+                          : `${base}${link.href}`
+                      }
                     >
                       {link.label}
                     </a>
@@ -84,8 +88,7 @@ export function Footer({ base = "" }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-[13px] text-muted-foreground">
             <p>
-              &copy; {new Date().getFullYear()} Azurro · Koramangala,
-              Bangalore
+              &copy; {new Date().getFullYear()} Azurro · Koramangala, Bangalore
             </p>
             <a
               className="inline-flex min-h-11 items-center font-mono transition-colors hover:text-foreground"
