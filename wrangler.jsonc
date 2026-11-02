@@ -12,9 +12,23 @@
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",
-    // Only /api/lead is routed to the Worker script; every other request
-    // (the SPA's HTML/JS/CSS) is served straight from assets without
-    // spinning up the Worker at all.
-    "run_worker_first": ["/api/lead"]
+    // Pretty URLs are mapped to a specific HTML file in src/worker.ts.
+    // Leaving this on would 307 /privacy.html back to /privacy and loop.
+    "html_handling": "none",
+    // A path with no file must 404. "single-page-application" would serve
+    // index.html for /privacy, /terms and every typo.
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/",
+      "/how-it-works",
+      "/how-it-works/",
+      "/audits",
+      "/audits/",
+      "/privacy",
+      "/privacy/",
+      "/terms",
+      "/terms/",
+      "/api/lead"
+    ]
   }
 }

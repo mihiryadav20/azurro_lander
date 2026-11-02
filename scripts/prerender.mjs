@@ -1,25 +1,57 @@
 /**
- * Prerends the landing page into dist/index.html after vite build.
+ * Prerenders every route into its own dist HTML file after vite build.
  *
  * Why: the Worker serves static assets with no SPA fallback and nothing else
  * renders the page, so crawlers, link previews and curl would otherwise see an
- * empty #root. This bundles src/ssr/entry.tsx with rolldown, renders with
- * react-dom/server, and injects the markup into the built index.html.
+ * empty #root. This bundles src/ssr/entry.tsx with rolldown, renders each
+ * route with react-dom/server, and injects the markup into the built HTML.
  *
  * Asset imports are stubbed with tokens ("__ASSET:mark-scoresheets.png__") and
  * re-pointed to the hashed files vite emitted into dist/assets, so
  * react-dom/server output carries real image URLs. React hydrates this markup
- * at runtime (main.tsx uses hydrateRoot when children are present).
+ * at runtime (mount.tsx uses hydrateRoot when children are present).
  */
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
-const root = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  ".."
-)
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dist = path.join(root, "dist")
+
+const pages = [
+  {
+    route: "/",
+    file: "index.html",
+    title: "Azurro · See every game played. Collect every rupee.",
+    canonical: "https://azurro.co.in/",
+  },
+  {
+    route: "/how-it-works",
+    file: "how-it-works.html",
+    title: "How VAR-o1 is set up · Azurro",
+    canonical: "https://azurro.co.in/how-it-works",
+  },
+  {
+    route: "/audits",
+    file: "audits.html",
+    title: "Audits · Azurro",
+    canonical: "https://azurro.co.in/audits",
+  },
+  {
+    route: "/privacy",
+    file: "privacy.html",
+    title: "Privacy · Azurro",
+    canonical: "https://azurro.co.in/privacy",
+  },
+  {
+    route: "/terms",
+    file: "terms.html",
+    title: "Terms · Azurro",
+    canonical: "https://azurro.co.in/terms",
+  },
+]
+
+const HOME_H1 = "Know what happened at every ground. Without being there."
 
 /**
  * Stubs imported assets so a browserless bundle can still render <img src>;
@@ -44,7 +76,7 @@ function assetStubPlugin() {
   }
 }
 
-async function renderStaticMarkup() {
+async function loadRenderer() {
   const { rolldown } = await import("rolldown")
   const bundle = await rolldown({
     input: path.join(root, "src/ssr/entry.tsx"),
@@ -67,12 +99,10 @@ async function renderStaticMarkup() {
   fs.mkdirSync(tmpDir, { recursive: true })
   const tmp = path.join(tmpDir, "entry.mjs")
   await fs.promises.writeFile(tmp, output.output[0].code)
-  await bundle.close()
-  try {
-    const mod = await import(pathToFileURL(tmp).href)
-    return mod.render()
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true })
+  const mod = await import(pathToFileURL(tmp).href)
+  return {
+    render: mod.render,
+    cleanup: () => fs.rmSync(tmpDir, { recursive: true, force: true }),
   }
 }
 
@@ -91,38 +121,95 @@ function resolveAssetTokens(markup) {
   })
 }
 
-const index = path.join(dist, "index.html")
-if (!fs.existsSync(index)) {
-  console.error("prerender: dist/index.html missing — run vite build first")
-  process.exit(1)
-}
-
-const markup = resolveAssetTokens(await renderStaticMarkup())
-
-// The target is exactly what vite emits for the mount point: <div id="root"></div>
 const marker = '<div id="root"></div>'
 const endMarker = "<!--azurro-prerender-end-->"
-let html = fs.readFileSync(index, "utf8")
-if (!html.includes(marker)) {
-  // Already prerendered: rebuild between the mount point and our end marker.
-  const start = html.indexOf('<div id="root">')
-  const end = html.indexOf(endMarker)
-  if (start === -1 || end === -1) {
-    console.error(
-      "prerender: could not find <div id=\"root\"></div> in dist/index.html"
-    )
-    process.exit(1)
+
+function inject(html, markup) {
+  if (!html.includes(marker)) {
+    const start = html.indexOf('<div id="root">')
+    const end = html.indexOf(endMarker)
+    if (start === -1 || end === -1) {
+      throw new Error('could not find <div id="root"></div>')
+    }
+    html = html.slice(0, start) + html.slice(end + endMarker.length)
   }
-  html = html.slice(0, start) + html.slice(end + endMarker.length)
+  if (!html.includes(marker)) {
+    throw new Error('could not find <div id="root"></div>')
+  }
+  return html.replace(marker, `<div id="root">${markup}</div>${endMarker}`)
 }
 
-fs.writeFileSync(
-  index,
-  html.replace(
-    marker,
-    `<div id="root">${markup}</div>${endMarker}`
-  )
-)
-console.log(
-  `prerender: injected ${markup.length} chars of markup into dist/index.html`
-)
+function visibleText(fragment) {
+  return fragment
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+function assertHead(html, page) {
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
+  if (title !== page.title) {
+    throw new Error(
+      `${page.file}: title ${JSON.stringify(title)}, expected ${JSON.stringify(page.title)}`
+    )
+  }
+  const canonical = html.match(
+    /<link rel="canonical" href="([^"]+)"/
+  )?.[1]
+  if (canonical !== page.canonical) {
+    throw new Error(
+      `${page.file}: canonical ${JSON.stringify(canonical)}, expected ${JSON.stringify(page.canonical)}`
+    )
+  }
+  if (page.route !== "/" && canonical === "https://azurro.co.in/") {
+    throw new Error(`${page.file}: canonical points at the home page`)
+  }
+  for (const property of ["og:title", "og:description", "og:url", "og:image"]) {
+    if (!html.includes(`property="${property}"`)) {
+      throw new Error(`${page.file}: missing ${property}`)
+    }
+  }
+  if (!html.includes("https://azurro.co.in/og/azurro-banner.png")) {
+    throw new Error(`${page.file}: missing og:image`)
+  }
+  const ogUrl = html.match(/property="og:url" content="([^"]+)"/)?.[1]
+  if (ogUrl !== page.canonical) {
+    throw new Error(
+      `${page.file}: og:url ${JSON.stringify(ogUrl)}, expected ${JSON.stringify(page.canonical)}`
+    )
+  }
+}
+
+const { render, cleanup } = await loadRenderer()
+try {
+  for (const page of pages) {
+    const filePath = path.join(dist, page.file)
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`${page.file} missing — vite build did not emit it`)
+    }
+    const markup = resolveAssetTokens(render(page.route))
+    if (!markup.includes("<h1")) {
+      throw new Error(`${page.file}: render produced no h1`)
+    }
+    if (page.route === "/") {
+      const h1 = markup.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""
+      const text = visibleText(h1)
+      if (text !== HOME_H1) {
+        throw new Error(
+          `home H1 text is ${JSON.stringify(text)}, expected ${JSON.stringify(HOME_H1)}`
+        )
+      }
+    }
+    const html = inject(fs.readFileSync(filePath, "utf8"), markup)
+    assertHead(html, page)
+    fs.writeFileSync(filePath, html)
+    console.log(
+      `prerender: ${page.route} → dist/${page.file} (${markup.length} chars)`
+    )
+  }
+} catch (error) {
+  console.error("prerender:", error instanceof Error ? error.message : error)
+  process.exitCode = 1
+} finally {
+  cleanup()
+}

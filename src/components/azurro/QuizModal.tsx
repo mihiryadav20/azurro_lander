@@ -446,6 +446,16 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                         className={`${quizInput} w-full`}
                       />
                     </div>
+                    <p className="mt-3 max-w-[62ch] text-[13px] leading-[1.5] text-muted-foreground">
+                      We&apos;ll only use this to call you about Azurro.{" "}
+                      <a
+                        href="/privacy"
+                        className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                      >
+                        Privacy policy
+                      </a>
+                      .
+                    </p>
                     <div className="mt-7 flex flex-wrap items-center gap-4">
                       <button
                         type="button"
