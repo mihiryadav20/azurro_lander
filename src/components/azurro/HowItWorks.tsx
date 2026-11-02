@@ -80,8 +80,8 @@ const NEEDS = [
     check: "Section 05",
   },
   {
-    title: "One mini PC per centre",
-    desc: "You buy it, you own it. We tell you exactly which one. Keep it for this job alone, and on during opening hours.",
+    title: "A PC at the centre",
+    desc: "Windows 10 or 11, on during opening hours. It can be one you already use. If it also runs your CCTV software, tell us and we'll check it can handle both.",
   },
 ]
 
@@ -89,7 +89,7 @@ const STEPS = [
   {
     title: "Site survey",
     body: "We map your centre: how many grounds, which camera sees what, which grounds you sell in combination, and how your network is laid out. Mostly a call, a floor plan and a screenshot of each camera's view.",
-    out: "You get back: whether your cameras are sufficient, what to change on your network if anything, and the exact mini PC to buy.",
+    out: "You get back: whether your cameras are sufficient, what to change on your network if anything, and whether your PC is up to it.",
   },
   {
     title: "Your register goes live",
@@ -118,8 +118,10 @@ const STEPS = [
   },
   {
     title: "Flags go live",
-    body: "A flag means a ground was in use with no booking, or a blocked slot got played. Every flag shows what is behind it: which ground, which half-hour, how much of it the ground was in use, and the most people the camera saw at once.",
-    out: "Not every flag is theft: maintenance, a comped game, staff practice. Only your back office can clear a flag, and only with a written reason, which stays on record. Staff cannot clear flags.",
+    // C3: unbooked play is the only finding type shipped; "blocked slot got
+    // played" is not, so it stays off the page until it is.
+    body: "A flag means a ground was in use with no booking. Every flag shows what is behind it: which ground, which half-hour, how much of it the ground was in use, and the most people the camera saw at once.",
+    out: "A flag isn't an accusation. It can be maintenance, a comped game or staff practice. Only your back office can clear a flag, and only with a written reason, which stays on record. Staff cannot clear flags.",
   },
 ]
 
@@ -258,14 +260,13 @@ export function HowItWorks() {
             )}
           </motion.h1>
           <motion.p variants={fadeUp} className={lede}>
-            No new hardware beyond a single mini PC. Your cameras send us
-            numbers, never video.
+            No new hardware. Your cameras send us numbers, never video.
           </motion.p>
         </motion.section>
 
         <Section label="01 / What you need">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[18ch] text-[clamp(32px,5vw,62px)] leading-[0.95]">
-            Four things, and you probably have three of them.
+            Four things, and you probably have all four.
           </h2>
           <motion.dl
             className="m-0 flex flex-col"
@@ -306,7 +307,7 @@ export function HowItWorks() {
             set as a hanging pair against a rule. No panel needed. */}
         <Section label="02 / The camera rule">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[14ch] text-[clamp(36px,6.5vw,84px)] leading-[0.9]">
-            One whole ground in frame. Nothing else counted.
+            Every ground fully in frame. Nothing else counted.
           </h2>
           <motion.div
             className="flex flex-col gap-8"
@@ -316,9 +317,8 @@ export function HowItWorks() {
             viewport={viewportOnce}
           >
             <motion.p variants={fadeUpTight} className={lede}>
-              Security cameras are aimed to cover as much as possible. One
-              camera watching two pitches and a walkway is good security and a
-              problem for us.
+              A camera that also takes in a walkway, a seating area or the edge
+              of the next pitch is good security and a problem for us.
             </motion.p>
             <motion.div
               variants={fadeUpTight}
@@ -360,8 +360,8 @@ export function HowItWorks() {
             viewport={viewportOnce}
           >
             <motion.p variants={fadeUpTight} className={lede}>
-              The camera feed is read on your own mini PC, on your own network.
-              It counts people and sends a number.
+              The camera feed is read on a PC at your centre, on your own
+              network. It counts people and sends a number.
             </motion.p>
             <motion.div variants={fadeUpTight} className="flex flex-col">
               {[
@@ -434,9 +434,9 @@ export function HowItWorks() {
           </motion.ol>
         </Section>
 
-        {/* Install-day instructions, read with us on AnyDesk. Sub-heads use the
-            same display face as the "What you need" items; the one command is
-            set apart so it can be selected and pasted whole. */}
+        {/* Install-day instructions, read with us on a screen share. Sub-heads
+            use the same display face as the "What you need" items; the one
+            command is set apart so it can be selected and pasted whole. */}
         <Section label="05 / Installing the PC" id="install">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[18ch] text-[clamp(32px,5vw,62px)] leading-[0.95]">
             One command, one key, about an hour.
@@ -455,8 +455,23 @@ export function HowItWorks() {
                   Windows 10 or 11, 64-bit, with an administrator login. Pro is
                   recommended, so the disk can be encrypted.
                 </li>
-                <li>AnyDesk installed, so we can join you.</li>
+                <li>
+                  Four or more CPU cores: an Intel Core i5 or i7, 6th generation
+                  or newer, or equivalent.
+                </li>
+                <li>8 GB RAM. 16 GB for more than 10 cameras.</li>
+                <li>
+                  More than 15 cameras: talk to us. That means two PCs, or one
+                  larger one.
+                </li>
+                <li>
+                  Free disk space: the installer is about 850 MB, and the
+                  offline sample spool stores counts, not video, so it stays
+                  small even offline.
+                </li>
+                <li>Quick Assist (built into Windows) or AnyDesk, so we can join you.</li>
                 <li>The network check below passes.</li>
+                <li>We confirm your PC during the survey.</li>
               </ul>
             </motion.div>
 
@@ -495,7 +510,7 @@ export function HowItWorks() {
 
             <motion.div variants={fadeUpTight} className="flex flex-col gap-3">
               <h3 className={installHead}>Running the installer</h3>
-              <p className={body}>With us on AnyDesk:</p>
+              <p className={body}>With us on the screen share:</p>
               <ol className={`m-0 list-decimal pl-5 ${body} ${listGap}`}>
                 <li>
                   Open PowerShell as administrator: Start, type PowerShell,

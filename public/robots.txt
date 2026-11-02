@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azurro.co.in/sitemap.xml

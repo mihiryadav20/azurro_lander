@@ -15,17 +15,10 @@ import { QuizModal } from "@/components/azurro/QuizModal"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { WordRotate } from "@/components/ui/word-rotate"
 import {
-  AnimatedSpan,
-  Terminal,
-  TypingAnimation,
-} from "@/components/ui/terminal"
-import {
   EASE,
-  fadeIn,
   fadeUp,
   fadeUpTight,
   gridCell,
-  livePulse,
   overlay,
   overlayContent,
   stagger,
@@ -39,7 +32,7 @@ const LOADER_MS = 5000
 
 // "ground" first — it's what's in the DOM on first paint, so screenshots
 // and link previews show the same word the title/meta description use.
-const HERO_ROTATING_WORDS = ["ground", "court", "turf", "slot"]
+const HERO_ROTATING_WORDS = ["ground", "court", "turf"]
 
 const primaryBtn =
   "inline-flex items-center bg-primary text-primary-foreground text-sm font-semibold transition-opacity hover:opacity-85"
@@ -49,25 +42,10 @@ const primaryBtn =
 // has to step at `nav` the way it did when the header itself changed height.
 const sectionPad =
   "mx-auto max-w-[1200px] px-6 pt-[clamp(56px,9vw,96px)] scroll-mt-[77px]"
-// Below sm the terminal is narrower than its longest line. whitespace-pre
-// would hide each line's tail behind a nested horizontal scroll, and
-// break-all split tokens mid-word ("occup|ied"). So phones get
-// whitespace-normal, and termText (below) makes it wrap only between columns.
-const termLine =
-  "font-mono whitespace-normal sm:whitespace-pre " +
-  "text-[clamp(11px,2.2cqw,12px)] leading-[1.72]"
-// Built at runtime: Prettier rewrites a "\u00a0" escape into an invisible
-// literal, which any editor could quietly turn back into a plain space.
-const NBSP = String.fromCharCode(0xa0)
-// A terminal line separates its columns with runs of two or more spaces.
-// This joins the words inside each column with no-break spaces, and makes the
-// indent no-break too, since whitespace-normal would strip it. From sm up,
-// whitespace-pre shows the same aligned columns: a no-break space renders like
-// any other. The spaces around a · are left alone so summaries can still wrap.
-const termText = (line: string) =>
-  line
-    .replace(/^ +/, (indent) => NBSP.repeat(indent.length))
-    .replace(/([^\s·]) (?=[^\s·])/g, (_, ch: string) => ch + NBSP)
+// scroll-mt clears the sticky header on anchor jumps; each section's own top
+// padding supplies the breathing room below it. The header is one row at every
+// width now (66px, +1 rounding at the narrowest), so this offset no longer
+// has to step at `nav` the way it did when the header itself changed height.
 const tap = { scale: 0.985 }
 
 const TIMES = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
@@ -118,7 +96,8 @@ const REGISTER_ITEMS = [
   },
   {
     title: "Credits ledger",
-    desc: "Who owes what, chased with a payment link instead of a WhatsApp message.",
+    // C4: payment links are not shipped, so no promise of them on the page.
+    desc: "Who owes what, in one place instead of a WhatsApp thread.",
   },
   {
     title: "Inventory",
@@ -133,50 +112,64 @@ const REGISTER_ITEMS = [
     desc: "Every payment recorded against the booking it belongs to, cash or online.",
   },
   {
-    title: "Morning report",
-    desc: "One message every morning: what came in, what's owed, and anything that doesn't add up.",
+    title: "Daily report",
+    desc: "What came in, what's still owed, and any game played that never made it into the register.",
   },
 ]
 
+// Only the finding type the code produces today (C3). Booking mismatch and
+// overtime are not shipped, so they are not on the page.
 const VAR_ITEMS = [
   {
     title: "Unbooked play",
     desc: "Ground was occupied. Nothing in the register.",
   },
-  {
-    title: "Booking mismatch",
-    desc: "Play registered against a different court.",
-  },
-  { title: "Overtime play", desc: "Game ran past the slot it was booked for." },
+]
+
+// Invented numbers for the sample report — the real report format, not real
+// numbers, is what this card shows. Outputs only, nothing about how we count.
+const DAILY_REPORT_ROWS = [
+  { label: "Sales recorded", value: "₹38,500" },
+  { label: "Still owed", value: "₹2,400 · 2 bookings" },
+  { label: "Cameras working", value: "8 of 8, all day" },
+  { label: "Grounds we could see", value: "6 of 6" },
+  { label: "Played, never booked", value: "2" },
+]
+
+const DAILY_REPORT_DROPDOWNS = [
+  "Ground 3 · 21:00–21:30 · 5 people",
+  "Ground 1 · 19:30–20:00 · 4 people",
 ]
 
 const OFFER_ITEMS = [
   {
-    title: "One small PC",
-    desc: "It sits next to your DVR or NVR. You buy it and you own it. We tell you exactly which one.",
+    title: "A PC you already have",
+    desc: "Any Windows PC at the centre, on the same network as your DVR or NVR.",
   },
   {
-    title: "Nothing else to buy",
-    desc: "No new cameras, no rewiring, no register to set up first.",
+    title: "Nothing to buy",
+    desc: "No new cameras, no new hardware, no rewiring.",
   },
   {
-    title: "Half a day to fit",
-    desc: "Your staff keep working while we do it.",
+    title: "An afternoon, remotely",
+    desc: "We set up over a screen share. Your staff keep working while we do it.",
   },
 ]
 
 const CHECKLIST = [
+  "Check your PC and network (ten minutes, before we book a time)",
   "Connect to your existing DVR or NVR",
-  "Map every ground and slot",
+  "Map every ground",
   "Grade each ground, so you know which ones we can read",
   "Set up your grid and rates",
-  "First report the next morning",
+  "Baseline check, 7–14 days",
+  "First daily report",
 ]
 
 const FAQS = [
   {
     q: "Can you use my existing cameras?",
-    a: "Yes. We connect to the DVR or NVR you already have, over RTSP. No new cameras, no rewiring.",
+    a: "Yes. We connect to the DVR or NVR you already have. No new cameras, no new hardware, no rewiring.",
   },
   {
     q: "Will my staff actually use it?",
@@ -184,15 +177,25 @@ const FAQS = [
   },
   {
     q: "Who can see my footage?",
-    a: "You and your team. Azurro reads occupancy from your cameras and keeps the frames tied to your findings. Nothing else leaves your centre.",
+    // C1: counts leave the centre, plus the setup stills /how-it-works
+    // describes (one per camera, to mark ground edges) — so "only you" no.
+    a: "Your video never leaves your centre. The PC there turns it into counts, and only the counts reach us, plus one still per camera from setup, to mark the edges of each ground.",
   },
   {
     q: "What if you can't see one of my grounds?",
-    a: "We grade every ground at install and tell you which ones we can read. It comes down to camera angle and how much of the ground sits in frame. You pay for audited grounds only.",
+    a: "We grade every ground during setup and tell you which ones we can read. It comes down to camera angle and how much of the ground is in frame. You only pay for grounds we can read.",
   },
   {
     q: "What happens in a month when you find nothing?",
-    a: "Most months, that's what happens. Staff know the grounds are counted, so it stops. You still get proof we looked: every camera, every fifteen seconds, all month.",
+    a: "You still get proof we looked: which cameras were working and which grounds we could see, every hour of every day.",
+  },
+  {
+    q: "What do I need at the centre?",
+    a: "Your existing CCTV, and a Windows PC at the centre that is on the same network as your DVR or NVR, has internet, and stays on while you're open. Someone gives us a couple of hours on it over screen share. That's it.",
+  },
+  {
+    q: "What if the PC gets switched off?",
+    a: "The next day's report shows exactly which hours we couldn't see, so a gap is never mistaken for a quiet day.",
   },
 ]
 
@@ -286,14 +289,14 @@ export function AzurroLanding() {
             className="mb-6 inline-flex items-center gap-2 bg-secondary px-3 py-[5px] text-xs text-muted-foreground"
           >
             <span className="block h-[5px] w-[5px] bg-foreground" />
-            Half a day to install. Live the next morning.
+            Set up remotely in an afternoon. No new hardware.
           </motion.div>
           <motion.h1
             variants={fadeUp}
             className="mb-6 max-w-[24ch] text-[clamp(40px,7vw,88px)] leading-[0.92]"
           >
             Know what happened at every{" "}
-            <WordRotate words={HERO_ROTATING_WORDS} duration={2800} /> today.
+            <WordRotate words={HERO_ROTATING_WORDS} duration={2800} />.
             {/* Its own line at every width — the first sentence is the claim,
                 this one is what makes him the customer, and a natural wrap
                 would put it anywhere depending on which word is rotating. */}
@@ -303,9 +306,9 @@ export function AzurroLanding() {
             variants={fadeUp}
             className="mb-8 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
           >
-            Your staff record the bookings. Your cameras confirm them. One
-            message every morning: what came in, what&apos;s owed, and anything
-            that doesn&apos;t add up.
+            Your bookings say what was sold. Your existing cameras show what
+            was played. Every day you see what came in, what&apos;s still owed,
+            and any game that was played but never made it into the register.
           </motion.p>
           <motion.div
             variants={fadeUp}
@@ -317,7 +320,7 @@ export function AzurroLanding() {
               whileTap={tap}
               className={`${primaryBtn} min-h-11 px-[18px]`}
             >
-              See what we'd find
+              See what we&apos;d find at your venue
             </motion.a>
             <motion.a
               href="https://app.azurro.co.in"
@@ -343,14 +346,11 @@ export function AzurroLanding() {
           >
             <div className="flex flex-wrap items-center gap-2 pb-4">
               <span className="font-mono text-xs text-muted-foreground">
-                SCORESHEETS · TODAY · OCCUPANCY
+                SCORESHEETS · YESTERDAY · OCCUPANCY
               </span>
-              <motion.span
-                variants={reduceMotion ? fadeIn : livePulse}
-                className="ml-auto inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground"
-              >
-                LIVE
-              </motion.span>
+              <span className="ml-auto inline-flex bg-secondary px-1.5 py-px font-mono text-xs text-muted-foreground">
+                SAMPLE
+              </span>
             </div>
 
             {/* Six slots across will not fit a phone at a legible size, so
@@ -428,8 +428,8 @@ export function AzurroLanding() {
               </span>
             </div>
             <p className="max-w-[52ch] pt-5 text-[15px] leading-[1.6] text-muted-foreground">
-              Ten empty slots today. One played and never entered. Right now you
-              wouldn&apos;t see either.
+              Ten empty slots yesterday. One played and never entered. Without
+              Azurro, you&apos;d see neither.
             </p>
           </motion.div>
         </section>
@@ -640,26 +640,26 @@ export function AzurroLanding() {
           >
             <motion.div
               variants={fadeUpTight}
-              className="mb-5 font-mono text-xs text-muted-foreground"
+              className="mb-5 font-mono text-xs text-muted-foreground uppercase"
             >
-              03 / VAR-O1
+              03 / VAR-o1
             </motion.div>
             <motion.h2
               variants={fadeUp}
               className="mb-4 max-w-[20ch] text-[clamp(34px,5vw,64px)] leading-none"
             >
-              Three findings, and one we refuse to make.
+              What we flag, and what we won&apos;t.
             </motion.h2>
             <motion.p
               variants={fadeUp}
               className="mb-10 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
             >
-              Every one of them comes from something the cameras saw.
+              Every finding comes from something the cameras saw.
             </motion.p>
           </motion.div>
 
           <motion.div
-            className="grid gap-2 md:grid-cols-3"
+            className="grid gap-2"
             variants={stagger(0.09)}
             initial="hidden"
             whileInView="visible"
@@ -701,21 +701,24 @@ export function AzurroLanding() {
             </div>
             <div>
               <p className="mb-3 text-base leading-[1.6] text-muted-foreground">
-                We flag what the cameras actually saw: a ground occupied with
-                nothing in the register. At our detection rates that would be a
-                guess with somebody&apos;s name on it.
+                Cameras can miss people, so an empty reading proves nothing. We
+                only flag what we actually saw: a ground in use with nothing in
+                the register.
               </p>
               <p className="text-base leading-[1.6] text-muted-foreground">
-                Where a camera cannot see enough of a ground, we say so. We
-                grade every ground before install, so you find out then and not
-                six months later.
+                Where a camera can&apos;t see enough of a ground, we say so. We
+                grade every ground during setup, so you know before your first
+                invoice, not six months later.
               </p>
             </div>
           </motion.div>
         </section>
 
-        {/* The empty month — the report he gets in most months, and the reason
-            the subscription is worth keeping once the theft has stopped. */}
+        {/* Proof we looked — the report is the product even on a quiet day,
+            because "nothing happened" and "we weren't watching" have to read
+            differently. Sample card shows the report's outputs only, with
+            invented numbers labelled SAMPLE. No send-time is promised: the
+            report is "the day before", not "the next morning at 8". */}
         <section className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -727,108 +730,63 @@ export function AzurroLanding() {
               variants={fadeUpTight}
               className="mb-5 font-mono text-xs text-muted-foreground"
             >
-              04 / MOST MONTHS
+              04 / PROOF WE LOOKED
             </motion.div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-12">
-              <div>
-                <motion.h2
-                  variants={fadeUp}
-                  className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none"
-                >
-                  Most months, we find nothing. That&apos;s the point.
-                </motion.h2>
-                <motion.p
-                  variants={fadeUp}
-                  className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground"
-                >
-                  Staff know the grounds are counted. So it stops, usually
-                  inside the first month.
-                </motion.p>
-                <motion.p
-                  variants={fadeUp}
-                  className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-                >
-                  What you keep paying for is proof that we looked: nine of nine
-                  cameras alive, a count every fifteen seconds, all month. A
-                  clean report that can&apos;t tell clean from we weren&apos;t
-                  watching is worth nothing. Ours says which.
-                </motion.p>
-                <motion.p
-                  variants={fadeUp}
-                  className="mt-4 max-w-[58ch] text-base leading-[1.6] text-muted-foreground"
-                >
-                  Every flag comes with the run it came from: the ground, the
-                  time, and what the cameras counted. Enough to put in front of
-                  the person it concerns.
-                </motion.p>
-              </div>
-              {/* Terminal runs its own typing sequence off its own inView check;
-                this wrapper only handles the reveal. min-w-0 lets the grid
-                cell shrink below the terminal's longest line. */}
+              <motion.div variants={fadeUp}>
+                <h2 className="mb-4 max-w-[18ch] text-[clamp(34px,5vw,64px)] leading-none">
+                  A clean report you can trust.
+                </h2>
+                <p className="mb-4 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
+                  Every report says which cameras were working and which grounds
+                  we could see, hour by hour. A clean report that can&apos;t
+                  tell &lsquo;nothing happened&rsquo; from &lsquo;we
+                  weren&apos;t watching&rsquo; is worth nothing. Ours says
+                  which.
+                </p>
+                <p className="max-w-[58ch] text-base leading-[1.6] text-muted-foreground">
+                  Every finding comes with the ground, the time, and what the
+                  cameras counted.
+                </p>
+              </motion.div>
               <motion.div variants={fadeUp} className="min-w-0">
-                <Terminal
-                  loop={!reduceMotion}
-                  loopDelay={5200}
-                  className="[container-type:inline-size] h-auto max-h-none w-full max-w-none rounded-none border-border bg-card [&>pre]:min-h-[calc(17.2em_+_40px)] [&>pre]:p-[clamp(10px,1.6cqw,20px)] [&>pre]:text-[clamp(11px,2.2cqw,12px)] [&>pre>code]:gap-y-0"
-                >
-                  <AnimatedSpan
-                    className={`${termLine} tracking-[0.04em] text-muted-foreground`}
-                  >
-                    varo · terna-nerul
-                  </AnimatedSpan>
-                  <TypingAnimation
-                    duration={26}
-                    className={`${termLine} text-foreground`}
-                  >
-                    {"> varo run --interval 15"}
-                  </TypingAnimation>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText(
-                      "VAR-O1  0.2.0  yolo11m  9 cameras  interval 15s"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText(
-                      "health  cameras 9/9   spool 0   token ok   last ingest 0.4s"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan
-                    className={`${termLine} mt-[1.72em] text-green-500`}
-                  >
-                    {termText(
-                      "  GR1   14:02:18   people 6   slot 19:00   occupied"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  GR2   14:02:18   people 0   slot 19:00   empty"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  GR3   14:02:19   people 4   slot 19:00   occupied"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-green-500`}>
-                    {termText(
-                      "  PB3   14:02:19   people 0   slot 19:00   empty"
-                    )}
-                  </AnimatedSpan>
-                  <TypingAnimation
-                    duration={26}
-                    className={`${termLine} mt-[1.72em] text-foreground`}
-                  >
-                    {"> varo slot --date 12-09"}
-                  </TypingAnimation>
-                  <AnimatedSpan className={`${termLine} text-blue-500`}>
-                    {termText(
-                      "  GR3  21:00   occupied 72%   peak 5   samples 87   REVENUE_LEAK"
-                    )}
-                  </AnimatedSpan>
-                  <AnimatedSpan className={`${termLine} text-muted-foreground`}>
-                    {termText("  9 grounds · 5,760 samples · 1 finding")}
-                  </AnimatedSpan>
-                </Terminal>
+                <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]">
+                  <div className="mb-3 font-mono text-xs text-muted-foreground">
+                    AZURRO · DAILY REPORT · YESTERDAY · SAMPLE
+                  </div>
+                  <dl className="border-t border-border">
+                    {DAILY_REPORT_ROWS.map((row, i) => {
+                      const last = i === DAILY_REPORT_ROWS.length - 1
+                      return (
+                        <div
+                          key={row.label}
+                          className="border-b border-border py-3 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-baseline justify-between gap-4">
+                            <dt className="text-[15px] text-muted-foreground">
+                              {row.label}
+                            </dt>
+                            <dd className="text-right font-mono text-[13px] text-foreground">
+                              {row.value}
+                            </dd>
+                          </div>
+                          {last && (
+                            <div className="mt-2 flex flex-col gap-1 pl-6">
+                              {DAILY_REPORT_DROPDOWNS.map((line) => (
+                                <span
+                                  key={line}
+                                  className="font-mono text-xs text-muted-foreground"
+                                >
+                                  {line}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </dl>
+                </div>
               </motion.div>
             </div>
           </motion.div>
@@ -851,14 +809,17 @@ export function AzurroLanding() {
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-[clamp(32px,6vw,96px)] gap-y-10">
               <motion.div variants={fadeUp}>
                 <h2 className="mb-5 text-[clamp(34px,5vw,64px)] leading-none">
-                  Half a day per centre.
+                  An afternoon per centre, done remotely.
                 </h2>
                 <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                  We connect your existing cameras, map every ground and set up
-                  your grid. Your staff keep working while we do it.
+                  We connect to your existing cameras over a screen share, map
+                  every ground and set up your grid. Your staff keep working
+                  while we do it.
                 </p>
                 <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  You&apos;re live the next morning.
+                  Your first report covers your first full day. Flags switch on
+                  after a one-to-two-week check, once you&apos;ve seen our
+                  counts match your register.
                 </p>
               </motion.div>
               <motion.div
@@ -887,9 +848,8 @@ export function AzurroLanding() {
           </motion.div>
         </section>
 
-        {/* Pricing, and more than one centre — side by side, because the
-            second-centre discount is the bridge between them, and more than
-            one centre is the reason this buyer is on the page at all. */}
+        {/* Pricing, and more than one centre — side by side, because more
+            than one centre is the reason this buyer is on the page at all. */}
         <section id="pricing" className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -912,21 +872,15 @@ export function AzurroLanding() {
                   PRICING
                 </div>
                 <h2 className="mb-5 text-[clamp(34px,4vw,52px)] leading-none">
-                  Per audited ground, per month.
+                  Per ground, per month.
                 </h2>
-                {/* TODO: put the real figure here. Without a number an owner
-                    cannot approve this himself, and the call becomes
-                    mandatory — which loses the self-serve buyer. */}
                 <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  A single caught slot covers about a quarter.
-                </p>
-                <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  You pay for grounds we can read. If we can&apos;t read one, we
-                  say so before install and it stays off the invoice.
+                  Priced by sport. You pay only for grounds we can read. If we
+                  can&apos;t read one, we tell you during setup and it stays off
+                  the invoice.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  Second centre onwards at half. No setup fee, no lock-in on the
-                  cameras you already own.
+                  First month free. No setup fee, no hardware, no lock-in.
                 </p>
               </motion.div>
               <motion.div
@@ -940,12 +894,11 @@ export function AzurroLanding() {
                   You can&apos;t be in two places at once.
                 </h2>
                 <p className="mb-4 text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  Six centres, one screen.
+                  Every centre, one screen.
                 </p>
                 <p className="mb-3 max-w-[52ch] text-base leading-[1.6] text-muted-foreground">
-                  Compare a ground at one centre against the same ground at
-                  another. When one runs thirty percent below its twin,
-                  that&apos;s usually a manager question, not a market one.
+                  See which centres and grounds are busiest, hour by hour, side
+                  by side.
                 </p>
                 <p className="max-w-[52ch] text-base leading-[1.6] text-foreground">
                   Having more than one is the whole point.
@@ -1005,10 +958,8 @@ export function AzurroLanding() {
                 One centre, one month, free.
               </h2>
               <p className="mb-3 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                VAR-o1 reads every ground at your centre for a month. At the end
-                you get every slot where we saw play, ground by ground, hour by
-                hour. These are the slots we&apos;re sure about: where we
-                counted people, people were there.
+                Every day you get a report on the day before. At the end of the
+                month, the full picture, ground by ground, hour by hour.
               </p>
               <p className="mb-3 max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground">
                 You also find out which of your grounds we can read properly.
@@ -1058,7 +1009,7 @@ export function AzurroLanding() {
                   See if your centre fits
                 </motion.a>
                 <span className="font-mono text-xs text-muted-foreground">
-                  WE CAN TAKE THREE CENTRES THIS QUARTER
+                  WE SET UP TWO NEW CENTRES A MONTH
                 </span>
                 <a
                   href="mailto:hello@azurro.co.in"
