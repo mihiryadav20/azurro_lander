@@ -455,8 +455,23 @@ export function HowItWorks() {
                   Windows 10 or 11, 64-bit, with an administrator login. Pro is
                   recommended, so the disk can be encrypted.
                 </li>
+                <li>
+                  Four or more CPU cores: an Intel Core i5 or i7, 6th generation
+                  or newer, or equivalent.
+                </li>
+                <li>8 GB RAM. 16 GB for more than 10 cameras.</li>
+                <li>
+                  More than 15 cameras: talk to us. That means two PCs, or one
+                  larger one.
+                </li>
+                <li>
+                  Free disk space: the installer is about 850 MB, and the
+                  offline sample spool stores counts, not video, so it stays
+                  small even offline.
+                </li>
                 <li>Quick Assist (built into Windows) or AnyDesk, so we can join you.</li>
                 <li>The network check below passes.</li>
+                <li>We confirm your PC during the survey.</li>
               </ul>
             </motion.div>
 
