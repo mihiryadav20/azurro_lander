@@ -317,9 +317,8 @@ export function HowItWorks() {
             viewport={viewportOnce}
           >
             <motion.p variants={fadeUpTight} className={lede}>
-              Security cameras are aimed to cover as much as possible. One
-              camera watching two pitches and a walkway is good security and a
-              problem for us.
+              A camera that also takes in a walkway, a seating area or the edge
+              of the next pitch is good security and a problem for us.
             </motion.p>
             <motion.div
               variants={fadeUpTight}
