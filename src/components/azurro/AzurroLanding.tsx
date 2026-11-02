@@ -162,6 +162,7 @@ const CHECKLIST = [
   "Map every ground",
   "Grade each ground, so you know which ones we can read",
   "Set up your grid and rates",
+  "Baseline check, 7–14 days",
   "First report the next morning",
 ]
 
@@ -176,8 +177,9 @@ const FAQS = [
   },
   {
     q: "Who can see my footage?",
-    // C1: no frames leave the centre today — counts only.
-    a: "Only you. Your video never leaves your centre. The PC there turns it into counts, and only the counts reach us.",
+    // C1: no frames leave the centre today — counts, plus the setup stills
+    // that /how-it-works describes (one per camera, to mark ground edges).
+    a: "Only you. Your video never leaves your centre. The PC there turns it into counts, and only the counts reach us, plus one still per camera from setup, to mark the edges of each ground.",
   },
   {
     q: "What if you can't see one of my grounds?",
@@ -815,7 +817,9 @@ export function AzurroLanding() {
                   while we do it.
                 </p>
                 <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  Your first report arrives the next morning.
+                  Your first report arrives the next morning. Flags switch on
+                  after a one-to-two-week check, once you&apos;ve seen our
+                  counts match your register.
                 </p>
               </motion.div>
               <motion.div
