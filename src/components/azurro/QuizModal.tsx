@@ -482,9 +482,9 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
                         {verdict}
                       </p>
                       <p className="text-base leading-normal text-muted-foreground">
-                        At Terna in Nerul we read nine cameras every fifteen
-                        seconds. Their first audit landed the morning after
-                        install. {cctvNote}
+                        We&apos;ll look at your grounds, your cameras and how
+                        you take bookings, and show you what your own report
+                        would say. {cctvNote}
                       </p>
                       <p className="text-[15px] leading-[1.6] text-muted-foreground">
                         Next: a twenty-minute call on your own grid, within one
