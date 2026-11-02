@@ -307,7 +307,7 @@ export function HowItWorks() {
             set as a hanging pair against a rule. No panel needed. */}
         <Section label="02 / The camera rule">
           <h2 className="mb-[clamp(28px,4vw,52px)] max-w-[14ch] text-[clamp(36px,6.5vw,84px)] leading-[0.9]">
-            One whole ground in frame. Nothing else counted.
+            Every ground fully in frame. Nothing else counted.
           </h2>
           <motion.div
             className="flex flex-col gap-8"
