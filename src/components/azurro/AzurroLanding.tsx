@@ -112,8 +112,8 @@ const REGISTER_ITEMS = [
     desc: "Every payment recorded against the booking it belongs to, cash or online.",
   },
   {
-    title: "Morning report",
-    desc: "One message every morning: what came in, what's still owed, and any game played that never made it into the register.",
+    title: "Daily report",
+    desc: "What came in, what's still owed, and any game played that never made it into the register.",
   },
 ]
 
@@ -128,7 +128,7 @@ const VAR_ITEMS = [
 
 // Invented numbers for the sample report — the real report format, not real
 // numbers, is what this card shows. Outputs only, nothing about how we count.
-const MORNING_REPORT_ROWS = [
+const DAILY_REPORT_ROWS = [
   { label: "Sales recorded", value: "₹38,500" },
   { label: "Still owed", value: "₹2,400 · 2 bookings" },
   { label: "Cameras working", value: "8 of 8, all day" },
@@ -136,7 +136,7 @@ const MORNING_REPORT_ROWS = [
   { label: "Played, never booked", value: "2" },
 ]
 
-const MORNING_REPORT_DROPDOWNS = [
+const DAILY_REPORT_DROPDOWNS = [
   "Ground 3 · 21:00–21:30 · 5 people",
   "Ground 1 · 19:30–20:00 · 4 people",
 ]
@@ -163,7 +163,7 @@ const CHECKLIST = [
   "Grade each ground, so you know which ones we can read",
   "Set up your grid and rates",
   "Baseline check, 7–14 days",
-  "First report the next morning",
+  "First daily report",
 ]
 
 const FAQS = [
@@ -195,7 +195,7 @@ const FAQS = [
   },
   {
     q: "What if the PC gets switched off?",
-    a: "The next morning's report shows exactly which hours we couldn't see, so a gap is never mistaken for a quiet day.",
+    a: "The next day's report shows exactly which hours we couldn't see, so a gap is never mistaken for a quiet day.",
   },
 ]
 
@@ -289,7 +289,7 @@ export function AzurroLanding() {
             className="mb-6 inline-flex items-center gap-2 bg-secondary px-3 py-[5px] text-xs text-muted-foreground"
           >
             <span className="block h-[5px] w-[5px] bg-foreground" />
-            Set up remotely in an afternoon. First report the next morning.
+            Set up remotely in an afternoon. No new hardware.
           </motion.div>
           <motion.h1
             variants={fadeUp}
@@ -306,10 +306,9 @@ export function AzurroLanding() {
             variants={fadeUp}
             className="mb-8 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
           >
-            Your bookings say what was sold. Your existing cameras show what was
-            played. Every morning, one message: what came in, what&apos;s still
-            owed, and any game that was played but never made it into the
-            register.
+            Your bookings say what was sold. Your existing cameras show what
+            was played. Every day you see what came in, what&apos;s still owed,
+            and any game that was played but never made it into the register.
           </motion.p>
           <motion.div
             variants={fadeUp}
@@ -718,7 +717,8 @@ export function AzurroLanding() {
         {/* Proof we looked — the report is the product even on a quiet day,
             because "nothing happened" and "we weren't watching" have to read
             differently. Sample card shows the report's outputs only, with
-            invented numbers labelled SAMPLE. */}
+            invented numbers labelled SAMPLE. No send-time is promised: the
+            report is "the day before", not "the next morning at 8". */}
         <section className={sectionPad}>
           <motion.div
             variants={stagger()}
@@ -752,11 +752,11 @@ export function AzurroLanding() {
               <motion.div variants={fadeUp} className="min-w-0">
                 <div className="bg-card p-6 shadow-[inset_0_0_0_1px_var(--border)]">
                   <div className="mb-3 font-mono text-xs text-muted-foreground">
-                    AZURRO · MORNING REPORT · YESTERDAY · SAMPLE
+                    AZURRO · DAILY REPORT · YESTERDAY · SAMPLE
                   </div>
                   <dl className="border-t border-border">
-                    {MORNING_REPORT_ROWS.map((row, i) => {
-                      const last = i === MORNING_REPORT_ROWS.length - 1
+                    {DAILY_REPORT_ROWS.map((row, i) => {
+                      const last = i === DAILY_REPORT_ROWS.length - 1
                       return (
                         <div
                           key={row.label}
@@ -772,7 +772,7 @@ export function AzurroLanding() {
                           </div>
                           {last && (
                             <div className="mt-2 flex flex-col gap-1 pl-6">
-                              {MORNING_REPORT_DROPDOWNS.map((line) => (
+                              {DAILY_REPORT_DROPDOWNS.map((line) => (
                                 <span
                                   key={line}
                                   className="font-mono text-xs text-muted-foreground"
@@ -817,7 +817,7 @@ export function AzurroLanding() {
                   while we do it.
                 </p>
                 <p className="text-[clamp(17px,2vw,20px)] leading-[1.4] text-foreground">
-                  Your first report arrives the next morning. Flags switch on
+                  Your first report covers your first full day. Flags switch on
                   after a one-to-two-week check, once you&apos;ve seen our
                   counts match your register.
                 </p>
@@ -958,8 +958,7 @@ export function AzurroLanding() {
                 One centre, one month, free.
               </h2>
               <p className="mb-3 max-w-[46ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground">
-                VAR-o1 reads every ground at your centre for a month. Every
-                morning you get a report on the day before. At the end of the
+                Every day you get a report on the day before. At the end of the
                 month, the full picture, ground by ground, hour by hour.
               </p>
               <p className="mb-3 max-w-[46ch] text-[15px] leading-[1.6] text-muted-foreground">
