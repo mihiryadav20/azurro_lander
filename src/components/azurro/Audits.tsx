@@ -29,7 +29,7 @@ const body = `${measure} text-[17px] leading-[1.65] text-muted-foreground`
 const lede = `${measure} text-[clamp(19px,2.1vw,25px)] leading-[1.4] text-foreground`
 
 const STEPS = [
-  "The cameras on site record whether each court is in use. Only a person count leaves your premises. No video is uploaded or stored.",
+  "The cameras on site record whether each court is in use. Only a person count leaves your premises, plus one still per camera from setup. No video is uploaded or stored.",
   "We compare that against your bookings, slot by slot.",
   "When a court was in use and nothing was booked, you get a flag with the evidence behind it.",
 ]

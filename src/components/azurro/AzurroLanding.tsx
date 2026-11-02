@@ -177,9 +177,9 @@ const FAQS = [
   },
   {
     q: "Who can see my footage?",
-    // C1: no frames leave the centre today — counts, plus the setup stills
-    // that /how-it-works describes (one per camera, to mark ground edges).
-    a: "Only you. Your video never leaves your centre. The PC there turns it into counts, and only the counts reach us, plus one still per camera from setup, to mark the edges of each ground.",
+    // C1: counts leave the centre, plus the setup stills /how-it-works
+    // describes (one per camera, to mark ground edges) — so "only you" no.
+    a: "Your video never leaves your centre. The PC there turns it into counts, and only the counts reach us, plus one still per camera from setup, to mark the edges of each ground.",
   },
   {
     q: "What if you can't see one of my grounds?",

@@ -290,7 +290,7 @@ export function QuizModal({ open, onClose, onDone }: QuizModalProps) {
               : "Worth a look. We will show you what your own grid would say.",
       cctvNote:
         answers.cctv === "No cameras yet"
-          ? "No cameras yet, so we'll price the install with them in it."
+          ? "You'll need CCTV over each ground first. We'll tell you exactly what to ask your installer for."
           : "We'll use the cameras you already have.",
     }
   }, [answers])
