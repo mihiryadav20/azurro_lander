@@ -295,20 +295,21 @@ export function AzurroLanding() {
             variants={fadeUp}
             className="mb-6 max-w-[24ch] text-[clamp(40px,7vw,88px)] leading-[0.92]"
           >
-            Know what happened at every{" "}
-            <WordRotate words={HERO_ROTATING_WORDS} duration={2800} />.
+            {"Know what happened at every "}
+            <WordRotate words={HERO_ROTATING_WORDS} duration={2800} />
             {/* Its own line at every width — the first sentence is the claim,
                 this one is what makes him the customer, and a natural wrap
                 would put it anywhere depending on which word is rotating. */}
+            {". "}
             <span className="block">Without being there.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             className="mb-8 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.4] text-muted-foreground"
           >
-            Your bookings say what was sold. Your existing cameras show what
-            was played. Every day you see what came in, what&apos;s still owed,
-            and any game that was played but never made it into the register.
+            Your bookings say what was sold. Your existing cameras show what was
+            played. Every day you see what came in, what&apos;s still owed, and
+            any game that was played but never made it into the register.
           </motion.p>
           <motion.div
             variants={fadeUp}
